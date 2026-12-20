@@ -1,15 +1,2 @@
 project_id = "iij4sp15yug2zg0kewpf"
 region = "iran-1"
-
-[api]
-enabled = true
-
-[db]
-port = 5432
-
-[studio]
-enabled = true
-
-[storage]
-enabled = true
-file_size_limit = "20MiB"
