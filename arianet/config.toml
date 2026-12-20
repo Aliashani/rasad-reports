@@ -13,6 +13,3 @@ enabled = true
 [storage]
 enabled = true
 file_size_limit = "20MiB"
-
-[auth]
-enable_signup = false
