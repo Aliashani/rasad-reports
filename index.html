@@ -1,10 +1,15 @@
-<!-- جایگزینِ دقیقِ انتهای فایل (قبل از </body>) در index.html خودت -->
 <script>
 (() => {
-  const SCRIPT_URL = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+  // Google Apps Script Web App URL (must end with /exec). Change only this line if the URL changes.
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwbA1rI5_qfbOZarRTSJLUWs2eYXfi2K89ExXyf32hlvqKMwdEloJCzxPpw1JS1HKzj/exec';
   const REPORT_ID = 'report-50';
 
-  // ۱. رفع خطای tooltip و glossary در صورت نبود اسکریپت اصلی
+  // Escapes user text so characters like < and > cannot break the page
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+  ));
+
+  // 1) Tooltip + glossary
   const tt = document.createElement('div');
   tt.className = 'glass-tooltip';
   document.body.appendChild(tt);
@@ -30,7 +35,7 @@
     el.addEventListener('mouseleave', hideTT);
   });
 
-  // ۲. رسم نمودار حلقه‌ای ساده برای جلوگیری از خالی ماندن #donutSvg
+  // 2) Simple donut chart (so #donutSvg is never empty)
   const donutSvg = document.getElementById('donutSvg');
   if (donutSvg && !donutSvg.children.length) {
     const r = 74, cx = 103, cy = 103, c = 2 * Math.PI * r;
@@ -42,7 +47,7 @@
     `;
   }
 
-  // ۳. فعال‌سازی پنل‌های حاشیه‌نویسی بخش‌ها (localStorage + گوگل‌شیت)
+  // 3) Section notes (saved in the browser + sent to Google Sheets)
   const localKey = 'rasad_local_notes_' + REPORT_ID;
   let localNotes = [];
   try { localNotes = JSON.parse(localStorage.getItem(localKey) || '[]'); } catch {}
@@ -68,10 +73,10 @@
           ${items.length ? items.map((n, i) => `
             <div class="cmt-item">
               <div class="cmt-item-meta">
-                <span class="cmt-item-author">${n.author || 'ناشناس'}</span>
+                <span class="cmt-item-author">${esc(n.author || 'ناشناس')}</span>
                 <button type="button" class="cmt-item-del" data-del-sec="${sec}" data-del-idx="${i}">حذف</button>
               </div>
-              <div>${n.text}</div>
+              <div>${esc(n.text)}</div>
             </div>
           `).join('') : '<div style="font-size:0.8rem;color:#64748b;">هنوز یادداشتی برای این بخش ثبت نشده است.</div>'}
         </div>
@@ -127,17 +132,18 @@
     renderSectionPanels();
     document.getElementById('panel-' + sec)?.classList.add('open');
 
-    if (SCRIPT_URL && !SCRIPT_URL.includes('https://script.google.com/macros/s/AKfycbwbA1rI5_qfbOZarRTSJLUWs2eYXfi2K89ExXyf32hlvqKMwdEloJCzxPpw1JS1HKzj/exects')) {
+    // Send to Google Sheets (only when a real Apps Script URL is set above)
+    if (SCRIPT_URL.startsWith('https://script.google.com/')) {
       fetch(SCRIPT_URL, {
         method: 'POST',
         mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ report_id: REPORT_ID, section: sec, author, role: 'کاربر', comment: text })
       }).catch(() => {});
     }
   });
 
-  // ۴. خروجی متنی همه حاشیه‌ها
+  // 4) Export all notes as a text file
   document.getElementById('exportNotesBtn')?.addEventListener('click', () => {
     const txt = localNotes.map((n, i) => `${i + 1}. [${n.section}] ${n.author}: ${n.text}`).join('\n') || 'یادداشتی ثبت نشده است.';
     const a = document.createElement('a');
