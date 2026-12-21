@@ -1720,5 +1720,145 @@
 
 
   <script type="module" src="/src/main.ts"></script>
+  <!-- === RASAD GOOGLE SHEETS COMMENT & DASHBOARD BRIDGE === -->
+<section id="rasad-sheets-bridge" dir="rtl" style="max-width:1120px;margin:28px auto 40px;padding:20px;background:#fff;border:1px solid #cbd5e1;border-radius:14px;font-family:inherit;box-shadow:0 4px 16px rgba(0,0,0,.05);">
+  <h3 style="margin:0 0 12px;font-size:1.1rem;">حاشیه‌نویسی و یادداشت‌های گزارش (اتصال به گوگل‌شیت)</h3>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+    <input id="rsAuthor" placeholder="نام شما" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;min-width:170px;" />
+    <select id="rsRole" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;">
+      <option value="پژوهشگر">پژوهشگر</option>
+      <option value="سرپرست کارگروه">سرپرست کارگروه</option>
+      <option value="منتقد">منتقد</option>
+    </select>
+    <select id="rsSection" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;">
+      <option value="خلاصه روایی">خلاصه روایی</option>
+      <option value="تحلیل آماری">تحلیل آماری</option>
+      <option value="جمع‌بندی">جمع‌بندی</option>
+    </select>
+  </div>
+  <textarea id="rsComment" placeholder="یادداشت یا نقد خود را بنویسید..." style="width:100%;min-height:84px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box;"></textarea>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+    <button type="button" id="rsSendBtn" style="padding:8px 14px;border:0;border-radius:8px;background:#0f766e;color:#fff;cursor:pointer;">ثبت در گوگل‌شیت</button>
+    <button type="button" id="rsRefreshBtn" style="padding:8px 14px;border:0;border-radius:8px;background:#334155;color:#fff;cursor:pointer;">بروزرسانی لیست</button>
+    <button type="button" id="rsExportBtn" style="padding:8px 14px;border:0;border-radius:8px;background:#334155;color:#fff;cursor:pointer;">خروجی CSV (اکسل)</button>
+  </div>
+  <div id="rsStatus" style="margin-top:8px;font-size:.88rem;color:#0f766e;"></div>
+  <div id="rsList" style="margin-top:14px;"></div>
+</section>
+
+<script>
+(() => {
+  const SCRIPT_URL = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+  const REPORT_ID = 'report-50';
+  let rsItems = [];
+
+  const statusEl = document.getElementById('rsStatus');
+  const listEl = document.getElementById('rsList');
+
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (m) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[m]));
+
+  function renderList() {
+    if (!listEl) return;
+    if (!rsItems.length) {
+      listEl.innerHTML = '<div style="font-size:.9rem;color:#64748b;">هنوز یادداشتی ثبت نشده است.</div>';
+      return;
+    }
+    listEl.innerHTML = rsItems.map((it) => `
+      <div style="border-top:1px solid #e2e8f0;padding:10px 0;">
+        <div style="font-size:.8rem;color:#64748b;">${esc(it.author || 'ناشناس')} (${esc(it.role || '')}) · بخش: ${esc(it.section || '')}</div>
+        <div style="margin-top:4px;font-size:.95rem;">${esc(it.comment || '')}</div>
+      </div>
+    `).join('');
+  }
+
+  async function loadComments() {
+    if (!SCRIPT_URL || SCRIPT_URL.includes('PASTE_YOUR_APPS_SCRIPT')) {
+      statusEl.textContent = 'ابتدا SCRIPT_URL را در کد قرار دهید.';
+      return;
+    }
+    try {
+      statusEl.textContent = 'در حال دریافت یادداشت‌ها...';
+      const res = await fetch(`${SCRIPT_URL}?report_id=${encodeURIComponent(REPORT_ID)}`);
+      const data = await res.json();
+      rsItems = Array.isArray(data.items) ? data.items : [];
+      renderList();
+      statusEl.textContent = `تعداد یادداشت‌ها: ${rsItems.length}`;
+    } catch (err) {
+      statusEl.textContent = 'خطا در دریافت یادداشت‌ها (دسترسی Apps Script را بررسی کنید).';
+    }
+  }
+
+  document.getElementById('rsSendBtn')?.addEventListener('click', async () => {
+    const comment = document.getElementById('rsComment')?.value.trim() || '';
+    if (!comment) return alert('متن یادداشت را بنویسید.');
+    if (!SCRIPT_URL || SCRIPT_URL.includes('PASTE_YOUR_APPS_SCRIPT')) {
+      return alert('ابتدا SCRIPT_URL را تنظیم کنید.');
+    }
+    statusEl.textContent = 'در حال ذخیره...';
+    await fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        report_id: REPORT_ID,
+        section: document.getElementById('rsSection')?.value || 'general',
+        author: document.getElementById('rsAuthor')?.value.trim() || 'ناشناس',
+        role: document.getElementById('rsRole')?.value || 'پژوهشگر',
+        comment
+      })
+    });
+    document.getElementById('rsComment').value = '';
+    statusEl.textContent = 'ثبت شد؛ در حال بروزرسانی...';
+    setTimeout(loadComments, 1200);
+  });
+
+  document.getElementById('rsRefreshBtn')?.addEventListener('click', loadComments);
+
+  document.getElementById('rsExportBtn')?.addEventListener('click', () => {
+    const h = ['id', 'created_at', 'report_id', 'section', 'author', 'role', 'comment'];
+    const csv = [
+      h.join(','),
+      ...rsItems.map((r) => h.map((k) => `"${String(r[k] ?? '').replace(/"/g, '""')}"`).join(','))
+    ].join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' }));
+    a.download = `${REPORT_ID}-comments.csv`;
+    a.click();
+  });
+
+  // وصل کردن تب‌ها و پرش‌های گزارش اگر در صفحه موجود باشند
+  document.querySelectorAll('[data-s6]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-s6');
+      document.querySelectorAll('#s6-flow, #s6-cluster').forEach((el) => el.classList.remove('active'));
+      document.querySelectorAll('#s6TabBar .switch-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (target) document.getElementById(target)?.classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('[data-s8]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-s8');
+      document.querySelectorAll('#s8-table, #s8-impacts, #s8-glossary').forEach((el) => el.classList.remove('active'));
+      document.querySelectorAll('#s8TabBar .switch-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (target) document.getElementById(target)?.classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('[data-jump]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const id = el.getAttribute('data-jump');
+      if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  document.addEventListener('DOMContentLoaded', loadComments);
+  if (document.readyState !== 'loading') loadComments();
+})();
+</script>
 </body>
 </html>
