@@ -127,7 +127,7 @@
     renderSectionPanels();
     document.getElementById('panel-' + sec)?.classList.add('open');
 
-    if (SCRIPT_URL && !SCRIPT_URL.includes('PASTE_YOUR_APPS_SCRIPT')) {
+    if (SCRIPT_URL && !SCRIPT_URL.includes('https://aliashani.github.io/rasad-reports')) {
       fetch(SCRIPT_URL, {
         method: 'POST',
         mode: 'no-cors',
