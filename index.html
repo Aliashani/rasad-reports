@@ -1888,24 +1888,42 @@
         quadrant: 'نقشه جایگاه‌یابی دومحوری (نمودار ۶)',
         matrix: 'جدول تطبیقی و ۴ حوزه پیامدها'
       };
-      let notes = {};
+      let notes = {};   // notes written in this browser (may not be confirmed by the sheet yet)
+      let remote = {};  // notes loaded from Google Sheets (everyone's notes)
       try { notes = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (_) { notes = {}; }
       const saveNotes = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(notes)); } catch (_) {} };
+      const keyOf = (s, a, t) => s + '\u0001' + a + '\u0001' + t;
+      const fmtTime = (iso) => {
+        try { return new Date(iso).toLocaleString('fa-IR', { hour: '2-digit', minute: '2-digit', month: '2-digit', day: '2-digit' }); }
+        catch (_) { return ''; }
+      };
 
       function renderCmtPanel(sec) {
         const panel = document.getElementById('panel-' + sec);
-        const list = notes[sec] || [];
-        document.getElementById('cnt-' + sec).textContent = toFa(list.length);
-        const itemsHtml = list.length === 0
-          ? `<div style="font-size:0.79rem; color:var(--slate-500);">هنوز حاشیه‌ای برای این بخش ثبت نشده است. نقد یا نظر کارشناسی خود را ثبت کنید.</div>`
-          : list.map((c, idx) => `
+        // keep what the visitor is typing if the panel is redrawn
+        const oldForm = panel.querySelector('.cmt-form');
+        const keepAuthor = oldForm ? oldForm.querySelector('[name=author]').value : '';
+        const keepText = oldForm ? oldForm.querySelector('[name=text]').value : '';
+
+        const shared = remote[sec] || [];
+        const mine = notes[sec] || [];
+        document.getElementById('cnt-' + sec).textContent = toFa(shared.length + mine.length);
+
+        const sharedHtml = shared.map((c) => `
               <div class="cmt-item">
-                <div class="cmt-item-meta"><span><span class="cmt-item-author">${esc(c.author)}</span> - ${esc(c.time)}</span><button class="cmt-item-del" data-ds="${sec}" data-di="${idx}" type="button">حذف</button></div>
+                <div class="cmt-item-meta"><span><span class="cmt-item-author">${esc(c.author)}</span> - ${esc(c.time)}</span></div>
                 <div>${esc(c.text)}</div>
-              </div>
-            `).join('');
+              </div>`).join('');
+        const mineHtml = mine.map((c, idx) => `
+              <div class="cmt-item">
+                <div class="cmt-item-meta"><span><span class="cmt-item-author">${esc(c.author)}</span> - ${esc(c.time)} - <em>هنوز در گوگل‌شیت تأیید نشده</em></span><button class="cmt-item-del" data-ds="${sec}" data-di="${idx}" type="button">حذف</button></div>
+                <div>${esc(c.text)}</div>
+              </div>`).join('');
+        const itemsHtml = (shared.length + mine.length) === 0
+          ? `<div style="font-size:0.79rem; color:var(--slate-500);">هنوز حاشیه‌ای برای این بخش ثبت نشده است. نقد یا نظر کارشناسی خود را ثبت کنید.</div>`
+          : sharedHtml + mineHtml;
         panel.innerHTML = `
-          <div class="cmt-panel-head"><span>حاشیه‌ها و نقدهای جلسه - بخش «${secTitles[sec]}»</span><span style="font-size:0.73rem; color:var(--slate-500);">ذخیره در مرورگر + ارسال به گوگل‌شیت</span></div>
+          <div class="cmt-panel-head"><span>حاشیه‌ها و نقدهای جلسه - بخش «${secTitles[sec]}»</span><span style="font-size:0.73rem; color:var(--slate-500);">یادداشت‌ها در گوگل‌شیت ذخیره و برای همه نمایش داده می‌شود</span></div>
           <div class="cmt-list">${itemsHtml}</div>
           <form class="cmt-form" data-fs="${sec}">
             <input class="cmt-input" name="author" placeholder="نام پژوهشگر / مدیر" required />
@@ -1913,8 +1931,32 @@
             <button class="cmt-submit" type="submit">ثبت حاشیه</button>
           </form>
         `;
+        const nf = panel.querySelector('.cmt-form');
+        nf.querySelector('[name=author]').value = keepAuthor;
+        nf.querySelector('[name=text]').value = keepText;
       }
       Object.keys(secTitles).forEach(renderCmtPanel);
+
+      // Load everyone's notes from Google Sheets (doGet)
+      async function loadRemote() {
+        if (!SCRIPT_URL.startsWith('https://script.google.com/')) return;
+        try {
+          const res = await fetch(SCRIPT_URL + '?report_id=' + encodeURIComponent(REPORT_ID));
+          const data = await res.json();
+          if (!data || !Array.isArray(data.notes)) return;
+          const map = {}, seen = new Set();
+          data.notes.forEach((n) => {
+            (map[n.section] = map[n.section] || []).push({ author: n.author, text: n.text, time: fmtTime(n.time) });
+            seen.add(keyOf(n.section, n.author, n.text));
+          });
+          remote = map;
+          // local notes that already reached the sheet are no longer "pending"
+          Object.keys(notes).forEach((sec) => { notes[sec] = notes[sec].filter((c) => !seen.has(keyOf(sec, c.author, c.text))); });
+          saveNotes();
+          Object.keys(secTitles).forEach(renderCmtPanel);
+        } catch (_) { /* offline or sheet not reachable: local notes keep working */ }
+      }
+      loadRemote();
 
       document.addEventListener('click', (e) => {
         const t = e.target.closest('.cmt-trigger');
@@ -1932,11 +1974,12 @@
         notes[s].push({ author: a, text: txt, time: tm });
         saveNotes(); renderCmtPanel(s);
         sendToSheet(s, a, txt);
+        setTimeout(loadRemote, 3000); // check that the sheet received it
       });
       document.getElementById('exportNotesBtn').addEventListener('click', () => {
         let out = '=== جمع‌بندی حاشیه‌ها و نقدهای کارگروه - گزارش شماره ۵۰ ===\n\n', any = false;
         Object.keys(secTitles).forEach((s) => {
-          const arr = notes[s] || [];
+          const arr = (remote[s] || []).concat(notes[s] || []);
           if (arr.length) { any = true; out += `## ${secTitles[s]} (${toFa(arr.length)} مورد)\n`; arr.forEach((c, i) => { out += `${toFa(i + 1)}. [${c.author} | ${c.time}]: ${c.text}\n`; }); out += '\n'; }
         });
         if (!any) out += 'هنوز حاشیه‌ای ثبت نشده است.\n';
