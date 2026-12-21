@@ -895,309 +895,6 @@
       .cmt-panel,
       .export-btn { display: none !important; }
     }
-
-    /* ================= V6 ONLINE RBAC DEMO & THREADING UI ================= */
-    body.comments-off .rbac-bar,
-    body.comments-off .rbac-modal-backdrop {
-      display: none !important;
-    }
-
-    .rbac-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      background: linear-gradient(135deg, #f1f5f9 0%, #eef2ff 100%);
-      border: 1px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 10px 15px;
-      margin-bottom: 18px;
-      font-size: 0.82rem;
-    }
-    .rbac-user-info {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      flex-wrap: wrap;
-    }
-    .rbac-avatar {
-      width: 30px; height: 30px;
-      border-radius: 50%;
-      background: var(--navy);
-      color: #fff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.82rem;
-      flex-shrink: 0;
-    }
-    .rbac-avatar.is-admin { background: linear-gradient(135deg, #16325c, #4f46e5); }
-    .rbac-avatar.is-expert { background: linear-gradient(135deg, #0f766e, #0d9488); }
-    .rbac-role-badge {
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 800;
-    }
-    .rbac-role-badge.admin { background: #e0e7ff; color: #3730a3; border: 1px solid #c7d2fe; }
-    .rbac-role-badge.expert { background: #ccfbf1; color: #0f766e; border: 1px solid #99f6e4; }
-    .rbac-mode-pill {
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 0.71rem;
-      font-weight: 700;
-      background: #fffbeb;
-      color: #b45309;
-      border: 1px solid #fde68a;
-    }
-    .rbac-mode-pill.live { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
-    .rbac-actions {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-    .rbac-select {
-      font-family: var(--font-main);
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--navy);
-      background: #fff;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 5px 10px;
-      cursor: pointer;
-    }
-    .rbac-btn {
-      font-family: var(--font-main);
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      color: var(--navy);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .rbac-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .rbac-btn.primary { background: var(--indigo); color: #fff; border-color: var(--indigo); }
-    .rbac-btn.primary:hover { background: #3730a3; }
-
-    /* Enhanced Threaded Comment Cards */
-    .cmt-thread { display: flex; flex-direction: column; gap: 8px; }
-    .cmt-item {
-      background: #fff;
-      border: 1px solid var(--slate-200);
-      border-radius: 10px;
-      padding: 10px 13px;
-      font-size: 0.83rem;
-    }
-    .cmt-item.is-archived {
-      background: #fff1f2;
-      border-color: #fecdd3;
-      opacity: 0.84;
-    }
-    .cmt-replies {
-      margin-right: 22px;
-      padding-right: 12px;
-      border-right: 2px solid #cbd5e1;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      margin-top: 4px;
-    }
-    .cmt-item.is-reply { background: #fbfdff; border-color: #dbeafe; }
-    .cmt-item-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 5px;
-      font-size: 0.75rem;
-      color: var(--slate-500);
-    }
-    .cmt-author-wrap { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .cmt-role-mini {
-      font-size: 0.67rem; font-weight: 800; padding: 1px 6px; border-radius: 999px;
-    }
-    .cmt-role-mini.admin { background: #e0e7ff; color: #3730a3; }
-    .cmt-role-mini.expert { background: #f1f5f9; color: #475569; }
-    .cmt-edited-pill {
-      font-family: var(--font-main);
-      font-size: 0.69rem;
-      font-weight: 700;
-      padding: 1px 7px;
-      border-radius: 999px;
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fde68a;
-      cursor: pointer;
-    }
-    .cmt-edited-pill:hover { background: #fde68a; }
-    .cmt-archived-pill {
-      font-size: 0.69rem; font-weight: 800; padding: 1px 7px; border-radius: 999px;
-      background: #ffe4e6; color: #be123c;
-    }
-    .cmt-body-txt { color: var(--slate-800); line-height: 1.72; white-space: pre-wrap; }
-    .cmt-att-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
-    .cmt-att-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 3px 9px;
-      font-size: 0.74rem;
-      color: var(--navy);
-    }
-    .cmt-att-chip.hidden-att {
-      background: #fff1f2;
-      border-color: #fda4af;
-      color: #9f1239;
-    }
-    .cmt-att-link { font-weight: 700; color: #1d4ed8; cursor: pointer; background: none; border: none; font-family: var(--font-main); font-size: 0.74rem; padding: 0; }
-    .cmt-att-link:hover { text-decoration: underline; }
-    .cmt-att-admin-btn {
-      font-family: var(--font-main); font-size: 0.68rem; font-weight: 700;
-      background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 1px 6px; cursor: pointer; color: var(--slate-700);
-    }
-    .cmt-att-admin-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .cmt-foot-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 7px;
-      padding-top: 6px;
-      border-top: 1px dashed var(--slate-200);
-      flex-wrap: wrap;
-    }
-    .cmt-act-btn {
-      font-family: var(--font-main);
-      font-size: 0.73rem;
-      font-weight: 700;
-      background: none;
-      border: none;
-      color: var(--slate-600);
-      cursor: pointer;
-      padding: 1px 4px;
-      border-radius: 5px;
-    }
-    .cmt-act-btn:hover { color: var(--navy); background: var(--slate-100); }
-    .cmt-act-btn.danger { color: var(--rose); }
-    .cmt-act-btn.danger:hover { background: #ffe4e6; }
-    .cmt-act-btn.restore { color: var(--teal-dark); }
-    .cmt-act-btn.restore:hover { background: #ccfbf1; }
-
-    /* Composer & Inline Edit/Reply Boxes */
-    .cmt-composer {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      background: #fff;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-    .cmt-composer-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .cmt-file-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--slate-700);
-      background: var(--slate-100);
-      border: 1px dashed #94a3b8;
-      border-radius: 8px;
-      padding: 4px 10px;
-      cursor: pointer;
-    }
-    .cmt-file-label:hover { border-color: var(--navy); color: var(--navy); }
-    .cmt-file-label input { display: none; }
-    .cmt-inline-box {
-      margin-top: 8px;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 9px;
-      padding: 9px 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    /* Modals (History, Admin Panel, Login) */
-    .rbac-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 9500;
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
-    .rbac-modal-backdrop.open { display: flex; }
-    .rbac-modal {
-      width: 100%;
-      max-width: 720px;
-      max-height: 86vh;
-      overflow-y: auto;
-      background: #fff;
-      border-radius: 16px;
-      box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.35);
-      border: 1px solid var(--slate-200);
-      padding: 18px 22px;
-    }
-    .rbac-modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 11px;
-      border-bottom: 1px solid var(--slate-200);
-      margin-bottom: 14px;
-      gap: 10px;
-    }
-    .rbac-modal-title { font-size: 1.02rem; font-weight: 800; color: var(--navy); }
-    .rbac-modal-close {
-      font-family: var(--font-main);
-      background: var(--slate-100);
-      border: 1px solid var(--slate-200);
-      border-radius: 8px;
-      padding: 3px 10px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--slate-700);
-    }
-    .rev-item {
-      background: var(--slate-50);
-      border: 1px solid var(--slate-200);
-      border-right: 3.5px solid var(--indigo);
-      border-radius: 10px;
-      padding: 9px 12px;
-      margin-bottom: 9px;
-      font-size: 0.8rem;
-    }
-    .rev-meta { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--slate-500); margin-bottom: 5px; gap: 8px; flex-wrap: wrap; }
-    .rev-diff-old { background: #fff1f2; border: 1px solid #fecdd3; border-radius: 6px; padding: 5px 8px; color: #9f1239; margin-bottom: 5px; font-size: 0.78rem; }
-    .rev-diff-new { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; padding: 5px 8px; color: #166534; font-size: 0.78rem; }
-    .admin-tbl { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 8px; }
-    .admin-tbl th { background: var(--slate-100); color: var(--navy); text-align: right; padding: 8px 9px; border-bottom: 1px solid var(--slate-200); }
-    .admin-tbl td { padding: 8px 9px; border-bottom: 1px solid var(--slate-200); vertical-align: middle; }
-    .admin-add-user { display: grid; grid-template-columns: 1fr 1fr 120px auto; gap: 7px; margin-top: 10px; }
-    @media (max-width: 700px) { .admin-add-user { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -1214,7 +911,7 @@
           </div>
           <h1 class="dash-title">پایش مواضع داخلی، بین‌المللی و معاند درباره مسئله مرجعیت آیت‌الله سیدمجتبی خامنه‌ای و پیام ۲۱ آذر ۱۴۰۵</h1>
           <p class="dash-subtitle">
-            <strong>روش گردآوری و جامعه آماری:</strong> پایش مستقیم منابع آشکار (<span class="term-hint" data-gloss="اوسینت">اوسینت</span>) و راستی‌آزمایی در منابع اصلی؛ احصاء و دسته‌بندی <strong class="num">۳۰۲</strong> مورد مرتبط از <strong class="num">۸۳۰</strong> مطلب اولیه (شامل خبر، یادداشت، مصاحبه، بیانیه، درس خارج، خطبه نماز جمعه و گزارش اندیشکده‌ای) در بازه <strong class="num">۲۰ تا ۲۷ آذر ۱۴۰۵</strong> با بازخوانی پیشینه از ۲۰ آبان ۱۴۰۵ <span>(این رقم صرفاً شمار مطالب پایش‌شده در این گزارش است و به‌معنای کل تولیدات فضای رسانه‌ای نیست)</span>.
+            <strong>روش گردآوری و جامعه آماری:</strong> پایش مستقیم منابع آشکار (<span class="term-hint" data-gloss="اوسینت">اوسینت</span>) و راستی‌آزمایی در منابع اصلی؛ استخراج و دسته‌بندی <strong class="num">۳۰۲</strong> مورد مرتبط از <strong class="num">۸۳۰</strong> مطلب اولیه (شامل خبر، یادداشت، مصاحبه، بیانیه، درس خارج، خطبه نماز جمعه و گزارش اندیشکده‌ای) در بازه <strong class="num">۲۰ تا ۲۷ آذر ۱۴۰۵</strong> با بازخوانی پیشینه از ۲۰ آبان ۱۴۰۵.
           </p>
         </div>
         <div class="header-badge-group">
@@ -1222,26 +919,6 @@
           <div class="period-pill num">بازه رصد: ۲۰ تا ۲۷ آذر ۱۴۰۵ (۸ روزه)</div>
         </div>
       </header>
-
-      <!-- ONLINE RBAC SESSION & ROLE SIMULATOR BAR -->
-      <div class="rbac-bar" id="rbacBar" aria-label="نوار دسترسی و شبیه‌ساز نقش‌های سامانه">
-        <div class="rbac-user-info">
-          <span class="rbac-avatar is-admin" id="rbacAvatar">م</span>
-          <div>
-            <strong id="rbacUserName" style="color:var(--navy);">مدیر سامانه</strong>
-            <span id="rbacUserTitle" style="color:var(--slate-500); font-size:0.76rem; margin-right:4px;">(سرپرست کارگروه رصد)</span>
-          </div>
-          <span class="rbac-role-badge admin" id="rbacRoleBadge">مدیر سامانه</span>
-          <span class="rbac-mode-pill" id="rbacModePill">نمونه تعاملی (قابل اتصال به آریانت BaaS)</span>
-        </div>
-        <div class="rbac-actions">
-          <label style="font-size:0.75rem; color:var(--slate-600); font-weight:700;" for="demoRoleSelect">تست با نقش:</label>
-          <select id="demoRoleSelect" class="rbac-select" aria-label="تغییر کاربر نمونه برای تست سطوح دسترسی"></select>
-          <button id="openAdminBtn" class="rbac-btn primary" type="button">مدیریت سامانه (کاربران و پیوست‌ها)</button>
-          <button id="openLoginBtn" class="rbac-btn" type="button">نمای ورود آنلاین</button>
-          <button id="resetDemoBtn" class="rbac-btn" type="button" title="بازگرداندن داده‌های نمونه اولیه">بازنشانی نمونه</button>
-        </div>
-      </div>
 
       <!-- LAYER 1: PLAIN MANAGER-FRIENDLY NARRATIVE SUMMARY -->
       <section class="narrative-card" id="sec-narrative">
@@ -1274,7 +951,7 @@
         <div class="kpi-card" style="--accent:#16325c; --tag-bg:rgba(22,50,92,0.1); --tag-fg:#16325c;"
              data-tt-title="کل مطالب پالایش‌شده و راستی‌آزمایی‌شده"
              data-tt-metric="۳۰۲ مورد مرتبط از ۸۳۰ مطلب اولیه"
-             data-tt-body="شامل خبر، یادداشت، مصاحبه، بیانیه، درس خارج، خطبه نماز جمعه و گزارش اندیشکده‌ای که در این گزارش احصاء و در منابع اصلی راستی‌آزمایی شده‌اند (به‌معنای کل تولیدات فضای رسانه‌ای نیست)."
+             data-tt-body="شامل خبر، یادداشت، مصاحبه، بیانیه، درس خارج، خطبه نماز جمعه و گزارش اندیشکده‌ای که همگی در منابع اصلی راستی‌آزمایی شده‌اند."
              data-tt-meta="بازه یکدست پایش: ۲۰ تا ۲۷ آذر ۱۴۰۵ (۸ روزه)">
           <div class="kpi-label"><span>کل مطالب مرتبط بررسی‌شده</span><span class="kpi-tag num">۸۳۰ اولیه</span></div>
           <div class="kpi-value num">۳۰۲ <span class="kpi-unit">مورد</span></div>
@@ -1315,7 +992,7 @@
              data-tt-title="اوج روزانه انتشار (۲۲ آذر ۱۴۰۵)"
              data-tt-metric="۱۲۶ مورد در یک روز (۴۱.۷٪ کل)"
              data-tt-body="فردای انتشار پیام ساعت ۱۸:۳۵ شامگاه ۲۱ آذر، اوج واکنش‌های تحلیلی ثبت شد؛ از ۲۳ تا ۲۷ آذر کانون مباحث به وجوهات، مرجعیت شورایی و خطبه‌های جمعه منتقل گردید."
-             data-tt-meta="بازه آغاز رصد تا تدوین و انتشار: ۲۳ تا ۲۹ آذر ۱۴۰۵">
+             data-tt-meta="بازه آغاز رصد تا انتشار: ۲۳ تا ۲۸ آذر ۱۴۰۵">
           <div class="kpi-label"><span>قله انتشار روزانه (۲۲ آذر)</span><span class="kpi-tag num">۴۱.۷٪ کل</span></div>
           <div class="kpi-value num">۱۲۶ <span class="kpi-unit">مورد</span></div>
           <div class="kpi-desc">بیشترین تراکم تحلیلی در فردای پیام ۲۱ آذر</div>
@@ -1402,8 +1079,8 @@
             </div>
             <div class="fiqh-card" style="--f-col:#4f46e5;">
               <div class="fiqh-title">۳. دو نگاه علمی در دروس خارج قم</div>
-              <div class="fiqh-text"><strong>آیت‌الله محمدی قایینی (درس خارج فقه قم، ۲۳ آذر ۱۴۰۵):</strong> سنگینی اداره کشور <span class="term-hint" data-gloss="تفرّغ برای استنباط">فراغت لازم برای استنباط</span> فروع را باقی نمی‌گذارد (با یادکرد <span class="term-hint" data-gloss="دو شاهد تاریخی (امام خمینی و آیت‌الله بروجردی)">سیره امام خمینی و آیت‌الله بروجردی</span>) و پیام ۲۱ آذر رهبری را مستحکم‌تر کرد. <strong>آیت‌الله محسن اراکی (درس خارج اصول قم، آذر ۱۴۰۵):</strong> در تعارض میان اعلمیت و تقویت اسلام، مصلحت تقویت اسلام مقدم می‌شود.</div>
-              <div class="fiqh-links">منبع: سخنان دروس خارج قم (منتشرشده در شبکه‌های حوزوی) + <a href="https://mehrnews.com/x3dStW" target="_blank">مهر</a></div>
+              <div class="fiqh-text"><strong>آیت‌الله محمدی قایینی:</strong> سنگینی اداره کشور فراغت لازم برای استنباط فروع را باقی نمی‌گذارد و پیام ۲۱ آذر رهبری را مستحکم‌تر کرد. <strong>آیت‌الله محسن اراکی:</strong> در تعارض میان اعلمیت و تقویت اسلام، مصلحت تقویت اسلام مقدم می‌شود (سیره شهید صدر).</div>
+              <div class="fiqh-links">منبع: فایل‌های صوتی دروس خارج قم + <a href="https://mehrnews.com/x3dStW" target="_blank">مهر</a></div>
             </div>
           </div>
           <div class="cmt-panel" id="panel-fiqh"></div>
@@ -1439,7 +1116,7 @@
           </div>
           <div class="peak-card" style="--p-col:#0d9488;">
             <div class="peak-date"><span>۲۳ تا ۲۵ آذر (تثبیت و حواشی)</span><span class="peak-badge">موج ثانویه</span></div>
-            بازتاب گسترده یادداشت وجوهات روزنامه جوان، <a href="https://www.hawzahnews.com/news/1456580/%D8%A8%DB%8C%D8%A7%D9%86%DB%8C%D9%87-%D9%85%D9%87%D9%85-%D8%AC%D8%A7%D9%85%D8%B9%D9%87-%D9%85%D8%AF%D8%B1%D8%B3%DB%8C%D9%86-%D8%AD%D9%88%D8%B2%D9%87-%D8%B9%D9%84%D9%85%DB%8C%D9%87-%D9%82%D9%85-%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87-%D9%85%D8%B1%D8%AC%D8%B9%DB%8C%D8%AA-%D8%B1%D9%87%D8%A8%D8%B1-%D9%85%D8%B9%D8%B8%D9%85" target="_blank">بیانیه رسمی جامعه مدرسین</a>، <a href="https://rasanah-iiis.org/english/position-estimate/mojtaba-khamenei-and-the-rejection-of-the-marjaya-religious-and-political-dimensions-and-regional-implications/" target="_blank">برآورد رصانه</a> و لغو نشست مرجعیت شورایی.
+            یادداشت وجوهات روزنامه جوان (۱۰ بازنشر)، <a href="https://www.hawzahnews.com/news/1456580/%D8%A8%DB%8C%D8%A7%D9%86%DB%8C%D9%87-%D9%85%D9%87%D9%85-%D8%AC%D8%A7%D9%85%D8%B9%D9%87-%D9%85%D8%AF%D8%B1%D8%B3%DB%8C%D9%86-%D8%AD%D9%88%D8%B2%D9%87-%D8%B9%D9%84%D9%85%DB%8C%D9%87-%D9%82%D9%85-%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87-%D9%85%D8%B1%D8%AC%D8%B9%DB%8C%D8%AA-%D8%B1%D9%87%D8%A8%D8%B1-%D9%85%D8%B9%D8%B8%D9%85" target="_blank">بیانیه رسمی جامعه مدرسین</a>، <a href="https://rasanah-iiis.org/english/position-estimate/mojtaba-khamenei-and-the-rejection-of-the-marjaya-religious-and-political-dimensions-and-regional-implications/" target="_blank">برآورد رصانه</a> و لغو نشست مرجعیت شورایی.
           </div>
           <div class="peak-card" style="--p-col:#16325c;">
             <div class="peak-date"><span>۲۶ و ۲۷ آذر (دفاع از ولایت)</span><span class="peak-badge">نمازهای جمعه</span></div>
@@ -1581,7 +1258,7 @@
             <span class="section-num num">۸</span>
             <div>
               <h2 class="section-title">جدول تطبیقی جریان‌ها، چهار حوزه پیامدها و راهنمای سریع افراد و رسانه‌ها</h2>
-              <p class="section-sub">ردیف‌های توصیفی کاملاً انعکاس‌دهنده؛ ردیف ارزیابی بر پایه مبانی رهبران انقلاب اسلامی (<span class="term-hint" data-gloss="نامه ۹ اردیبهشت ۱۳۶۸ امام خمینی(ره)">نامه ۹ اردیبهشت ۱۳۶۸ امام خمینی</span> و <span class="term-hint" data-gloss="بیانات ۲۳ آذر ۱۳۷۳ رهبر شهید انقلاب">بیانات ۲۳ آذر ۱۳۷۳ رهبر شهید</span>)</p>
+              <p class="section-sub">ردیف‌های توصیفی کاملاً انعکاس‌دهنده؛ ردیف ارزیابی بر پایه مبانی رهبران انقلاب اسلامی (نامه ۱۳۶۸ امام خمینی و بیانات ۱۳۷۳)</p>
             </div>
           </div>
           <div class="controls-wrap">
@@ -1659,32 +1336,25 @@
           </div>
         </div>
 
-        <!-- Tab 2: Four Impact Areas + Four Silent Groups -->
+        <!-- Tab 2: Four Impact Areas -->
         <div id="s8-impacts" class="tab-panel">
           <div class="impact-grid">
             <div class="impact-card" style="--im-col:#16325c;">
               <div class="impact-title">۱. حوزه ساختار سیاسی (استحکام رهبری در برابر بحث اصلاح قانون اساسی)</div>
-              <div class="impact-desc">پیام ۲۱ آذر با اجرای عملی منطق بازنگری ۱۳۶۸ (کفایت شرایط اصل ۱۰۹)، شائبه تمرکز قدرت را برطرف و استحکام جایگاه رهبری را بیشتر کرد و مرز روشنی میان تفکیک وظیفه فتوادادن و تضعیف ولایت فقیه کشید؛ در مقابل، طرح هم‌زمان اصلاح قانون اساسی با واکنش هماهنگ خطبای جمعه ۲۷ آذر و اساتید حوزه پاسخ داده شد.</div>
+              <div class="impact-desc">پیام ۲۱ آذر با اجرای عملی منطق بازنگری ۱۳۶۸ شائبه تمرکز قدرت را برطرف کرد و به گفته برخی اساتید باسابقه حوزه، استحکام رهبری را بیشتر نمود؛ در مقابل، طرح هم‌زمان اصلاح قانون اساسی (سخنان ۲۳ آذر سیدمحمد خاتمی) با واکنش هماهنگ خطبای جمعه ۲۷ آذر پاسخ داده شد.</div>
             </div>
             <div class="impact-card" style="--im-col:#0d9488;">
               <div class="impact-title">۲. حوزه نهاد حوزه علمیه (آرایش سنی مراجع، تعیّن تدریجی و مرجعیت شورایی)</div>
-              <div class="impact-desc">حوزه‌های قم و نجف در دوره حساس جابه‌جایی نسلی قرار دارند؛ حضور مراجع کهن‌سال بالای ۹۰ سال باعث شده است طرح شتاب‌زده و رسانه‌ای مسئله مرجعیت با ملاحظات و احتیاط‌های سنتی حوزه روبه‌رو شود. پیام ۲۱ آذر از بروز شکاف میان قم و نجف جلوگیری کرد، اما تنش میان کارزارهای شتاب‌زده رسانه‌ای با سنت <span class="term-hint" data-gloss="تعیّن تدریجی">تعیّن تدریجی</span> و تلاش برخی محافل برای طرح ایده مرجعیت شورایی را آشکار ساخت.</div>
+              <div class="impact-desc">حوزه‌های قم و نجف در دوره حساس جابه‌جایی نسلی قرار دارند؛ پیام ۲۱ آذر از بروز شکاف میان قم و نجف جلوگیری کرد، اما تنش میان کارزارهای شتاب‌زده رسانه‌ای با سنت تعیّن تدریجی و نیز تلاش برخی محافل برای طرح «مرجعیت شورایی» را آشکار ساخت.</div>
             </div>
             <div class="impact-card" style="--im-col:#d97706;">
               <div class="impact-title">۳. حوزه جامعه و افکار عمومی (دغدغه شرعی مقلدان و فشارهای معیشتی)</div>
-              <div class="impact-desc">دو پرسش عملی «تکلیف بقاء بر میت رهبر فقید» و «نحوه پرداخت وجوهات شرعی» بیشترین حساسیت را در بدنه متدین داشت؛ هم‌زمانی پیام ۲۱ آذر با یادداشت ۲۳ آذر روزنامه جوان درباره پرداخت وجوهات به دفتر رهبری، به‌دلیل نبود توضیح فقهی هماهنگ پیشینی، به محور اصلی طنز و نقد رسانه‌های معاند تبدیل شد.</div>
+              <div class="impact-desc">دو پرسش عملی «تکلیف بقاء بر میت رهبر فقید» و «نحوه پرداخت وجوهات شرعی» بیشترین حساسیت را در بدنه متدین داشت؛ هم‌زمانی یادداشت ۲۳ آذر روزنامه جوان با نبود توضیح فقهی پیشینی، محور اصلی طنز رسانه‌های معاند شد.</div>
             </div>
             <div class="impact-card" style="--im-col:#be123c;">
               <div class="impact-title">۴. حوزه امنیتی و عملیات روانی (تله کشف الگوی پیام‌رسانی و نقش حفاظتی)</div>
-              <div class="impact-desc">تغییر مسیر فشار آمریکا، انگلیس و رژیم صهیونیستی به پروژه‌های امنیتی، تمرکز هماهنگ بر غیبت عمومی (با احتمال هدف کشاندن رهبری به ارسال پیام‌های پیاپی و ردیابی مسیرهای ارتباطی) و توجه به نقش حفاظتی عنوان مرجعیت در بالا بردن هزینه تعرض دشمن.</div>
+              <div class="impact-desc">تغییر مسیر فشار آمریکا، انگلیس و رژیم صهیونیستی به پروژه‌های امنیتی، تمرکز هماهنگ بر غیبت عمومی (با احتمال هدف کشاندن رهبری به پیام‌های پیاپی و ردیابی مسیرهای ارتباطی) و توجه به نقش حفاظتی مرجعیت در بازدارندگی راهبردی.</div>
             </div>
-          </div>
-          <div style="margin-top:13px; background:var(--slate-50); border:1px solid var(--slate-200); border-right:4px solid var(--indigo); border-radius:12px; padding:12px 15px; font-size:0.82rem; color:var(--slate-700); line-height:1.76;">
-            <strong style="color:var(--navy); display:block; margin-bottom:4px;">بررسی چهار طیف سکوت معنادار در ماجرا (بند ۴-۶ گزارش):</strong>
-            (۱) <strong>دفتر آیت‌الله‌العظمی سیستانی در نجف</strong> (سنت عدم مداخله رسمی و التزام به روند تدریجی مرجعیت)؛
-            (۲) <strong>بیوت مراجع کهن‌سال قم</strong> (حفظ وقار و سلسله‌مراتب سنتی حوزه)؛
-            (۳) <strong>بخشی از چهره‌ها و محافل دگراندیش و منتقد داخلی</strong> مانند <span class="term-hint" data-gloss="آیت‌الله سیدمحمدجواد علوی بروجردی">آیت‌الله سیدمحمدجواد علوی بروجردی</span>، بدنه رسمی <span class="term-hint" data-gloss="مجمع محققین و مدرسین حوزه علمیه قم">مجمع محققین و مدرسین قم</span> (به‌جز معدود مواضع فردی) و طیف موسوم به <span class="term-hint" data-gloss="طیف موسوم به «نشستی‌ها»">«نشستی‌ها»</span>؛
-            (۴) <strong>بخشی از نواندیشان دینی منتقد خارج از کشور</strong> (مانند محسن کدیور و <span class="term-hint" data-gloss="حسن یوسفی اشکوری">حسن یوسفی اشکوری</span>) که پیام صریح ۲۱ آذر زمینه و انگیزه ورود آنان به مناقشه فقهی را کاهش داد.
           </div>
         </div>
 
@@ -1707,7 +1377,7 @@
       <!-- FOOTER -->
       <footer class="dash-footer">
         <div class="footer-right">
-          <strong>منبع داده و بازه زمانی:</strong> مدیریت رصد و مطالعات راهبردی قرارگاه مقابله با جنگ ترکیبی بلاغ مبین - پژوهشکده مطالعات راهبردی حوزه و روحانیت | گروه رصد و آینده‌پژوهی. پایش منابع آشکار (اوسینت) از ۸۳۰ مطلب اولیه و راستی‌آزمایی ۳۰۲ مورد مرتبط در بازه <strong>۲۰ تا ۲۷ آذر ۱۴۰۵</strong> (بازۀ آغاز رصد تا تدوین و انتشار: ۲۳/۰۹/۱۴۰۵ تا ۲۹/۰۹/۱۴۰۵).
+          <strong>منبع داده و بازه زمانی:</strong> مدیریت رصد و مطالعات راهبردی قرارگاه مقابله با جنگ ترکیبی بلاغ مبین - پژوهشکده مطالعات راهبردی حوزه و روحانیت | گروه رصد و آینده‌پژوهی. پایش منابع آشکار (اوسینت) از ۸۳۰ مطلب اولیه و راستی‌آزمایی ۳۰۲ مورد مرتبط در بازه <strong>۲۰ تا ۲۷ آذر ۱۴۰۵</strong> (بازۀ آغاز رصد تا تدوین و انتشار: ۲۳/۰۹/۱۴۰۵ تا ۲۸/۰۹/۱۴۰۵).
         </div>
         <div class="footer-left">
           <div><strong>یادداشت روش‌شناختی:</strong> به دلیل محدودیت دسترسی یکپارچه به کل کانال‌های پیام‌رسان‌ها، آمار بیانگر ترکیب دیدگاه‌ها در جامعه پایش‌شده است. <span class="cmt-only-text">حاشیه‌های ثبت‌شده در مرورگر شما ذخیره و قابل خروجی‌گیری است.</span></div>
@@ -1718,7 +1388,601 @@
     </div>
   </div>
 
+  <!-- DISCREET FLOATING ANNOTATION MODE TOGGLE -->
+  <button id="cmtMasterToggle" class="cmt-master-toggle" type="button" aria-pressed="true" title="فعال یا غیرفعال کردن کامل حاشیه‌نویسی">
+    <span class="cmt-t-dot" aria-hidden="true"></span>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+    <span class="cmt-t-label" id="cmtMasterLabel">حاشیه‌نویسی: فعال</span>
+  </button>
 
-  <script type="module" src="/src/main.ts"></script>
+  <!-- DARK GLASS TOOLTIP -->
+  <div id="glassTooltip" class="glass-tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <script>
+    (function () {
+      const toFa = (v) => String(v).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+      const tooltip = document.getElementById('glassTooltip');
+
+      function showTooltip(e, data) {
+        if (!data || !data.title) return;
+        let html = `<div class="tt-title">${data.title}</div>`;
+        if (data.metric) html += `<div class="tt-metric num">${data.metric}</div>`;
+        if (data.body) html += `<div>${data.body}</div>`;
+        if (data.meta) html += `<div class="tt-meta">${data.meta}</div>`;
+        tooltip.innerHTML = html;
+        tooltip.classList.add('visible');
+        tooltip.setAttribute('aria-hidden', 'false');
+        positionTooltip(e);
+      }
+
+      function positionTooltip(e) {
+        const pad = 14, rect = tooltip.getBoundingClientRect();
+        let x = e.clientX - rect.width / 2, y = e.clientY - rect.height - 14;
+        if (x < pad) x = pad;
+        if (x + rect.width > window.innerWidth - pad) x = window.innerWidth - rect.width - pad;
+        if (y < pad) y = e.clientY + 18;
+        if (y + rect.height > window.innerHeight - pad) y = window.innerHeight - rect.height - pad;
+        tooltip.style.left = x + 'px';
+        tooltip.style.top = y + 'px';
+      }
+
+      function hideTooltip() {
+        tooltip.classList.remove('visible');
+        tooltip.setAttribute('aria-hidden', 'true');
+      }
+
+      /* ================= GLOSSARY DATA (FOR INLINE TOOLTIPS + SEARCHABLE DIRECTORY) ================= */
+      const glossaryItems = [
+        { k: 'اوسینت', cat: 'مفهوم', d: 'پایش منابع آشکار: گردآوری، راستی‌آزمایی و تحلیل اطلاعات صرفاً از منابع عمومی و در دسترس همگان (خبرگزاری‌ها، سایت‌ها و کانال‌های رسمی).' },
+        { k: 'مرجعیت در افتاء', cat: 'مفهوم', d: 'جایگاه فقهی پاسخ‌گویی به پرسش‌های شرعی روزمره و احکام عبادی و فردی مردم از طریق صدور فتوا و چاپ رساله عملیه.' },
+        { k: 'بقاء بر میت', cat: 'مفهوم', d: 'ادامه تقلید از فتاوای مرجع تقلیدِ درگذشته؛ در فقه شیعه، مقلدان برای این کار باید از یک مجتهد زنده واجد شرایط اجازه بگیرند.' },
+        { k: 'امور حسبیه', cat: 'مفهوم', d: 'امور ضروری جامعه اسلامی که نباید بر زمین بماند (مانند حفظ نظم عمومی و مدیریت وجوهات شرعی) و سرپرستی آن‌ها با ولی فقیه است.' },
+        { k: 'اصل ۱۰۹', cat: 'مفهوم', d: 'اصل ۱۰۹ قانون اساسی پس از بازنگری ۱۳۶۸ شرط «مرجعیت بالفعل» را حذف کرد و صلاحیت علمی لازم برای افتاء (اجتهاد)، عدالت، تقوا و بینش سیاسی-اجتماعی را معیار رهبری قرار داد.' },
+        { k: 'واجب عینی', cat: 'مفهوم', d: 'تکلیفی که مستقیماً بر عهده فرد مشخصی است و با انجام دیگران ساقط نمی‌شود؛ در مقابل «واجب کفایی» که با اقدام عده‌ای به اندازه نیاز، از دوش دیگران برداشته می‌شود.' },
+        { k: 'مرجعیت شورایی', cat: 'مفهوم', d: 'ایده‌ای که به‌جای تقلید از یک فقیه، تشکیل شورایی از فقها و تبعیت از رأی اکثریت را پیشنهاد می‌کند؛ در سنت رایج فقه شیعه پذیرفته نشده است.' },
+        { k: 'تعیّن تدریجی', cat: 'مفهوم', d: 'سنت دیرینه حوزه که بر پایه آن مرجعیت یک فقیه به‌تدریج از طریق انتشار آثار علمی، تربیت شاگردان و اقبال طبیعی اهل علم تثبیت می‌شود.' },
+        { k: 'شورای عالی جامعه مدرسین', cat: 'مفهوم', d: 'بالاترین رکن رسمی جامعه مدرسین حوزه علمیه قم که مسئولیت بررسی و معرفی مراجع واجد شرایط تقلید را بر عهده دارد.' },
+        { k: 'هیئت‌رئیسه مجمع عمومی جامعه مدرسین', cat: 'مفهوم', d: 'بدنه گسترده‌تر در ساختار جامعه مدرسین؛ بیانیه ۱۱ آذر به نام هیئت‌رئیسه این مجمع صادر شد و وزن حقوقی آن با بیانیه شورای عالی متفاوت است.' },
+        { k: 'آیت‌الله محمدمهدی شب‌زنده‌دار', cat: 'چهره', d: 'فقیه عضو شورای نگهبان، دبیر شورای عالی حوزه‌های علمیه و استاد برجسته درس خارج فقه در قم.' },
+        { k: 'آیت‌الله محسن اراکی', cat: 'چهره', d: 'عضو مجلس خبرگان رهبری، عضو جامعه مدرسین قم، دبیرکل پیشین مجمع تقریب و استاد درس خارج قم.' },
+        { k: 'آیت‌الله محمد محمدی قایینی', cat: 'چهره', d: 'از اساتید باسابقه و برجسته درس خارج فقه و اصول در حوزه علمیه قم.' },
+        { k: 'آیت‌الله جواد مروی', cat: 'چهره', d: 'دبیر دوم شورای عالی حوزه‌های علمیه و استاد درس خارج فقه در قم.' },
+        { k: 'آیت‌الله رضا رمضانی', cat: 'چهره', d: 'دبیرکل مجمع جهانی اهل‌بیت(ع)، نماینده مجلس خبرگان رهبری و استاد درس خارج فقه.' },
+        { k: 'آیت‌الله سید محمدمهدی میرباقری', cat: 'چهره', d: 'عضو مجلس خبرگان رهبری و رئیس فرهنگستان علوم اسلامی قم، از چهره‌های شاخص فکری جریان انقلابی.' },
+        { k: 'آیت‌الله محمود رجبی', cat: 'چهره', d: 'عضو هیئت‌رئیسه مجلس خبرگان، عضو جامعه مدرسین و رئیس مؤسسه آموزشی و پژوهشی امام خمینی(ره).' },
+        { k: 'آیت‌الله حسن جواهری', cat: 'چهره', d: 'از اساتید برجسته درس خارج فقه در حوزه علمیه نجف اشرف (عراق)؛ دفتر ایشان ظرف ۱۲ ساعت ادعای ایران‌اینترنشنال را تکذیب کرد.' },
+        { k: 'حجت‌الاسلام سیداصغر ناظم‌زاده قمی', cat: 'چهره', d: 'پژوهشگر و نویسنده حوزوی مقیم قم با مواضع انتقادی و اصلاح‌طلبانه که نامه ۲۰ آبان خود را در ۲۲ آذر علنی کرد.' },
+        { k: 'دکتر مهراب صادق‌نیا', cat: 'چهره', d: 'استاد و پژوهشگر جامعه‌شناسی دین در دانشگاه ادیان و مذاهب قم.' },
+        { k: 'دکتر محسن حسام مظاهری', cat: 'چهره', d: 'جامعه‌شناس دین و پژوهشگر مسائل فرهنگی و مذهبی ایران معاصر.' },
+        { k: 'مهران کامروا', cat: 'چهره', d: 'استاد علوم سیاسی دانشگاه جورج‌تاون قطر و پژوهشگر شناخته‌شده مسائل ایران و خاورمیانه.' },
+        { k: 'راز زیمت', cat: 'چهره', d: 'تحلیلگر ارشد میز ایران در اندیشکده مطالعات امنیت ملی اسرائیل (INSS) و افسر اطلاعاتی پیشین رژیم صهیونیستی.' },
+        { k: 'جاناتان پاول', cat: 'چهره', d: 'مشاور امنیت ملی دولت بریتانیا و رئیس دفتر پیشین تونی بلر، شناخته‌شده به‌عنوان چهره مذاکرات پنهان لندن.' },
+        { k: 'اندیشکده رصانه (Rasanah)', cat: 'رسانه', d: 'مؤسسه بین‌المللی مطالعات ایران مستقر در ریاض، وابسته به محافل پژوهشی عربستان سعودی.' },
+        { k: 'امواج‌مدیا (Amwaj.media)', cat: 'رسانه', d: 'رسانه تحلیلی دوزبانه (انگلیسی و فارسی) مستقر در خارج با تمرکز بر ایران، عراق و خلیج فارس.' },
+        { k: 'اندیشکده INSS', cat: 'رسانه', d: 'مهم‌ترین مرکز پژوهشی راهبردی-امنیتی رژیم صهیونیستی وابسته به دانشگاه تل‌آویو.' },
+        { k: 'شورای ملی مقاومت (NCRI)', cat: 'رسانه', d: 'شاخه سیاسی-تبلیغاتی گروهک سازمان مجاهدین خلق (منافقین) در خارج از کشور.' },
+        { k: 'العربیه', cat: 'رسانه', d: 'شبکه خبری عربی‌زبان متعلق به عربستان سعودی مستقر در ریاض.' },
+        { k: 'العربی الجدید (The New Arab)', cat: 'رسانه', d: 'رسانه خبری عربی-انگلیسی مستقر در لندن با مالکیت قطری.' },
+        { k: 'نیوزکورد (Newscord)', cat: 'رسانه', d: 'سامانه تحلیلی انگلیسی‌زبان برای مقایسه قاب‌بندی رسانه‌های مختلف بین‌المللی روی یک خبر واحد.' },
+        { k: 'اندیشه ما', cat: 'رسانه', d: 'پایگاه فکری-تحلیلی داخلی با تمرکز بر یادداشت‌های حوزوی و اندیشه اسلامی.' },
+        { k: 'صدای حوزه', cat: 'رسانه', d: 'پایگاه و کانال خبری-تحلیلی حوزوی مستقر در قم.' },
+        { k: 'سهام‌نیوز', cat: 'رسانه', d: 'رسانه اینترنتی و کانال تلگرامی برون‌مرزی با لحن تند و طنزآلود علیه ساختار حاکمیت.' }
+      ];
+      const glossMap = Object.fromEntries(glossaryItems.map((x) => [x.k, x]));
+
+      // Bind static tooltips + glossary inline hints
+      document.querySelectorAll('[data-tt-title]').forEach((el) => {
+        el.addEventListener('mouseenter', (e) => showTooltip(e, {
+          title: el.dataset.ttTitle, metric: el.dataset.ttMetric, body: el.dataset.ttBody, meta: el.dataset.ttMeta
+        }));
+        el.addEventListener('mousemove', positionTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+      });
+      document.querySelectorAll('.term-hint').forEach((el) => {
+        const g = glossMap[el.dataset.gloss];
+        if (!g) return;
+        el.addEventListener('mouseenter', (e) => showTooltip(e, {
+          title: `توضیح کوتاه: ${g.k}`, metric: g.cat, body: g.d, meta: 'راهنمای سریع مدیران (معادل پاورقی سند ورد)'
+        }));
+        el.addEventListener('mousemove', positionTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+      });
+
+      // Jump links
+      document.querySelectorAll('.wiki-link').forEach((lk) => {
+        lk.addEventListener('click', () => {
+          const target = document.getElementById(lk.dataset.jump);
+          if (!target) return;
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          target.classList.add('flash-focus');
+          setTimeout(() => target.classList.remove('flash-focus'), 1500);
+        });
+      });
+
+      /* ================= CHART 1: SVG DONUT (302 ITEMS) ================= */
+      function renderDonut() {
+        const svg = document.getElementById('donutSvg');
+        const cx = 103, cy = 103, r = 74, circ = 2 * Math.PI * r;
+        const segs = [
+          { pct: 35.10, col: '#16325c', title: 'داخلی ۱: اخلاقی-سنتی', metric: '۱۰۶ مورد (۳۵.۱٪ کل | ۴۶.۷٪ داخل)', body: 'شورای عالی جامعه مدرسین، اساتید درس خارج و مطبوعات رسمی.' },
+          { pct: 14.57, col: '#0d9488', title: 'داخلی ۲: ساختاری-نهادی', metric: '۴۴ مورد (۱۴.۶٪ کل | ۱۹.۴٪ داخل)', body: 'پژوهشگران حوزوی، جامعه‌شناسان و تحلیلگران سیاسی.' },
+          { pct: 9.93,  col: '#64748b', title: 'ردیف خبری مستقیم داخل', metric: '۳۰ مورد (۹.۹٪ کل | ۱۳.۲٪ داخل)', body: 'بازتاب خبری مستقیم و بدون موضع‌گیری متن پیام ۲۱ آذر.' },
+          { pct: 8.61,  col: '#0369a1', title: 'داخلی ۳: ولایی-فقهی', metric: '۲۶ مورد (۸.۶٪ کل | ۱۱.۵٪ داخل)', body: 'اعضای خبرگان، ۳۵۸ امام جماعت و روزنامه‌های اصولگرا.' },
+          { pct: 6.95,  col: '#4f46e5', title: 'داخلی ۴: سیاسی-امنیتی', metric: '۲۱ مورد (۷.۰٪ کل | ۹.۳٪ داخل)', body: 'خطبای جمعه ۲۷ آذر، اساتید شاخص و تحلیلگران امنیتی.' },
+          { pct: 8.28,  col: '#be123c', title: 'خارجی ۱: برانداز و هجو', metric: '۲۵ مورد (۸.۳٪ کل | ۳۳.۳٪ خارج)', body: 'NCRI، سیمای آزادی، سهام‌نیوز و کانال‌های برانداز.' },
+          { pct: 8.28,  col: '#d97706', title: 'خارجی ۲: اندیشکده و تاکتیکی', metric: '۲۵ مورد (۸.۳٪ کل | ۳۳.۳٪ خارج)', body: 'INSS، رصانه، امواج‌مدیا، بی‌بی‌سی و ایران‌اینترنشنال.' },
+          { pct: 5.96,  col: '#0f766e', title: 'خارجی ۳: جهانی و عربی', metric: '۱۸ مورد (۶.۰٪ کل | ۲۴.۰٪ خارج)', body: 'رویترز، المانیتور، العربیه، العربی الجدید و نیوزکورد.' },
+          { pct: 2.32,  col: '#7c2d12', title: 'خارجی ۴: جریان‌های حاشیه‌ای', metric: '۷ مورد (۲.۳٪ کل | ۹.۳٪ خارج)', body: 'چپ، جامعه مدنی برون‌مرزی و ناظران منطقه‌ای همسو.' }
+        ];
+        let off = 0, out = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="25"/>`;
+        segs.forEach((s, idx) => {
+          const d = (s.pct / 100) * circ;
+          out += `<circle class="d-seg" data-i="${idx}" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.col}" stroke-width="25" stroke-dasharray="${Math.max(d - 2, 1)} ${circ - d + 2}" stroke-dashoffset="${-off}" transform="rotate(-90 ${cx} ${cy})" style="cursor:pointer; transition:stroke-width 0.15s ease;"/>`;
+          off += d;
+        });
+        svg.innerHTML = out;
+        svg.querySelectorAll('.d-seg').forEach((el) => {
+          const s = segs[Number(el.dataset.i)];
+          el.addEventListener('mouseenter', (e) => { el.setAttribute('stroke-width', '29'); showTooltip(e, s); });
+          el.addEventListener('mousemove', positionTooltip);
+          el.addEventListener('mouseleave', () => { el.setAttribute('stroke-width', '25'); hideTooltip(); });
+        });
+      }
+
+      /* ================= CHART 2: TIMELINE WAVE (20 ABAN - 27 AZAR) ================= */
+      const timelineEvents = [
+        { date: '۲۰ آبان', tag: 'پیشینه', v: 14, col: '#64748b', pill: '', title: 'نامه محرمانه ۴بندی حجت‌الاسلام ناظم‌زاده', metric: 'علنی‌شده در ۲۲ آذر ۱۴۰۵', body: 'تقاضای توقف تحرکات طرح مرجعیت به همراه سه بند دیگر.', meta: 'بازه پیشینه تحولات' },
+        { date: '۸ تا ۱۲ آذر', tag: 'ماجرای نجف', v: 34, col: '#64748b', pill: '', title: 'حمایت‌های اولیه قم، ماجرای نجف و گزارش بی‌بی‌سی', metric: 'تکذیب دفتر جواهری (مهر) + بی‌بی‌سی جهاد ابتدایی', body: 'انتشار فهرست ۲۵ نفره، فایل صوتی منسوب به آیت‌الله جواهری، تکذیب دفتر ایشان ظرف ۱۲ ساعت و گزارش ۱۲ آذر بی‌بی‌سی.', meta: 'بازه پیشینه تحولات' },
+        { date: '۱۱ و ۱۶ آذر', tag: 'بیانیه و نامه', v: 54, col: '#4f46e5', pill: 'نامه ~۸۰۰ روحانی', title: 'بیانیه مجمع عمومی جامعه مدرسین و نامه حدود ۸۰۰ روحانی', metric: 'اوج مطالبات پیش از پیام', body: 'صدور بیانیه ۱۱ آذر هیئت‌رئیسه مجمع عمومی و انتشار نامه حدود ۸۰۰ روحانی و استاد حوزه قم در ۱۶ آذر.', meta: 'بازه پیشینه تحولات' },
+        { date: '۲۰ آذر', tag: 'آغاز پایش', v: 48, col: '#0d9488', pill: '', title: 'مصوبه شورای عالی جامعه مدرسین و مطالبات میدانی', metric: 'احراز صلاحیت افتاء در جلسه ۲۰ آذر', body: 'تصویب صلاحیت افتاء در شورای عالی جامعه مدرسین (اعلام‌شده در ۲۴ آذر)، شعار میدان ونک و دست‌خط شیخ معتوق در کویت.', meta: 'آغاز بازه ۸ روزه پایش' },
+        { date: '۲۱ آذر', tag: 'نقطه عطف', v: 78, col: '#16325c', pill: 'پیام ۲۱ آذر', title: 'انتشار پیام رسمی رهبر انقلاب (ساعت ۱۸:۳۵)', metric: 'نپذیرفتن مرجعیت در افتاء', body: 'ارجاع بقاء بر میت به مراجع زنده واجد شرایط؛ بازتاب فوری در رسانه‌های داخلی، رویترز، بی‌بی‌سی و العربیه.', meta: 'نقطه عطف اصلی' },
+        { date: '۲۲ آذر', tag: 'قله موج', v: 96, col: '#be123c', pill: 'اوج: ۱۲۶ مورد', title: 'اوج روزانه انتشار مطالب تحلیلی', metric: '۱۲۶ مورد در یک روز (۴۱.۷٪ کل)', body: 'نامه علنی ناظم‌زاده، اطلاعیه اشکوری، نورنیوز، مطهری، منتجب‌نیا، داوری، صادق‌نیا و یادداشت راز زیمت.', meta: 'بیشترین تراکم در کل بازه' },
+        { date: '۲۳ آذر', tag: 'موج ثانویه', v: 64, col: '#d97706', pill: 'وجوهات و شورایی', title: 'درس خارج شب‌زنده‌دار، وجوهات جوان و مرجعیت شورایی', metric: '۱۰ بازنشر یادداشت روزنامه جوان', body: 'سخنان آیت‌الله شب‌زنده‌دار، یادداشت وجوهات در جوان، سخنان خاتمی درباره قانون اساسی و هشدار درباره نشست مرجعیت شورایی.', meta: 'چرخش به محورهای ثانویه' },
+        { date: '۲۴ و ۲۵ آذر', tag: 'تثبیت حوزوی', v: 72, col: '#0d9488', pill: '', title: 'بیانیه شورای عالی جامعه مدرسین، رصانه و امواج‌مدیا', metric: 'تثبیت صلاحیت + رصد اندیشکده‌ها', body: 'انتشار بیانیه ۲۴ آذر جامعه مدرسین، درس خارج آیت‌الله اراکی، برآورد رصانه، گزارش امواج‌مدیا و لغو نشست حرم امام.', meta: 'ادامه بازه پایش' },
+        { date: '۲۶ و ۲۷ آذر', tag: 'آرایش دفاعی', v: 86, col: '#16325c', pill: 'نمازهای جمعه', title: 'آرایش هماهنگ خطبای نماز جمعه و اساتید برجسته حوزه', metric: 'تهران، قم، مشهد، همدان + رمضانی و میرباقری', body: 'دفاع مبنایی خطبای جمعه ۲۷ آذر و اساتید برجسته حوزه از اصل ولایت فقیه در برابر پروژه اصلاح قانون اساسی.', meta: 'پایان بازه ۸ روزه (۲۷ آذر)' }
+      ];
+
+      function renderTimeline() {
+        const svg = document.getElementById('timelineSvg');
+        const W = 1160, H = 278, pL = 56, pR = 56, pT = 66, pB = 56;
+        const pW = W - pL - pR, pH = H - pT - pB, n = timelineEvents.length;
+        const gx = (i) => W - pR - (i * (pW / (n - 1)));
+        const gy = (v) => pT + pH - (v / 100) * pH;
+        const pts = timelineEvents.map((ev, i) => ({ x: gx(i), y: gy(ev.v), ev }));
+        const mainRight = (pts[2].x + pts[3].x) / 2, mainLeft = pL - 26;
+
+        let lD = `M ${pts[0].x} ${pts[0].y}`;
+        for (let i = 0; i < n - 1; i++) {
+          const mx = (pts[i].x + pts[i + 1].x) / 2;
+          lD += ` C ${mx} ${pts[i].y}, ${mx} ${pts[i + 1].y}, ${pts[i + 1].x} ${pts[i + 1].y}`;
+        }
+        const aD = `${lD} L ${pts[n - 1].x} ${pT + pH} L ${pts[0].x} ${pT + pH} Z`;
+
+        let m = `<defs>
+          <linearGradient id="tlArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d9488" stop-opacity="0.22"/><stop offset="100%" stop-color="#0d9488" stop-opacity="0.01"/></linearGradient>
+          <linearGradient id="tlLine" x1="1" y1="0" x2="0" y2="0"><stop offset="0%" stop-color="#94a3b8"/><stop offset="32%" stop-color="#4f46e5"/><stop offset="60%" stop-color="#be123c"/><stop offset="100%" stop-color="#16325c"/></linearGradient>
+        </defs>`;
+        m += `<rect x="${mainLeft}" y="26" width="${mainRight - mainLeft}" height="${pT + pH - 22}" rx="12" fill="rgba(13,148,136,0.055)" stroke="rgba(13,148,136,0.26)" stroke-dasharray="4 4"/>`;
+        m += `<text x="${(mainLeft + mainRight) / 2}" y="17" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">بازه پایش اصلی (۲۰ تا ۲۷ آذر ۱۴۰۵ - ۳۰۲ مورد)</text>`;
+        m += `<text x="${(pts[0].x + pts[2].x) / 2}" y="17" text-anchor="middle" font-size="12" font-weight="800" fill="#64748b">پیشینه تحولات (۲۰ آبان تا ۱۶ آذر)</text>`;
+        [25, 50, 75].forEach((lv) => { m += `<line x1="${pL - 12}" y1="${gy(lv)}" x2="${W - pR + 12}" y2="${gy(lv)}" stroke="#e2e8f0" stroke-dasharray="3 4"/>`; });
+        m += `<line x1="${pL - 12}" y1="${pT + pH}" x2="${W - pR + 12}" y2="${pT + pH}" stroke="#cbd5e1" stroke-width="1.4"/>`;
+        m += `<path d="${aD}" fill="url(#tlArea)"/><path d="${lD}" fill="none" stroke="url(#tlLine)" stroke-width="3.2" stroke-linecap="round"/>`;
+
+        pts.forEach((p, i) => {
+          const rad = (i === 4 || i === 5 || i === 8) ? 8 : 6;
+          if (i === 4 || i === 5 || i === 8) {
+            m += `<line x1="${p.x}" y1="${p.y + rad}" x2="${p.x}" y2="${pT + pH}" stroke="${p.ev.col}" stroke-opacity="0.35" stroke-dasharray="3 3" stroke-width="1.3"/>`;
+          }
+          if (p.ev.pill) {
+            if (i === 4 || i === 5 || i === 8) {
+              m += `<rect x="${p.x - 50}" y="${p.y - 36}" width="100" height="22" rx="11" fill="${p.ev.col}"/><text x="${p.x}" y="${p.y - 21}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${p.ev.pill}</text>`;
+            } else {
+              m += `<text x="${p.x}" y="${p.y - 16}" text-anchor="middle" font-size="11" font-weight="800" fill="${p.ev.col}">${p.ev.pill}</text>`;
+            }
+          }
+          m += `<text x="${p.x}" y="${pT + pH + 22}" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">${p.ev.date}</text>`;
+          m += `<text x="${p.x}" y="${pT + pH + 40}" text-anchor="middle" font-size="10.5" fill="#64748b">${p.ev.tag}</text>`;
+          m += `<g class="tl-node" data-i="${i}" style="cursor:pointer;"><circle cx="${p.x}" cy="${p.y}" r="${rad + 4}" fill="${p.ev.col}" fill-opacity="0.15"/><circle cx="${p.x}" cy="${p.y}" r="${rad}" fill="#fff" stroke="${p.ev.col}" stroke-width="3"/><circle cx="${p.x}" cy="${p.y}" r="20" fill="transparent"/></g>`;
+        });
+        svg.innerHTML = m;
+        svg.querySelectorAll('.tl-node').forEach((nd) => {
+          const ev = timelineEvents[Number(nd.dataset.i)];
+          nd.addEventListener('mouseenter', (e) => showTooltip(e, ev));
+          nd.addEventListener('mousemove', positionTooltip);
+          nd.addEventListener('mouseleave', hideTooltip);
+        });
+      }
+
+      /* ================= CHART 3: HORIZONTAL BARS (302 ITEMS) ================= */
+      const barsData = [
+        { space: 'domestic', name: '۱. نگاه اخلاقی-سنتی و پیروی از سیره علمای گذشته', sub: 'گویندگان غالب: شورای عالی جامعه مدرسین، اساتید درس خارج و مطبوعات رسمی', count: 106, totalPct: 35.1, spacePct: 46.7, dot: '#16325c', grad: 'linear-gradient(90deg,#2563eb,#16325c)', actors: 'شورای عالی جامعه مدرسین، آیات شب‌زنده‌دار، اراکی، مروی، فقیهی، سیداحمد خاتمی، شریفی، صبح نو، اطلاعات، وطن امروز و جام‌جم.' },
+        { space: 'domestic', name: '۲. نگاه ساختاری-نهادی و تفکیک کارکردی', sub: 'گویندگان غالب: پژوهشگران حوزوی، جامعه‌شناسان و تحلیلگران سیاسی', count: 44, totalPct: 14.6, spacePct: 19.4, dot: '#0d9488', grad: 'linear-gradient(90deg,#14b8a6,#0d9488)', actors: 'آیت‌الله محمدی قایینی، مهری، مسائلی، آیت پیمان، ناظم‌زاده، صادق‌نیا، مظاهری، داوری، منتجب‌نیا، مطهری و نورنیوز.' },
+        { space: 'domestic', name: '۳. ردیف خبری مستقل (بازتاب رسمی و بدون موضع‌گیری)', sub: 'گویندگان غالب: خبرگزاری‌های رسمی و مطبوعات داخلی', count: 30, totalPct: 9.9, spacePct: 13.2, dot: '#64748b', grad: 'linear-gradient(90deg,#94a3b8,#64748b)', actors: 'خبرگزاری برنا، دانشجو، رسا، هم‌میهن، آسیانیوز، قدس آنلاین، شبکه الکوثر و بازتاب رویترز در اطلاعات.' },
+        { space: 'domestic', name: '۴. نگاه ولایی-فقهی، ظرفیت افتاء و موضوع وجوهات', sub: 'گویندگان غالب: برخی اعضای خبرگان، ۳۵۸ امام جماعت و روزنامه‌های اصولگرا', count: 26, totalPct: 8.6, spacePct: 11.5, dot: '#0369a1', grad: 'linear-gradient(90deg,#38bdf8,#0369a1)', actors: 'آیات رجبی و اشکوری، نامه ۳۵۸ امام جماعت خراسان رضوی، تسنیم، تابناک، رهدار، حسین‌زاده و روزنامه جوان (تقی دژاکام).' },
+        { space: 'domestic', name: '۵. نگاه سیاسی-امنیتی و دفاع از ولایت فقیه', sub: 'گویندگان غالب: خطبای جمعه ۲۷ آذر، اساتید شاخص و تحلیلگران امنیتی', count: 21, totalPct: 7.0, spacePct: 9.3, dot: '#4f46e5', grad: 'linear-gradient(90deg,#818cf8,#4f46e5)', actors: 'آیات رمضانی، میرباقری، سیداحمد خاتمی، سعیدی، علم‌الهدی، شعبانی، مشرق‌نیوز، فارس، صدای حوزه و قنبریان.' },
+        { space: 'foreign',  name: '۶. گفتمان براندازانه، هجو سیاسی و تخریب مشروعیت', sub: 'سطح تخصص: عمدتاً غیرمتخصص در امور حوزوی (خلط اصل ۱۰۹ و وجوهات)', count: 25, totalPct: 8.3, spacePct: 33.3, dot: '#be123c', grad: 'linear-gradient(90deg,#f43f5e,#be123c)', actors: 'سیمای آزادی، وب‌سایت انگلیسی NCRI، سهام‌نیوز، شبکه کلمه، امید دانا و کانال‌های طنز تند.' },
+        { space: 'foreign',  name: '۷. تحلیل اندیشکده‌ای و خوانش «عقب‌نشینی تاکتیکی»', sub: 'سطح تخصص: ترکیبی از متخصصان (رصانه، امواج) و غیرمتخصصان (خطای جهاد ابتدایی)', count: 25, totalPct: 8.3, spacePct: 33.3, dot: '#d97706', grad: 'linear-gradient(90deg,#fbbf24,#d97706)', actors: 'INSS (راز زیمت)، رصانه، امواج‌مدیا، بی‌بی‌سی فارسی (علیجانی)، ایران‌اینترنشنال (برزگر و سینایی)، رادیو فردا و ایران‌وایر.' },
+        { space: 'foreign',  name: '۸. پوشش خبری-تحلیلی رسانه‌های جریان اصلی جهانی و عربی', sub: 'سطح تخصص: خبرگزاری‌های جهانی و برخی متخصصان اسلام‌شناسی (العربیه، کامروا)', count: 18, totalPct: 6.0, spacePct: 24.0, dot: '#0f766e', grad: 'linear-gradient(90deg,#2dd4bf,#0f766e)', actors: 'رویترز، المانیتور، استریتس تایمز، تایمز آو اسرائیل، میدل‌ایست آی، العربیه، العربی الجدید، المصری الیوم و نیوزکورد.' },
+        { space: 'foreign',  name: '۹. جریان‌های حاشیه‌ای (چپ، جامعه مدنی و ناظران منطقه‌ای)', sub: 'سطح تخصص: ترکیب جامعه مدنی برون‌مرزی و ناظران منطقه‌ای همسو', count: 7, totalPct: 2.3, spacePct: 9.3, dot: '#7c2d12', grad: 'linear-gradient(90deg,#ea580c,#7c2d12)', actors: 'پیک نت، نقدآگین، نشست صدای فرهیختگان (تفرشی و فتحی)، تریبون زمانه و الذارحی (یمن).' }
+      ];
+
+      let curSpace = 'all', curMetric = 'totalPct';
+      function renderBars() {
+        const box = document.getElementById('barsContainer');
+        const list = barsData.filter((d) => curSpace === 'all' || d.space === curSpace);
+        const maxV = Math.max(...list.map((d) => d[curMetric]));
+        box.innerHTML = '';
+        list.forEach((it) => {
+          const w = Math.max((it[curMetric] / maxV) * 100, 2.5);
+          const lbl = curMetric === 'totalPct' ? `${toFa(it.totalPct.toFixed(1))}٪ کل`
+                    : curMetric === 'spacePct' ? `${toFa(it.spacePct.toFixed(1))}٪ ${it.space === 'domestic' ? 'داخل' : 'خارج'}`
+                    : `${toFa(it.count)} مورد`;
+          const sub = `${toFa(it.count)} مورد | ${toFa(it.spacePct.toFixed(1))}٪ ${it.space === 'domestic' ? 'داخل' : 'خارج'}`;
+          const row = document.createElement('div');
+          row.className = 'bar-row';
+          row.style.setProperty('--b-dot', it.dot);
+          row.innerHTML = `
+            <div><div class="bar-title">${it.name}</div><div class="bar-sub">${it.sub}</div></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${w.toFixed(1)}%; background:${it.grad};"></div></div>
+            <div class="bar-stat num" style="color:${it.dot};">${lbl}<span class="bar-stat-sub">${sub}</span></div>
+          `;
+          row.addEventListener('mouseenter', (e) => showTooltip(e, {
+            title: it.name,
+            metric: `${toFa(it.count)} مورد | ${toFa(it.totalPct.toFixed(1))}٪ کل | ${toFa(it.spacePct.toFixed(1))}٪ ${it.space === 'domestic' ? 'فضای داخلی' : 'فضای خارجی'}`,
+            body: `<strong>چهره‌ها و رسانه‌های شاخص:</strong> ${it.actors}`,
+            meta: it.sub
+          }));
+          row.addEventListener('mousemove', positionTooltip);
+          row.addEventListener('mouseleave', hideTooltip);
+          box.appendChild(row);
+        });
+      }
+      document.getElementById('spaceSwitch').addEventListener('click', (e) => {
+        const b = e.target.closest('.switch-btn'); if (!b) return;
+        document.querySelectorAll('#spaceSwitch .switch-btn').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active'); curSpace = b.dataset.space; renderBars();
+      });
+      document.getElementById('metricSwitch').addEventListener('click', (e) => {
+        const b = e.target.closest('.switch-btn'); if (!b) return;
+        document.querySelectorAll('#metricSwitch .switch-btn').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active'); curMetric = b.dataset.metric; renderBars();
+      });
+
+      /* ================= CHART 4: FOREIGN LOLLIPOP ================= */
+      function renderLollipop() {
+        const list = barsData.filter((d) => d.space === 'foreign');
+        const box = document.getElementById('lollipopContainer');
+        box.innerHTML = '';
+        list.forEach((it) => {
+          const w = (it.count / 25) * 92;
+          const row = document.createElement('div');
+          row.className = 'lollipop-row';
+          row.style.setProperty('--l-col', it.dot);
+          row.innerHTML = `
+            <div><div class="bar-title">${it.name}</div><div class="bar-sub">${it.sub}</div></div>
+            <div class="lollipop-rail"><div class="lollipop-stem" style="width:${w.toFixed(1)}%; background:${it.dot};"><div class="lollipop-dot"></div></div></div>
+            <div class="bar-stat num" style="color:${it.dot};">${toFa(it.spacePct.toFixed(1))}٪ خارج (${toFa(it.count)})<span class="bar-stat-sub">${toFa(it.totalPct.toFixed(1))}٪ از کل ۳۰۲</span></div>
+          `;
+          row.addEventListener('mouseenter', (e) => showTooltip(e, {
+            title: it.name, metric: `${toFa(it.count)} مورد (${toFa(it.spacePct.toFixed(1))}٪ فضای خارجی)`, body: it.actors, meta: it.sub
+          }));
+          row.addEventListener('mousemove', positionTooltip);
+          row.addEventListener('mouseleave', hideTooltip);
+          box.appendChild(row);
+        });
+      }
+
+      /* ================= CHART 5-A: PROPAGATION FLOWCHART ================= */
+      const flowTracks = [
+        { num: '۱', col: '#be123c', bg: '#fff1f2', bd: '#fecdd3', stTitle: 'ایران‌اینترنشنال', stSub: '۸ و ۱۳ آذر (فایل نجف)', amps: ['NCRI', 'رادیو فردا', 'ملیون و گویا', 'سهام‌نیوز'], dashed: false, aLbl: 'هم‌سویی واژگانی', outTitle: 'خط مقاومت نجف و نفی صلاحیت', outNote: 'استناد یک‌سویه بدون ذکر تکذیبیه دفتر آیت‌الله جواهری (العربیه اجتهاد را نفی نکرد).', status: 'یافته قطعی رصدی', sc: '#0f766e', sbg: '#ccfbf1' },
+        { num: '۲', col: '#d97706', bg: '#fffbeb', bd: '#fde68a', stTitle: 'رویترز و INSS', stSub: '۲۱ و ۲۲ آذر (غیبت عمومی)', amps: ['المانیتور', 'استریتس تایمز', 'تایمز اسرائیل', 'العربی الجدید'], dashed: true, aLbl: 'تبدیل به فشار', outTitle: 'تردید در سلامت و تله پیام‌رسانی', outNote: 'بازنشر خبری رویترز قطعی است؛ هدف‌گذاری برای کشف الگوی پیام‌رسانی در سطح احتمال.', status: 'قطعی / احتمالی', sc: '#b45309', sbg: '#fef3c7' },
+        { num: '۳', col: '#4f46e5', bg: '#eef2ff', bd: '#c7d2fe', stTitle: 'سخنان خاتمی و نشست حرم', stSub: '۲۳ آذر (شورایی و قانون اساسی)', amps: ['صدای فرهیختگان', 'واکنش فارس', 'مشرق‌نیوز', 'خطبای ۲۷ آذر'], dashed: true, aLbl: 'هم‌زمانی / پیوند؟', outTitle: 'خط مرجعیت شورایی و اصلاح قانون', outNote: 'هم‌سویی موضوعی قطعی است؛ پیوند مستقیم با سفر جاناتان پاول در سطح تحلیل احتمالی.', status: 'قطعی / احتمالی', sc: '#b45309', sbg: '#fef3c7' },
+        { num: '۴', col: '#0d9488', bg: '#f0fdfa', bd: '#99f6e4', stTitle: 'مظاهری و داوری (داخل)', stSub: '۲۲ آذر (جمهوری اسلامی سوم)', amps: ['کانال‌های تحلیلی', 'امواج‌مدیا (فارسی)', 'امواج‌مدیا (انگلیسی)'], dashed: true, aLbl: 'چرخش معنایی', outTitle: 'تعمیم به «تغییر الگوی نظام»', outNote: 'مبدأ داخلی واژگان قطعی است؛ تفاوت انگیزه جامعه‌شناختی داخلی با خوانش برون‌مرزی محفوظ است.', status: 'قطعی / احتمالی', sc: '#b45309', sbg: '#fef3c7' },
+        { num: '۵', col: '#16325c', bg: '#f8fafc', bd: '#cbd5e1', stTitle: 'یادداشت روزنامه جوان', stSub: '۲۳ آذر (وجوهات در شأن ولایی)', amps: ['۱۰ رسانه داخلی', 'سهام‌نیوز', 'سایت ملیون', 'ایران‌اینترنشنال'], dashed: false, aLbl: 'بهره‌برداری معاند', outTitle: 'القای تناقض رد مرجعیت و خمس', outNote: 'تفاوت انگیزه تبیین ولایی در داخل با طنز تخریبی رسانه‌های برون‌مرزی و معاند.', status: 'یافته قطعی رصدی', sc: '#0f766e', sbg: '#ccfbf1' }
+      ];
+
+      function renderFlowTracks() {
+        const box = document.getElementById('flowTracksContainer');
+        box.innerHTML = flowTracks.map((t) => {
+          const aCol = t.dashed ? '#b45309' : t.col;
+          const dash = t.dashed ? 'stroke-dasharray="4 3"' : '';
+          return `
+            <div class="flow-track">
+              <div class="flow-origin" style="background:${t.bg}; border:1.5px solid ${t.bd}; border-right:4px solid ${t.col};">
+                <div class="flow-origin-title" style="color:${t.col};">${t.num}. ${t.stTitle}</div>
+                <div class="flow-origin-sub">${t.stSub}</div>
+              </div>
+              <div class="flow-arrow-cell" style="color:${t.col};">
+                <svg width="42" height="22" viewBox="0 0 42 22"><line x1="40" y1="11" x2="10" y2="11" stroke="${t.col}" stroke-width="2.4"/><polygon points="12,6 2,11 12,16" fill="${t.col}"/></svg>
+                <span>بازنشر</span>
+              </div>
+              <div class="flow-amps">${t.amps.map((a) => `<span class="amp-tag" style="border-color:${t.bd};">${a}</span>`).join('')}</div>
+              <div class="flow-arrow-cell" style="color:${aCol};">
+                <svg width="52" height="22" viewBox="0 0 52 22"><line x1="50" y1="11" x2="10" y2="11" stroke="${aCol}" stroke-width="2.4" ${dash}/><polygon points="12,6 2,11 12,16" fill="${aCol}"/></svg>
+                <span>${t.aLbl}</span>
+              </div>
+              <div class="flow-outcome" style="border-left:4px solid ${t.sc};">
+                <div class="flow-out-top">
+                  <span class="flow-out-title">${t.outTitle}</span>
+                  <span class="status-pill" style="background:${t.sbg}; color:${t.sc};">${t.status}</span>
+                </div>
+                <div class="flow-out-note">${t.outNote}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      /* ================= CHART 5-B: CLUSTER HUB-AND-SPOKE MAP ================= */
+      function renderClusterMap() {
+        const c = document.getElementById('clusterCanvas');
+        c.innerHTML = `
+          <svg width="1120" height="410" viewBox="0 0 1120 410" style="display:block;">
+            <defs>
+              <marker id="arR" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><polygon points="0,1 8,4.5 0,8" fill="#be123c"/></marker>
+              <marker id="arA" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><polygon points="0,1 8,4.5 0,8" fill="#d97706"/></marker>
+            </defs>
+            <rect x="576" y="8" width="536" height="394" rx="14" fill="rgba(13,148,136,0.035)" stroke="rgba(13,148,136,0.18)" stroke-dasharray="4 4"/>
+            <rect x="8" y="8" width="536" height="394" rx="14" fill="rgba(190,18,60,0.03)" stroke="rgba(190,18,60,0.18)" stroke-dasharray="4 4"/>
+            <path d="M 624 176 C 658 156, 682 138, 706 124" fill="none" stroke="#0d9488" stroke-width="2.4"/>
+            <path d="M 496 176 C 462 156, 438 138, 414 124" fill="none" stroke="#be123c" stroke-width="2.4"/>
+            <path d="M 624 234 C 658 254, 682 272, 706 286" fill="none" stroke="#4f46e5" stroke-width="2.4"/>
+            <path d="M 496 234 C 462 254, 438 272, 414 286" fill="none" stroke="#d97706" stroke-width="2.4" stroke-dasharray="5 3"/>
+            <path d="M 706 72 C 612 34, 508 34, 418 72" fill="none" stroke="#be123c" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#arR)"/>
+            <path d="M 706 340 C 612 376, 508 376, 418 340" fill="none" stroke="#d97706" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#arA)"/>
+            <circle cx="560" cy="205" r="64" fill="#16325c" stroke="#ffffff" stroke-width="4.5"/>
+            <circle cx="560" cy="205" r="70" fill="none" stroke="#16325c" stroke-opacity="0.24" stroke-width="2"/>
+          </svg>
+          <div style="position:absolute; right:24px; top:14px; font-size:0.78rem; font-weight:800; color:#0f766e;">جبهه داخلی و حوزوی</div>
+          <div style="position:absolute; left:24px; top:14px; font-size:0.78rem; font-weight:800; color:#be123c;">جبهه انتقادی، برون‌مرزی و معاند</div>
+          <div style="position:absolute; left:496px; top:166px; width:128px; text-align:center; color:#fff; line-height:1.45;">
+            <div style="font-size:0.95rem; font-weight:800;">پیام ۲۱ آذر</div>
+            <div style="font-size:0.76rem; opacity:0.92;">و مسئله مرجعیت</div>
+            <div style="font-size:0.73rem; color:#5eead4; font-weight:800; margin-top:2px;">۳۰۲ مورد رصد</div>
+          </div>
+          <div style="position:absolute; left:460px; top:20px; width:200px; text-align:center;">
+            <span style="display:inline-block; background:#fff1f2; border:1px solid #fda4af; color:#be123c; font-size:0.73rem; font-weight:800; padding:2px 10px; border-radius:999px;">بهره‌برداری ثانویه (موج وجوهات)</span>
+          </div>
+          <div style="position:absolute; left:448px; top:360px; width:224px; text-align:center;">
+            <span style="display:inline-block; background:#fffbeb; border:1px solid #fcd34d; color:#b45309; font-size:0.73rem; font-weight:800; padding:2px 10px; border-radius:999px;">بازتفسیر برون‌مرزی (تعبیر الگوی سوم)</span>
+          </div>
+
+          <div class="cluster-card" style="left:706px; top:38px; border:1.5px solid #0d9488; border-right:5px solid #0d9488;">
+            <div class="cluster-head"><span class="cluster-title" style="color:#0f766e;">زمینه ۴: هم‌سویی نهادهای حوزه و جمعه</span><span class="status-pill" style="background:#ccfbf1; color:#0f766e;">قطعی رصدی</span></div>
+            <div class="cluster-body"><strong>بازیگران:</strong> شورای عالی جامعه مدرسین، اساتید درس خارج قم و خطبای جمعه ۲۷ آذر.<br/><strong>گسست مقطعی:</strong> طرح ناهماهنگ وجوهات در ۲۳ آذر بدون توضیح فقهی پیشینی.</div>
+          </div>
+          <div class="cluster-card" style="left:22px; top:38px; border:1.5px solid #be123c; border-right:5px solid #be123c;">
+            <div class="cluster-head"><span class="cluster-title" style="color:#be123c;">زمینه ۲: خط تخریب و مقاومت قم و نجف</span><span class="status-pill" style="background:#ffe4e6; color:#be123c;">قطعی رصدی</span></div>
+            <div class="cluster-body"><strong>بازیگران:</strong> ایران‌اینترنشنال، رادیو فردا، سهام‌نیوز و شورای ملی مقاومت (NCRI).<br/><strong>الگوی مشترک:</strong> استناد یک‌سویه به فایل نجف، طنز مهر وجوهات و قیاس با سال ۱۳۷۳.</div>
+          </div>
+          <div class="cluster-card" style="left:706px; top:226px; border:1.5px solid #4f46e5; border-right:5px solid #4f46e5;">
+            <div class="cluster-head"><span class="cluster-title" style="color:#4338ca;">زمینه ۳: تفکیک کارکردی رهبری و افتاء</span><span class="status-pill" style="background:#e0e7ff; color:#4338ca;">دو مبنای مجزا</span></div>
+            <div class="cluster-body"><strong>مبنای درون‌حوزوی:</strong> نامه ۱۳۶۸ امام(ره)، فراغت استنباط و حفظ استقلال حوزه.<br/><strong>مرز انصاف:</strong> تفکیک این نگاه از برداشت‌های سکولار یا مصادره برون‌مرزی امواج‌مدیا.</div>
+          </div>
+          <div class="cluster-card" style="left:22px; top:226px; border:1.5px solid #d97706; border-right:5px solid #d97706;">
+            <div class="cluster-head"><span class="cluster-title" style="color:#b45309;">زمینه ۱: طرح الگوی شورایی و اصلاح قانون</span><span class="status-pill" style="background:#fef3c7; color:#b45309;">قطعی / احتمالی</span></div>
+            <div class="cluster-body"><strong>محور مشترک:</strong> سخنان خاتمی، نشست لغوشده حرم امام و نشست صدای فرهیختگان.<br/><strong>احتیاط روشی:</strong> هم‌زمانی موضوعی قطعی است؛ پیوند با پروژه بیرونی در سطح احتمال.</div>
+          </div>
+        `;
+      }
+
+      document.getElementById('s6TabBar').addEventListener('click', (e) => {
+        const b = e.target.closest('.switch-btn'); if (!b) return;
+        document.querySelectorAll('#s6TabBar .switch-btn').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        document.querySelectorAll('#sec-lineage .tab-panel').forEach((p) => p.classList.remove('active'));
+        document.getElementById(b.dataset.s6).classList.add('active');
+      });
+
+      /* ================= CHART 6: INTERACTIVE 2D QUADRANT BUBBLE MAP ================= */
+      function renderQuadrant() {
+        const box = document.getElementById('quadCanvas');
+        const W = 1120, H = 390, pL = 56, pR = 32, pT = 20, pB = 46;
+        const gW = W - pL - pR, gH = H - pT - pB;
+        const px = (xv) => pL + (xv / 100) * gW;
+        const py = (yv) => pT + gH - (yv / 100) * gH;
+
+        const bubbles = [
+          { t: 'داخلی ۱: اخلاقی-سنتی', c: '۱۰۶ مورد', xv: 88, yv: 72, r: 32, col: '#16325c', dx: -102, dy: -16, desc: 'تاکید بر تقوا، احترام به مراجع کهن‌سال و پیروی از سیره امام خمینی(ره) و بیانات ۱۳۷۳.' },
+          { t: 'داخلی ۳: ولایی-فقهی', c: '۲۶ مورد', xv: 62, yv: 82, r: 20, col: '#0369a1', dx: 0, dy: -42, desc: 'احراز اجتهاد جامع‌الشرایط، امکان مرجعیت بالقوه و تبیین شأن ولایی در وجوهات.' },
+          { t: 'داخلی ۴: سیاسی-امنیتی', c: '۲۱ مورد', xv: 63, yv: 57, r: 18, col: '#4f46e5', dx: -106, dy: -16, desc: 'دفاع مبنایی خطبای جمعه ۲۷ آذر و اساتید برجسته از اصل ولایت فقیه در برابر خط اصلاح قانون اساسی.' },
+          { t: 'داخلی ۲: ساختاری-نهادی', c: '۴۴ مورد', xv: 84, yv: 40, r: 24, col: '#0d9488', dx: 0, dy: 30, desc: 'تاکید بر تفکیک وظایف رهبری و افتاء، فراغت برای استنباط و حفظ استقلال نهاد حوزه.' },
+          { t: 'خارجی ۳: جهانی و عربی', c: '۱۸ مورد', xv: 48, yv: 36, r: 18, col: '#0f766e', dx: 0, dy: 24, desc: 'پوشش خبری-تحلیلی رویترز، العربیه و العربی الجدید با تمرکز بر قانون اساسی ۱۳۶۸، نبود رساله و غیبت عمومی.' },
+          { t: 'خارجی ۲: اندیشکده و معاند', c: '۲۵ مورد', xv: 29, yv: 24, r: 20, col: '#d97706', dx: 0, dy: 26, desc: 'خوانش «عقب‌نشینی تاکتیکی» در INSS، رصانه، امواج‌مدیا، بی‌بی‌سی و ایران‌اینترنشنال.' },
+          { t: 'خارجی ۱: برانداز و هجو', c: '۲۵ مورد', xv: 12, yv: 16, r: 20, col: '#be123c', dx: 10, dy: -46, desc: 'انکار صلاحیت فقهی، خلط اصل ۱۰۹ و طنز سیاسی تند در NCRI، سیمای آزادی و سهام‌نیوز.' }
+        ];
+
+        let svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;">
+          <rect x="${pL}" y="${pT}" width="${gW / 2}" height="${gH / 2}" fill="#f8fafc"/>
+          <rect x="${pL + gW / 2}" y="${pT}" width="${gW / 2}" height="${gH / 2}" fill="#f0fdf4"/>
+          <rect x="${pL}" y="${pT + gH / 2}" width="${gW / 2}" height="${gH / 2}" fill="#fff1f2"/>
+          <rect x="${pL + gW / 2}" y="${pT + gH / 2}" width="${gW / 2}" height="${gH / 2}" fill="#fefce8"/>
+          <rect x="${pL}" y="${pT}" width="${gW}" height="${gH}" fill="none" stroke="#cbd5e1" stroke-width="1.3"/>
+          <line x1="${pL + gW / 2}" y1="${pT}" x2="${pL + gW / 2}" y2="${pT + gH}" stroke="#94a3b8" stroke-dasharray="4 4"/>
+          <line x1="${pL}" y1="${pT + gH / 2}" x2="${pL + gW}" y2="${pT + gH / 2}" stroke="#94a3b8" stroke-dasharray="4 4"/>
+          <line x1="${px(84)}" y1="${py(40)}" x2="${px(48)}" y2="${py(36)}" stroke="#475569" stroke-width="1.8" stroke-dasharray="5 4"/>
+        </svg>`;
+
+        let html = svg;
+        html += `<div style="position:absolute; left:${px(54)}px; top:${py(48) - 14}px; background:#f1f5f9; border:1px solid #94a3b8; border-radius:8px; padding:3px 11px; font-size:0.74rem; font-weight:800; color:#334155;">همگرایی موضعی بر تفکیک کارکردی</div>`;
+        html += `<div style="position:absolute; left:${pL + gW - 195}px; top:${pT + 7}px; font-size:0.75rem; font-weight:700; color:#15803d;">ناحیه تثبیت ولایت و سنت حوزه</div>`;
+        html += `<div style="position:absolute; left:${pL + 10}px; top:${pT + 7}px; font-size:0.75rem; font-weight:700; color:#64748b;">ناحیه میانی بدون تقابل</div>`;
+        html += `<div style="position:absolute; left:${pL + 10}px; top:${pT + gH - 24}px; font-size:0.75rem; font-weight:700; color:#be123c;">ناحیه انکار صلاحیت و تقابل</div>`;
+        html += `<div style="position:absolute; left:${pL}px; width:${gW}px; bottom:7px; text-align:center; font-size:0.83rem; font-weight:800; color:#16325c;">محور افقی: نسبت با سنت و استقلال حوزه (چپ: انکار و تقابل  ←  راست: تکریم و پاسداشت)</div>`;
+        html += `<div style="position:absolute; left:-118px; top:${pT + gH / 2 - 12}px; width:280px; text-align:center; font-size:0.8rem; font-weight:800; color:#16325c; transform:rotate(-90deg);">نسبت با ولایت فقیه (پایین: انکار ← بالا: تثبیت)</div>`;
+
+        bubbles.forEach((b, idx) => {
+          const cx = px(b.xv), cy = py(b.yv);
+          html += `<div class="q-bubble" data-bi="${idx}" style="left:${cx - b.r}px; top:${cy - b.r}px; width:${b.r * 2}px; height:${b.r * 2}px; background:${b.col}; opacity:0.88;"></div>`;
+          html += `<div class="q-lbl" style="left:${cx + b.dx - 78}px; width:156px; top:${cy + b.dy}px;"><div style="font-size:0.79rem; font-weight:800; color:${b.col}; white-space:nowrap;">${b.t}</div><div style="font-size:0.72rem; font-weight:700; color:#475569;">(${b.c})</div></div>`;
+        });
+        box.innerHTML = html;
+        box.querySelectorAll('.q-bubble').forEach((el) => {
+          const b = bubbles[Number(el.dataset.bi)];
+          el.addEventListener('mouseenter', (e) => showTooltip(e, {
+            title: b.t, metric: b.c, body: b.desc, meta: 'جایگاه‌یابی تطبیقی بر پایه دو محور سنت حوزه و نهاد ولایت فقیه'
+          }));
+          el.addEventListener('mousemove', positionTooltip);
+          el.addEventListener('mouseleave', hideTooltip);
+        });
+      }
+
+      /* ================= SECTION 8: TABS + GLOSSARY SEARCH ================= */
+      document.getElementById('s8TabBar').addEventListener('click', (e) => {
+        const b = e.target.closest('.switch-btn'); if (!b) return;
+        document.querySelectorAll('#s8TabBar .switch-btn').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        document.querySelectorAll('#sec-matrix .tab-panel').forEach((p) => p.classList.remove('active'));
+        document.getElementById(b.dataset.s8).classList.add('active');
+      });
+
+      let gCat = 'all', gQuery = '';
+      function renderGlossary() {
+        const g = document.getElementById('glossGrid');
+        const list = glossaryItems.filter((it) => {
+          const okCat = gCat === 'all' || it.cat === gCat;
+          const okQ = !gQuery || it.k.includes(gQuery) || it.d.includes(gQuery);
+          return okCat && okQ;
+        });
+        g.innerHTML = list.length ? list.map((it) => `
+          <div class="gloss-item">
+            <div class="gloss-item-head"><span class="gloss-name">${it.k}</span><span class="gloss-cat">${it.cat}</span></div>
+            <div style="color:var(--slate-600);">${it.d}</div>
+          </div>
+        `).join('') : `<div style="font-size:0.84rem; color:var(--slate-500); padding:10px;">موردی با این عبارت یافت نشد.</div>`;
+      }
+      document.getElementById('glossSearch').addEventListener('input', (e) => { gQuery = e.target.value.trim(); renderGlossary(); });
+      document.getElementById('glossCatBar').addEventListener('click', (e) => {
+        const b = e.target.closest('.switch-btn'); if (!b) return;
+        document.querySelectorAll('#glossCatBar .switch-btn').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active'); gCat = b.dataset.gcat; renderGlossary();
+      });
+
+      /* ================= INTERACTIVE DISCUSSION & COMMENTING SYSTEM ================= */
+      // Google Apps Script Web App URL (must end with /exec). Change only this line if the URL changes.
+      const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzgZj3GUiO_Q8MRaQm0mkjScdO9F5OYWcKF7vu9y7wlAFS0zCFykAVa6s0sn-oELVGX/exec';
+      const REPORT_ID = 'report-50';
+      const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+      const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ESC_MAP[c]);
+      function sendToSheet(section, author, text) {
+        if (!SCRIPT_URL.startsWith('https://script.google.com/')) return;
+        fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ report_id: REPORT_ID, section: section, author: author, role: 'کاربر', comment: text })
+        }).catch(() => {});
+      }
+      const STORE_KEY = 'report50_dashboard_notes_v3';
+      const secTitles = {
+        narrative: 'خلاصه روایی ماجرا',
+        macro: 'توزیع کلان فضاها (نمودار ۱)',
+        fiqh: 'چارچوب ساده فقهی-حوزوی',
+        timeline: 'روند زمانی (نمودار ۲)',
+        bars: 'وزن رویکردها (نمودار ۳)',
+        foreign: 'تفکیک تخصصی خارجی (نمودار ۴)',
+        lineage: 'منشأیابی و زمینه‌های مشترک (نمودارهای ۵-الف و ۵-ب)',
+        quadrant: 'نقشه جایگاه‌یابی دومحوری (نمودار ۶)',
+        matrix: 'جدول تطبیقی و ۴ حوزه پیامدها'
+      };
+      let notes = {};
+      try { notes = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (_) { notes = {}; }
+      const saveNotes = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(notes)); } catch (_) {} };
+
+      function renderCmtPanel(sec) {
+        const panel = document.getElementById('panel-' + sec);
+        const list = notes[sec] || [];
+        document.getElementById('cnt-' + sec).textContent = toFa(list.length);
+        const itemsHtml = list.length === 0
+          ? `<div style="font-size:0.79rem; color:var(--slate-500);">هنوز حاشیه‌ای برای این بخش ثبت نشده است. نقد یا نظر کارشناسی خود را ثبت کنید.</div>`
+          : list.map((c, idx) => `
+              <div class="cmt-item">
+                <div class="cmt-item-meta"><span><span class="cmt-item-author">${esc(c.author)}</span> - ${esc(c.time)}</span><button class="cmt-item-del" data-ds="${sec}" data-di="${idx}" type="button">حذف</button></div>
+                <div>${esc(c.text)}</div>
+              </div>
+            `).join('');
+        panel.innerHTML = `
+          <div class="cmt-panel-head"><span>حاشیه‌ها و نقدهای جلسه - بخش «${secTitles[sec]}»</span><span style="font-size:0.73rem; color:var(--slate-500);">ذخیره در مرورگر + ارسال به گوگل‌شیت</span></div>
+          <div class="cmt-list">${itemsHtml}</div>
+          <form class="cmt-form" data-fs="${sec}">
+            <input class="cmt-input" name="author" placeholder="نام پژوهشگر / مدیر" required />
+            <textarea class="cmt-textarea" name="text" rows="1" placeholder="نقد جانمایی، پیشنهاد اصلاح یا حاشیه کارشناسی..." required></textarea>
+            <button class="cmt-submit" type="submit">ثبت حاشیه</button>
+          </form>
+        `;
+      }
+      Object.keys(secTitles).forEach(renderCmtPanel);
+
+      document.addEventListener('click', (e) => {
+        const t = e.target.closest('.cmt-trigger');
+        if (t) { document.getElementById('panel-' + t.dataset.cmtSec).classList.toggle('open'); return; }
+        const d = e.target.closest('.cmt-item-del');
+        if (d) { const s = d.dataset.ds, i = Number(d.dataset.di); if (notes[s]) { notes[s].splice(i, 1); saveNotes(); renderCmtPanel(s); } }
+      });
+      document.addEventListener('submit', (e) => {
+        const f = e.target.closest('.cmt-form'); if (!f) return;
+        e.preventDefault();
+        const s = f.dataset.fs, a = f.querySelector('[name=author]').value.trim(), txt = f.querySelector('[name=text]').value.trim();
+        if (!a || !txt) return;
+        if (!notes[s]) notes[s] = [];
+        const tm = new Date().toLocaleString('fa-IR', { hour: '2-digit', minute: '2-digit', month: '2-digit', day: '2-digit' });
+        notes[s].push({ author: a, text: txt, time: tm });
+        saveNotes(); renderCmtPanel(s);
+        sendToSheet(s, a, txt);
+      });
+      document.getElementById('exportNotesBtn').addEventListener('click', () => {
+        let out = '=== جمع‌بندی حاشیه‌ها و نقدهای کارگروه - گزارش شماره ۵۰ ===\n\n', any = false;
+        Object.keys(secTitles).forEach((s) => {
+          const arr = notes[s] || [];
+          if (arr.length) { any = true; out += `## ${secTitles[s]} (${toFa(arr.length)} مورد)\n`; arr.forEach((c, i) => { out += `${toFa(i + 1)}. [${c.author} | ${c.time}]: ${c.text}\n`; }); out += '\n'; }
+        });
+        if (!any) out += 'هنوز حاشیه‌ای ثبت نشده است.\n';
+        const blob = new Blob([out], { type: 'text/plain;charset=utf-8' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'report50_notes.txt'; a.click();
+      });
+
+      /* ================= MASTER FLOATING TOGGLE FOR COMMENTS ================= */
+      const MODE_KEY = 'report50_comments_enabled_v4';
+      const masterBtn = document.getElementById('cmtMasterToggle');
+      const masterLbl = document.getElementById('cmtMasterLabel');
+      let commentsEnabled = true;
+      try {
+        const saved = localStorage.getItem(MODE_KEY);
+        if (saved === 'false') commentsEnabled = false;
+      } catch (_) {}
+
+      function applyCommentsMode() {
+        document.body.classList.toggle('comments-off', !commentsEnabled);
+        masterBtn.setAttribute('aria-pressed', String(commentsEnabled));
+        masterLbl.textContent = commentsEnabled ? 'حاشیه‌نویسی: فعال' : 'حاشیه‌نویسی: غیرفعال';
+        masterBtn.title = commentsEnabled
+          ? 'کلیک برای غیرفعال کردن کامل حاشیه‌نویسی (نمای پاک ارائه)'
+          : 'کلیک برای فعال کردن مجدد حاشیه‌نویسی';
+        if (!commentsEnabled) {
+          document.querySelectorAll('.cmt-panel.open').forEach((p) => p.classList.remove('open'));
+        }
+      }
+
+      masterBtn.addEventListener('click', () => {
+        commentsEnabled = !commentsEnabled;
+        try { localStorage.setItem(MODE_KEY, String(commentsEnabled)); } catch (_) {}
+        applyCommentsMode();
+      });
+      applyCommentsMode();
+
+      /* INIT ALL 7 CHARTS & GLOSSARY */
+      renderDonut();
+      renderTimeline();
+      renderBars();
+      renderLollipop();
+      renderFlowTracks();
+      renderClusterMap();
+      renderQuadrant();
+      renderGlossary();
+    })();
+  </script>
 </body>
 </html>
