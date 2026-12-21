@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
       panel.classList.toggle('open');
       if (panel.classList.contains('open') && !panel.innerHTML.trim()) {
         panel.innerHTML =
-          '<div style="font-size:0.85rem;">بخش حاشیه‌نویسی فعال است؛ برای ذخیره آنلاین باید متغیرهای محیطی پروژه در تنظیمات Deploy ثبت شده باشند.</div>';
+          '<div style="font-size:0.85rem;">فرم نظر در حال بارگذاری است...</div>';
       }
     });
   });
