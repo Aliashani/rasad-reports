@@ -1387,6 +1387,1507 @@
       .pulse-ring, .anim-dash, .conv-dash, .cluster-hub-circle { animation: none !important; }
     }
 
+
+    /* ================= VIEW MODE TOGGLE & MOBILE BOTTOM NAV BAR ================= */
+    .view-mode-btn {
+      font-family: var(--font-ui);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: var(--slate-100);
+      color: var(--navy);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .view-mode-btn:hover {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+    body.mobile-tabs-on .view-mode-btn {
+      background: #f0fdfa;
+      border-color: #5eead4;
+      color: var(--teal-dark);
+    }
+    body.mobile-tabs-on .view-mode-btn:hover {
+      background: var(--teal-dark);
+      color: #ffffff;
+    }
+
+    /* Mobile App-Style Tabbed Layout */
+    body.mobile-tabs-on {
+      padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+    }
+    body.mobile-tabs-on [data-tab] {
+      display: none !important;
+    }
+    body.mobile-tabs-on [data-tab].tab-active {
+      display: block !important;
+      animation: tabFadeIn 0.22s ease;
+    }
+    body.mobile-tabs-on .kpi-grid[data-tab].tab-active {
+      display: grid !important;
+    }
+    body.mobile-tabs-on .author-bar[data-tab].tab-active {
+      display: flex !important;
+    }
+    body.mobile-tabs-on .dash-footer[data-tab].tab-active {
+      display: flex !important;
+    }
+    body.mobile-tabs-on .two-col {
+      display: block !important;
+      margin-bottom: 0;
+    }
+    body.mobile-tabs-on .two-col.two-col-empty {
+      display: none !important;
+    }
+    body.mobile-tabs-on .two-col .section-card {
+      margin-bottom: 18px;
+    }
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Fixed Bottom Navigation Bar */
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed;
+      right: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 9400;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid #cbd5e1;
+      box-shadow: 0 -8px 28px -8px rgba(15, 23, 42, 0.16);
+      padding: 6px 8px calc(7px + env(safe-area-inset-bottom, 0px));
+      direction: rtl;
+    }
+    body.mobile-tabs-on .mobile-bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+      max-width: 100%;
+    }
+    .mbn-btn {
+      font-family: var(--font-ui);
+      border: none;
+      background: transparent;
+      color: var(--slate-500);
+      border-radius: 12px;
+      padding: 6px 3px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      position: relative;
+      min-width: 0;
+    }
+    .mbn-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .mbn-btn span {
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .mbn-btn.active {
+      background: linear-gradient(135deg, rgba(22, 50, 92, 0.1) 0%, rgba(13, 148, 136, 0.13) 100%);
+      color: var(--navy);
+    }
+    .mbn-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 28px;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: linear-gradient(90deg, var(--teal), var(--navy));
+    }
+    .mbn-btn.active span { font-weight: 800; color: var(--navy); }
+    .mbn-btn.active svg { color: var(--teal-dark); }
+
+    /* Keep discreet corner toggle above bottom nav bar */
+    body.mobile-tabs-on .cmt-master-toggle {
+      bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Mobile Tap-to-Inspect Detail Sheet (fixes hover-only limitation on phones) */
+    .touch-sheet {
+      position: fixed;
+      right: 12px;
+      left: 12px;
+      bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+      z-index: 9500;
+      max-width: 560px;
+      margin: 0 auto;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #f8fafc;
+      border-radius: 15px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      box-shadow: 0 18px 42px -10px rgba(15, 23, 42, 0.52);
+      padding: 13px 15px;
+      font-size: 0.83rem;
+      line-height: 1.7;
+      display: none;
+      direction: rtl;
+    }
+    .touch-sheet.open { display: block; animation: tabFadeIn 0.16s ease; }
+    .touch-sheet-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 5px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+    }
+    .touch-sheet-title { font-weight: 800; color: #ffffff; font-size: 0.88rem; }
+    .touch-sheet-close {
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 0.95rem;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* ================= NARRATIVE <-> CHART DIRECT BINDING UI ================= */
+    .chart-ref-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 9px;
+      margin: 0 2px;
+      border-radius: 999px;
+      background: rgba(79, 70, 229, 0.09);
+      border: 1px solid rgba(79, 70, 229, 0.3);
+      color: #3730a3;
+      font-size: 0.81rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      vertical-align: baseline;
+      line-height: 1.55;
+      font-family: var(--font-main);
+    }
+    .chart-ref-pill:hover {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+      transform: translateY(-1px);
+    }
+
+    .nar-para {
+      border-radius: 10px;
+      padding: 4px 6px;
+      margin: 0 -6px;
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+    .nar-para.nar-pulse {
+      background: rgba(13, 148, 136, 0.13);
+      box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.3);
+    }
+
+    /* Story-to-Charts 6-Step Visual Guide inside Narrative Card */
+    .story-map-strip {
+      margin-top: 14px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #cbd5e1;
+    }
+    .story-map-label {
+      font-size: 0.79rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .story-map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 7px;
+    }
+    .story-map-item {
+      font-family: var(--font-main);
+      text-align: right;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-right: 3.5px solid var(--sm-col, var(--navy));
+      border-radius: 9px;
+      padding: 7px 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .story-map-item:hover {
+      background: #ffffff;
+      border-color: var(--sm-col, var(--navy));
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px -8px rgba(15, 23, 42, 0.18);
+    }
+    .story-map-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--sm-col, var(--navy));
+    }
+    .story-map-txt {
+      font-size: 0.77rem;
+      color: var(--slate-700);
+      line-height: 1.45;
+    }
+
+    /* Narrative Bridge Box placed directly above EVERY chart */
+    .narrative-bridge {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, #f0f9ff 0%, #f0fdfa 100%);
+      border: 1px solid #bae6fd;
+      border-right: 4px solid var(--teal);
+      border-radius: 11px;
+      padding: 10px 13px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      line-height: 1.72;
+      color: var(--slate-700);
+      flex-wrap: wrap;
+    }
+    .nb-content { flex: 1 1 320px; min-width: 0; }
+    .nb-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 2px;
+      flex-wrap: wrap;
+    }
+    .nb-chap {
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(22, 50, 92, 0.09);
+      color: var(--navy);
+    }
+    .nb-back-btn {
+      font-family: var(--font-main);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+      background: #ffffff;
+      border: 1px solid #99f6e4;
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      align-self: center;
+      transition: all 0.14s ease;
+    }
+    .nb-back-btn:hover {
+      background: var(--teal-dark);
+      color: #ffffff;
+      border-color: var(--teal-dark);
+    }
+
+    /* Mobile SVG Swipe Hint */
+    .mobile-swipe-hint {
+      display: none;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+      background: #f0fdfa;
+      border: 1px dashed #5eead4;
+      border-radius: 8px;
+      padding: 4px 10px;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      .mobile-swipe-hint { display: block; }
+      .dash-title { font-size: 1.24rem; }
+      .dash-subtitle { font-size: 0.83rem; }
+      .section-card { padding: 15px 13px; border-radius: 14px; }
+      .narrative-card { padding: 14px 14px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .kpi-card:last-child { grid-column: 1 / -1; }
+      .kpi-value { font-size: 1.38rem; }
+      .narrative-bridge { padding: 9px 11px; }
+      .nb-back-btn { width: 100%; text-align: center; }
+    }
+
+    /* ================= ADAPTIVE COLLAPSIBLE HEADER (MOBILE & DESKTOP) ================= */
+    .mobile-mini-bar {
+      display: none;
+    }
+    .header-collapse-desktop {
+      font-family: var(--font-ui);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--slate-600);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .header-collapse-desktop:hover {
+      background: var(--slate-100);
+      color: var(--navy);
+      border-color: var(--navy);
+    }
+
+    /* Desktop collapsed state (when user explicitly minimizes header on desktop) */
+    body:not(.mobile-tabs-on) .dash-header.is-collapsed {
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    body:not(.mobile-tabs-on) .dash-header.is-collapsed .header-kicker,
+    body:not(.mobile-tabs-on) .dash-header.is-collapsed .dash-subtitle,
+    body:not(.mobile-tabs-on) .dash-header.is-collapsed .period-pill {
+      display: none;
+    }
+    body:not(.mobile-tabs-on) .dash-header.is-collapsed .dash-title {
+      font-size: 1.06rem;
+      margin-bottom: 0;
+    }
+
+    /* Mobile App Mode Header: Ultra-compact by default, expandable on tap */
+    body.mobile-tabs-on .dash-header {
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      align-items: stretch;
+    }
+    body.mobile-tabs-on .header-collapse-desktop {
+      display: none !important;
+    }
+    body.mobile-tabs-on .mobile-mini-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+    .mmb-brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+    }
+    .mmb-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #16325c 0%, #1e4278 100%);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .mmb-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .mmb-toggle {
+      font-family: var(--font-ui);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: var(--slate-50);
+      color: var(--navy);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .mmb-toggle:hover,
+    .dash-header.mobile-expanded .mmb-toggle {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    /* Compact utility row in Mobile App Mode */
+    body.mobile-tabs-on .header-badge-group {
+      width: 100%;
+      align-items: stretch;
+      gap: 6px;
+    }
+    body.mobile-tabs-on .header-top-row {
+      width: 100%;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    body.mobile-tabs-on .report-pill,
+    body.mobile-tabs-on .period-pill {
+      display: none;
+    }
+    body.mobile-tabs-on .dash-header.mobile-expanded .report-pill,
+    body.mobile-tabs-on .dash-header.mobile-expanded .period-pill {
+      display: inline-flex;
+    }
+    body.mobile-tabs-on .header-details {
+      display: none;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-right: 3.5px solid var(--teal);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-top: 2px;
+      animation: tabFadeIn 0.18s ease;
+    }
+    body.mobile-tabs-on .dash-header.mobile-expanded .header-details {
+      display: block;
+    }
+    body.mobile-tabs-on .header-details .dash-title {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+    body.mobile-tabs-on .header-details .dash-subtitle {
+      font-size: 0.8rem;
+      line-height: 1.7;
+    }
+    body.mobile-tabs-on .header-details .header-kicker {
+      font-size: 0.74rem;
+    }
+    body.mobile-tabs-on .header-meta-mobile {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--slate-200);
+    }
+    .header-meta-mobile {
+      display: none;
+    }
+
+    /* Mobile safe font-menu alignment & cleaner viewport spacing */
+    body.mobile-tabs-on .font-menu {
+      left: 0;
+      right: auto;
+    }
+    @media (max-width: 760px) {
+      body.mobile-tabs-on {
+        padding: 6px 6px calc(84px + env(safe-area-inset-bottom, 0px));
+      }
+      body.mobile-tabs-on .dashboard-shell {
+        border-radius: 15px;
+      }
+      body.mobile-tabs-on .dashboard-inner {
+        padding: 11px 11px 14px;
+      }
+      body.mobile-tabs-on .cmt-master-toggle {
+        left: 8px;
+        bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+        height: 32px;
+        padding: 0 8px;
+        opacity: 0.42;
+      }
+      body.mobile-tabs-on .font-menu {
+        left: 0;
+        right: auto;
+      }
+    }
+
+    /* ================= COMPACT BALANCED MOBILE DENSITY (ZERO WHITESPACE WASTE, ZERO BREAKAGE) ================= */
+    @media (max-width: 760px) {
+      /* Edge-to-edge native mobile app frame */
+      body.mobile-tabs-on {
+        padding: 0 0 calc(64px + env(safe-area-inset-bottom, 0px));
+        background: #f1f5f9;
+      }
+      body.mobile-tabs-on .dashboard-shell {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        box-shadow: none;
+      }
+      body.mobile-tabs-on .dashboard-inner {
+        padding: 7px 9px 10px;
+      }
+      body.mobile-tabs-on .dash-header {
+        gap: 5px;
+        padding-bottom: 7px;
+        margin-bottom: 8px;
+      }
+
+      /* Compact section cards & headers */
+      body.mobile-tabs-on .section-card {
+        padding: 10px 10px;
+        margin-bottom: 10px;
+        border-radius: 12px;
+      }
+      body.mobile-tabs-on .two-col .section-card {
+        margin-bottom: 10px;
+      }
+      body.mobile-tabs-on .section-header {
+        margin-bottom: 8px;
+        gap: 6px;
+      }
+      body.mobile-tabs-on .section-title-box {
+        gap: 7px;
+        flex: 1 1 200px;
+      }
+      body.mobile-tabs-on .section-num {
+        width: 24px;
+        height: 24px;
+        font-size: 0.78rem;
+        border-radius: 7px;
+        margin-top: 1px;
+      }
+      body.mobile-tabs-on .section-title {
+        font-size: 0.94rem;
+        line-height: 1.34;
+      }
+      body.mobile-tabs-on .section-sub {
+        font-size: 0.73rem;
+        line-height: 1.45;
+        margin-top: 1px;
+      }
+      body.mobile-tabs-on .cmt-trigger {
+        padding: 3px 8px;
+        font-size: 0.72rem;
+        gap: 4px;
+      }
+      body.mobile-tabs-on .cmt-count {
+        min-width: 17px;
+        height: 17px;
+        font-size: 0.68rem;
+      }
+      body.mobile-tabs-on .switch-btn {
+        font-size: 0.72rem;
+        padding: 4px 8px;
+      }
+
+      /* Chart 1: Donut & Breakdown (compact, single-line headers, tight chips) */
+      body.mobile-tabs-on .donut-layout {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      body.mobile-tabs-on .donut-box {
+        width: 152px;
+        height: 152px;
+        margin: 0 auto;
+      }
+      body.mobile-tabs-on #donutSvg {
+        width: 100%;
+        height: 100%;
+      }
+      body.mobile-tabs-on .donut-center {
+        width: 84px;
+        height: 84px;
+      }
+      body.mobile-tabs-on .donut-center-val {
+        font-size: 1.42rem;
+      }
+      body.mobile-tabs-on .donut-center-sub {
+        font-size: 0.68rem;
+        margin-top: 1px;
+      }
+      body.mobile-tabs-on .donut-bars {
+        min-width: 0;
+        gap: 7px;
+      }
+      body.mobile-tabs-on .space-box {
+        padding: 8px 10px;
+        border-radius: 10px;
+      }
+      body.mobile-tabs-on .space-box-head {
+        font-size: 0.79rem;
+        margin-bottom: 5px;
+        gap: 6px;
+        flex-wrap: nowrap;
+        align-items: baseline;
+      }
+      body.mobile-tabs-on .space-box-head span:last-child {
+        flex-shrink: 0;
+        font-size: 0.75rem;
+        white-space: nowrap;
+      }
+      body.mobile-tabs-on .prog-track {
+        height: 7px;
+        margin-bottom: 6px;
+      }
+      body.mobile-tabs-on .chip-wrap {
+        gap: 4px;
+      }
+      body.mobile-tabs-on .mini-chip {
+        padding: 2px 6px;
+        font-size: 0.7rem;
+        border-radius: 6px;
+      }
+
+      /* Narrative, Stages, Roadmap & KPIs */
+      body.mobile-tabs-on .narrative-card {
+        padding: 10px 11px;
+        margin-bottom: 10px;
+        border-radius: 12px;
+      }
+      body.mobile-tabs-on .narrative-top {
+        margin-bottom: 6px;
+        gap: 6px;
+      }
+      body.mobile-tabs-on .narrative-title {
+        font-size: 0.94rem;
+      }
+      body.mobile-tabs-on .narrative-body {
+        font-size: 0.84rem;
+        line-height: 1.72;
+      }
+      body.mobile-tabs-on .narrative-body p + p {
+        margin-top: 5px;
+      }
+      body.mobile-tabs-on .chart-ref-pill {
+        font-size: 0.74rem;
+        padding: 0 7px;
+        line-height: 1.5;
+      }
+      body.mobile-tabs-on .stages-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        margin-top: 9px;
+      }
+      body.mobile-tabs-on .stage-box {
+        padding: 7px 8px;
+        font-size: 0.73rem;
+        line-height: 1.48;
+      }
+      body.mobile-tabs-on .stage-box strong {
+        font-size: 0.76rem;
+        margin-bottom: 2px;
+      }
+      body.mobile-tabs-on .story-map-strip {
+        margin-top: 9px;
+        padding: 8px 9px;
+        border-radius: 10px;
+      }
+      body.mobile-tabs-on .story-map-label {
+        font-size: 0.74rem;
+        margin-bottom: 6px;
+      }
+      body.mobile-tabs-on .story-map-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+      }
+      body.mobile-tabs-on .story-map-item {
+        padding: 5px 7px;
+        border-radius: 8px;
+      }
+      body.mobile-tabs-on .story-map-num {
+        font-size: 0.69rem;
+      }
+      body.mobile-tabs-on .story-map-txt {
+        font-size: 0.71rem;
+        line-height: 1.38;
+      }
+      body.mobile-tabs-on .kpi-grid {
+        gap: 7px;
+        margin-bottom: 10px;
+      }
+      body.mobile-tabs-on .kpi-card {
+        padding: 9px 10px 8px;
+        border-radius: 11px;
+      }
+      body.mobile-tabs-on .kpi-label {
+        font-size: 0.72rem;
+        margin-bottom: 3px;
+      }
+      body.mobile-tabs-on .kpi-tag {
+        font-size: 0.64rem;
+        padding: 1px 6px;
+      }
+      body.mobile-tabs-on .kpi-value {
+        font-size: 1.26rem;
+        margin-bottom: 2px;
+      }
+      body.mobile-tabs-on .kpi-unit {
+        font-size: 0.75rem;
+      }
+      body.mobile-tabs-on .kpi-desc {
+        font-size: 0.7rem;
+        line-height: 1.38;
+      }
+
+      /* Narrative Bridge Boxes & Auxiliary Grids */
+      body.mobile-tabs-on .narrative-bridge {
+        padding: 7px 9px;
+        margin-bottom: 9px;
+        gap: 6px;
+        font-size: 0.76rem;
+        line-height: 1.55;
+        border-radius: 9px;
+      }
+      body.mobile-tabs-on .nb-kicker {
+        font-size: 0.73rem;
+        gap: 4px;
+      }
+      body.mobile-tabs-on .nb-chap {
+        font-size: 0.65rem;
+        padding: 0 6px;
+      }
+      body.mobile-tabs-on .nb-back-btn {
+        width: auto;
+        padding: 2px 9px;
+        font-size: 0.69rem;
+        align-self: flex-end;
+      }
+      body.mobile-tabs-on .fiqh-grid,
+      body.mobile-tabs-on .peak-cards-grid,
+      body.mobile-tabs-on .err-strip,
+      body.mobile-tabs-on .impact-grid {
+        gap: 7px;
+        margin-top: 8px;
+      }
+      body.mobile-tabs-on .fiqh-card,
+      body.mobile-tabs-on .peak-card,
+      body.mobile-tabs-on .err-card,
+      body.mobile-tabs-on .impact-card {
+        padding: 8px 10px;
+        font-size: 0.76rem;
+        line-height: 1.56;
+        border-radius: 10px;
+      }
+      body.mobile-tabs-on .fiqh-title,
+      body.mobile-tabs-on .impact-title {
+        font-size: 0.83rem;
+        margin-bottom: 2px;
+      }
+      body.mobile-tabs-on .fiqh-text,
+      body.mobile-tabs-on .impact-desc {
+        font-size: 0.76rem;
+        line-height: 1.58;
+      }
+      body.mobile-tabs-on .post-window-note {
+        padding: 8px 10px;
+        font-size: 0.75rem;
+        line-height: 1.58;
+        margin-top: 9px;
+      }
+
+      /* Bars, Lollipop, Flow & Cluster Map Compactness */
+      body.mobile-tabs-on .bars-container,
+      body.mobile-tabs-on .lollipop-list {
+        gap: 6px;
+      }
+      body.mobile-tabs-on .bar-row,
+      body.mobile-tabs-on .lollipop-row {
+        padding: 7px 9px;
+        gap: 5px;
+        border-radius: 9px;
+      }
+      body.mobile-tabs-on .bar-title {
+        font-size: 0.8rem;
+      }
+      body.mobile-tabs-on .bar-sub {
+        font-size: 0.7rem;
+        margin-top: 1px;
+      }
+      body.mobile-tabs-on .bar-track {
+        height: 15px;
+      }
+      body.mobile-tabs-on .bar-stat {
+        font-size: 0.78rem;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      body.mobile-tabs-on .bar-stat-sub {
+        display: inline;
+        font-size: 0.69rem;
+      }
+      body.mobile-tabs-on .flow-track {
+        gap: 4px;
+        margin-bottom: 7px;
+      }
+      body.mobile-tabs-on .flow-origin,
+      body.mobile-tabs-on .flow-outcome {
+        padding: 7px 9px;
+      }
+      body.mobile-tabs-on .flow-amps {
+        padding: 5px 6px;
+        gap: 4px;
+      }
+      body.mobile-tabs-on .flow-arrow-cell {
+        height: 20px;
+        font-size: 0.67rem;
+      }
+      body.mobile-tabs-on .cluster-zone {
+        padding: 9px;
+        gap: 8px;
+        border-radius: 12px;
+      }
+      body.mobile-tabs-on .cluster-hub-circle {
+        width: 108px;
+        height: 108px;
+        border-width: 3px;
+        padding: 8px;
+      }
+      body.mobile-tabs-on .cluster-hub-circle strong {
+        font-size: 0.84rem;
+      }
+      body.mobile-tabs-on .cluster-hub-circle span,
+      body.mobile-tabs-on .cluster-hub-circle .hub-num {
+        font-size: 0.7rem;
+      }
+      body.mobile-tabs-on .cluster-card {
+        padding: 8px 10px;
+      }
+
+      /* Notes, Author Bar, Bottom Nav & Touch Sheet Compactness */
+      body.mobile-tabs-on .author-bar {
+        padding: 8px 10px;
+        margin-bottom: 10px;
+        gap: 7px;
+      }
+      body.mobile-tabs-on .notes-panel {
+        padding: 11px 11px;
+        margin-top: 10px;
+        border-radius: 12px;
+      }
+      body.mobile-tabs-on .mobile-bottom-nav {
+        padding: 4px 4px calc(5px + env(safe-area-inset-bottom, 0px));
+      }
+      body.mobile-tabs-on .mbn-btn {
+        padding: 4px 2px 3px;
+        gap: 2px;
+      }
+      body.mobile-tabs-on .mbn-btn svg {
+        width: 18px;
+        height: 18px;
+      }
+      body.mobile-tabs-on .mbn-btn span {
+        font-size: 0.65rem;
+      }
+      body.mobile-tabs-on .cmt-master-toggle {
+        bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+      }
+      body.mobile-tabs-on .touch-sheet {
+        bottom: calc(62px + env(safe-area-inset-bottom, 0px));
+        padding: 10px 12px;
+      }
+    }
+
+
+    /* ================= DESKTOP RIGHT-SIDE DETAILED COLLAPSIBLE DRAWER ================= */
+    .drawer-header-btn {
+      font-family: var(--font-ui);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--navy);
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .drawer-header-btn:hover,
+    body.desktop-drawer-open .drawer-header-btn {
+      background: linear-gradient(135deg, #16325c 0%, #1e4278 100%);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+    body.mobile-tabs-on .drawer-header-btn,
+    body.mobile-tabs-on .desktop-drawer,
+    body.mobile-tabs-on .drawer-edge-handle {
+      display: none !important;
+    }
+
+    /* Smooth desktop content shift when drawer is open on spacious screens */
+    body:not(.mobile-tabs-on) {
+      transition: padding-right 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (min-width: 1200px) {
+      body:not(.mobile-tabs-on).desktop-drawer-open {
+        padding-right: 302px;
+      }
+    }
+
+    /* Fixed Right-Side Glass Drawer */
+    .desktop-drawer {
+      position: fixed;
+      top: 18px;
+      right: 14px;
+      bottom: 18px;
+      width: 274px;
+      z-index: 9200;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(203, 213, 225, 0.95);
+      border-radius: 18px;
+      box-shadow: 0 20px 44px -14px rgba(15, 23, 42, 0.2), 0 4px 14px -4px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      direction: rtl;
+      transform: translateX(calc(100% + 26px));
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    body:not(.mobile-tabs-on).desktop-drawer-open .desktop-drawer {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Drawer Reading Progress Line */
+    .dd-progress-track {
+      height: 3.5px;
+      width: 100%;
+      background: var(--slate-100);
+      flex-shrink: 0;
+    }
+    .dd-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--teal) 0%, var(--indigo) 55%, var(--navy) 100%);
+      transition: width 0.14s linear;
+    }
+
+    /* Drawer Header */
+    .dd-head {
+      padding: 12px 13px 10px;
+      border-bottom: 1px solid var(--slate-200);
+      background: linear-gradient(135deg, #f8fafc 0%, #f0f9ff 100%);
+      flex-shrink: 0;
+    }
+    .dd-head-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .dd-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .dd-title-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+      flex-shrink: 0;
+    }
+    .dd-close-btn {
+      font-family: var(--font-ui);
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--slate-600);
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      transition: all 0.14s ease;
+      line-height: 1;
+    }
+    .dd-close-btn:hover {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+    .dd-head-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .dd-mini-btn {
+      font-family: var(--font-ui);
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--slate-600);
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 7px;
+      padding: 3px 8px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .dd-mini-btn:hover {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+    .dd-pct-label {
+      font-family: var(--font-ui);
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+    }
+
+    /* Drawer Scroll Body & Accordion Groups */
+    .dd-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 9px 9px 14px;
+      scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 transparent;
+    }
+    .dd-group {
+      margin-bottom: 6px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      background: transparent;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .dd-group.is-open {
+      background: rgba(248, 250, 252, 0.85);
+      border-color: var(--slate-200);
+    }
+    .dd-group.has-active {
+      border-color: rgba(13, 148, 136, 0.42);
+      background: rgba(240, 253, 250, 0.55);
+    }
+    .dd-group-btn {
+      width: 100%;
+      font-family: var(--font-main);
+      border: none;
+      background: transparent;
+      padding: 7px 9px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      cursor: pointer;
+      text-align: right;
+      color: var(--navy);
+      font-size: 0.82rem;
+      font-weight: 800;
+      transition: background 0.14s ease;
+    }
+    .dd-group-btn:hover {
+      background: rgba(22, 50, 92, 0.06);
+    }
+    .dd-g-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .dd-g-num {
+      width: 21px;
+      height: 21px;
+      border-radius: 6px;
+      background: rgba(22, 50, 92, 0.09);
+      color: var(--navy);
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .dd-group.has-active .dd-g-num {
+      background: var(--teal);
+      color: #ffffff;
+    }
+    .dd-chevron {
+      font-size: 0.74rem;
+      color: var(--slate-400);
+      transition: transform 0.2s ease, color 0.15s ease;
+      flex-shrink: 0;
+    }
+    .dd-group.is-open .dd-chevron {
+      transform: rotate(180deg);
+      color: var(--navy);
+    }
+
+    /* Collapsible Subheadings List */
+    .dd-sublist {
+      display: none;
+      padding: 0 8px 7px 6px;
+      margin-right: 18px;
+      border-right: 1.5px solid #cbd5e1;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .dd-group.is-open .dd-sublist {
+      display: flex;
+    }
+    .dd-sub-item {
+      width: 100%;
+      font-family: var(--font-main);
+      border: none;
+      background: transparent;
+      text-align: right;
+      padding: 5px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      color: var(--slate-600);
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.48;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+    .dd-sub-item:hover {
+      background: #ffffff;
+      color: var(--navy);
+      box-shadow: 0 2px 6px -3px rgba(15, 23, 42, 0.12);
+    }
+    .dd-sub-item.active {
+      background: #ffffff;
+      color: var(--teal-dark);
+      font-weight: 800;
+      box-shadow: 0 2px 8px -3px rgba(13, 148, 136, 0.24);
+      border-right: 3px solid var(--teal);
+    }
+    .dd-sub-tag {
+      font-family: var(--font-ui);
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--slate-100);
+      color: var(--slate-500);
+      flex-shrink: 0;
+    }
+    .dd-sub-item.active .dd-sub-tag {
+      background: #ccfbf1;
+      color: var(--teal-dark);
+    }
+
+    /* Drawer Footer Shortcut */
+    .dd-foot {
+      padding: 8px 11px;
+      border-top: 1px solid var(--slate-200);
+      background: var(--slate-50);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .dd-top-btn {
+      font-family: var(--font-ui);
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 4px 9px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .dd-top-btn:hover {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    /* Docked Right-Edge Handle when Drawer is Collapsed on Desktop */
+    .drawer-edge-handle {
+      position: fixed;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 9150;
+      font-family: var(--font-ui);
+      background: rgba(22, 50, 92, 0.92);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-right: none;
+      border-radius: 12px 0 0 12px;
+      padding: 12px 8px;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-shadow: -4px 6px 20px -6px rgba(15, 23, 42, 0.35);
+      transition: all 0.2s ease;
+    }
+    .drawer-edge-handle:hover {
+      background: var(--teal-dark);
+      padding-left: 11px;
+    }
+    .drawer-edge-handle span {
+      writing-mode: vertical-rl;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    body.desktop-drawer-open .drawer-edge-handle {
+      transform: translate(100%, -50%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @media (max-width: 900px) {
+      .drawer-header-btn,
+      .desktop-drawer,
+      .drawer-edge-handle {
+        display: none !important;
+      }
+    }
+    @media print {
+      .drawer-header-btn,
+      .desktop-drawer,
+      .drawer-edge-handle {
+        display: none !important;
+      }
+      body:not(.mobile-tabs-on).desktop-drawer-open {
+        padding-right: 18px !important;
+      }
+    }
+
+
+    /* ================= DESKTOP BALANCED FULL-WIDTH LAYOUT (ZERO WASTED WHITESPACE & ZERO ORPHANS) ================= */
+    body:not(.mobile-tabs-on) .dash-header {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 11px;
+      padding-bottom: 15px;
+      margin-bottom: 16px;
+    }
+    body:not(.mobile-tabs-on) .header-badge-group {
+      order: -1;
+      width: 100%;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--slate-200);
+    }
+    .header-meta-desktop {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    body.mobile-tabs-on .header-meta-desktop {
+      display: none;
+    }
+    body:not(.mobile-tabs-on) .header-details {
+      width: 100%;
+    }
+    body:not(.mobile-tabs-on) .dash-title {
+      font-size: 1.46rem;
+      line-height: 1.42;
+      margin-bottom: 6px;
+    }
+    body:not(.mobile-tabs-on) .dash-subtitle {
+      font-size: 0.89rem;
+      line-height: 1.76;
+      text-align: justify;
+    }
+    body:not(.mobile-tabs-on) .dash-header.is-collapsed {
+      gap: 8px;
+      padding-bottom: 11px;
+      margin-bottom: 14px;
+      align-items: stretch;
+    }
+    body:not(.mobile-tabs-on) .dash-header.is-collapsed .header-badge-group {
+      padding-bottom: 7px;
+    }
+    body:not(.mobile-tabs-on) .dash-header.is-collapsed .dash-title {
+      font-size: 1.1rem;
+      margin-bottom: 0;
+    }
+
+    /* Eliminate awkward 50/50 height mismatch & 2+1 orphan card void in Section 1 & 2 */
+    body:not(.mobile-tabs-on) .two-col {
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    body:not(.mobile-tabs-on) #sec-donut .donut-layout {
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 22px;
+    }
+    body:not(.mobile-tabs-on) #sec-donut .donut-box {
+      width: 192px;
+      height: 192px;
+      margin: 0;
+    }
+    body:not(.mobile-tabs-on) #sec-donut #donutSvg {
+      width: 100%;
+      height: 100%;
+    }
+    body:not(.mobile-tabs-on) #sec-donut .donut-center {
+      width: 104px;
+      height: 104px;
+    }
+    body:not(.mobile-tabs-on) #sec-donut .donut-bars {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+      align-items: stretch;
+      min-width: 0;
+    }
+    body:not(.mobile-tabs-on) #sec-donut .space-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      height: 100%;
+    }
+    body:not(.mobile-tabs-on) .fiqh-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    /* Prevent orphan cards across ALL desktop grids (even when right drawer is open!) */
+    @media (min-width: 980px) {
+      body:not(.mobile-tabs-on) .kpi-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 11px;
+      }
+      body:not(.mobile-tabs-on) .kpi-card {
+        padding: 13px 12px 11px;
+      }
+      body:not(.mobile-tabs-on) .kpi-value {
+        font-size: 1.5rem;
+      }
+      body:not(.mobile-tabs-on) .stages-grid,
+      body:not(.mobile-tabs-on) .peak-cards-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      body:not(.mobile-tabs-on) .err-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      body:not(.mobile-tabs-on) .impact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      body:not(.mobile-tabs-on) .story-map-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1220px) {
+      body:not(.mobile-tabs-on):not(.desktop-drawer-open) .story-map-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 979px) and (min-width: 761px) {
+      body:not(.mobile-tabs-on) #sec-donut .donut-layout {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      body:not(.mobile-tabs-on) #sec-donut .donut-bars {
+        grid-template-columns: 1fr;
+        width: 100%;
+      }
+      body:not(.mobile-tabs-on) .fiqh-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      body:not(.mobile-tabs-on) .stages-grid,
+      body:not(.mobile-tabs-on) .peak-cards-grid,
+      body:not(.mobile-tabs-on) .impact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      body:not(.mobile-tabs-on) .story-map-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 760px) {
+      body:not(.mobile-tabs-on) #sec-donut .donut-layout {
+        flex-wrap: wrap;
+      }
+      body:not(.mobile-tabs-on) #sec-donut .donut-bars,
+      body:not(.mobile-tabs-on) .fiqh-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      .mobile-mini-bar, .header-collapse-desktop, .header-meta-mobile { display: none !important; }
+      body.mobile-tabs-on .header-details { display: block !important; border: none !important; padding: 0 !important; background: transparent !important; }
+    }
+
+    @media print {
+      .mobile-bottom-nav, .view-mode-btn, .touch-sheet, .nb-back-btn, .mobile-swipe-hint { display: none !important; }
+      body.mobile-tabs-on [data-tab] { display: block !important; }
+      body.mobile-tabs-on .kpi-grid[data-tab] { display: grid !important; }
+    }
+
     @media print {
       .cmt-master-toggle, .cmt-trigger, .cmt-panel, .export-btn, .author-bar, .notes-panel, .font-control-wrap { display: none !important; }
     }
@@ -1397,9 +2898,19 @@
     <div class="top-accent-bar"></div>
     <div class="dashboard-inner">
 
-      <!-- HEADER -->
-      <header class="dash-header">
-        <div>
+      <!-- HEADER (ADAPTIVE: FULL ON DESKTOP, COMPACT COLLAPSIBLE DRAWER ON MOBILE) -->
+      <header class="dash-header" id="dashHeader">
+        <!-- Mobile Compact Top Strip (only shown in Mobile App Mode) -->
+        <div class="mobile-mini-bar">
+          <div class="mmb-brand">
+            <span class="mmb-badge num">گزارش ۵۰</span>
+            <span class="mmb-title">پایش مرجعیت و پیام ۲۱ آذر</span>
+          </div>
+          <button type="button" id="mobileHeaderToggle" class="mmb-toggle" aria-expanded="false" aria-controls="headerDetails">شناسنامه ▾</button>
+        </div>
+
+        <!-- Main Header Details (Always visible on Desktop unless minimized; collapsible drawer on Mobile) -->
+        <div class="header-details" id="headerDetails">
           <div class="header-kicker">
             <span class="kicker-dot"></span>
             <span>سلسله گزارش‌های پایش شناختی و راهبردی | پژوهشکده مطالعات راهبردی حوزه و روحانیت — گروه رصد و آینده‌پژوهی</span>
@@ -1408,9 +2919,22 @@
           <p class="dash-subtitle">
             <strong>روش گردآوری و جامعه آماری:</strong> پایش مستقیم منابع آشکار (<span class="term-hint" data-gloss="اوسینت">اوسینت</span>) و راستی‌آزمایی در منابع اصلی؛ احصاء و دسته‌بندی <strong class="num">۳۰۲</strong> مورد مرتبط از <strong class="num">۸۳۰</strong> مطلب اولیه (شامل خبر، یادداشت، مصاحبه، بیانیه، درس خارج، خطبه نماز جمعه و گزارش اندیشکده‌ای) در بازه <strong class="num">۲۰ تا ۲۷ آذر ۱۴۰۵</strong> با بازخوانی پیشینه از ۲۰ آبان ۱۴۰۵ <span>(این رقم صرفاً شمار مطالب پایش‌شده در این گزارش است و به‌معنای کل تولیدات فضای رسانه‌ای نیست)</span>.
           </p>
+          <div class="header-meta-mobile">
+            <span class="period-pill num" style="display:inline-flex;">بازه رصد: ۲۰ تا ۲۷ آذر ۱۴۰۵ (۸ روزه)</span>
+            <span class="period-pill num" style="display:inline-flex; background:#f0fdfa; border-color:#99f6e4; color:#0f766e;">۳۰۲ مورد از ۸۳۰ اولیه</span>
+          </div>
         </div>
+
+        <!-- Controls & Desktop Badges -->
         <div class="header-badge-group">
+          <div class="header-meta-desktop">
+            <div class="report-pill"><span>گزارش شماره ۵۰</span><span>|</span><span>پایش رصدی-تحلیلی</span></div>
+            <div class="period-pill num">بازه رصد: ۲۰ تا ۲۷ آذر ۱۴۰۵ (۸ روزه)</div>
+          </div>
           <div class="header-top-row">
+            <button type="button" id="viewModeBtn" class="view-mode-btn" title="جابه‌جایی میان نمای موبایل (دکمه‌های پایین صفحه) و نمای کامل">📱 نمای موبایل</button>
+            <button type="button" id="desktopDrawerToggle" class="drawer-header-btn" aria-expanded="false" aria-controls="desktopDrawer" title="باز و بسته کردن کشوی فهرست تفصیلی سمت راست">📑 فهرست تفصیلی</button>
+            <button type="button" id="desktopHeaderToggle" class="header-collapse-desktop" aria-expanded="true" title="باز و بسته کردن توضیحات سربرگ">جمع‌کردن سربرگ ▴</button>
             <div class="font-control-wrap" id="fontControlWrap">
               <div class="font-zoom-pill" aria-label="تنظیم قلم و اندازه نوشته">
                 <button type="button" id="fontDecBtn" title="کوچک کردن قلم">−</button>
@@ -1436,27 +2960,25 @@
                 </button>
               </div>
             </div>
-            <div class="report-pill"><span>گزارش شماره ۵۰</span><span>|</span><span>پایش رصدی-تحلیلی</span></div>
           </div>
-          <div class="period-pill num">بازه رصد: ۲۰ تا ۲۷ آذر ۱۴۰۵ (۸ روزه)</div>
         </div>
       </header>
 
       <!-- MINIMALIST AUTHOR BAR -->
-      <div class="author-bar" id="authorBar" aria-label="مشخصات نویسنده تحلیل و حاشیه">
+      <div class="author-bar" id="authorBar" data-tab="table" aria-label="مشخصات نویسنده تحلیل و حاشیه">
         <div class="author-bar-title">
           <span class="author-avatar" id="sessionAvatar">ت</span>
           <span>تحلیل و نقد گزارش</span>
         </div>
         <div class="author-bar-fields">
           <input id="sessionAuthor" class="author-input" type="text" placeholder="نام شما" />
-          <input id="sessionRole" class="author-input" type="text" placeholder="عنوان / سمت" />
+          <input id="sessionRole" class="author-input" type="text" placeholder="عنوان نویسنده" />
           <button id="jumpNotesBtn" class="author-btn" type="button">پنل جامع تحلیل‌ها و نقد</button>
         </div>
       </div>
 
       <!-- LAYER 1: PLAIN MANAGER-FRIENDLY NARRATIVE SUMMARY -->
-      <section class="narrative-card" id="sec-narrative">
+      <section class="narrative-card" id="sec-narrative" data-tab="narrative">
         <div class="narrative-top">
           <div class="narrative-title">خلاصه روایی ماجرا و بستر تحولات پساجنگ (روی کلمات خط‌چین کلیک یا اشاره کنید)</div>
           <button class="cmt-trigger" data-cmt-sec="narrative" type="button">
@@ -1465,11 +2987,14 @@
           </button>
         </div>
         <div class="narrative-body">
-          <p>
-            ماجرای مرجعیت آیت‌الله سیدمجتبی خامنه‌ای در بازه یک‌ماهه (۲۰ آبان تا ۲۷ آذر ۱۴۰۵) از یک مطالبه حوزوی و مردمی آغاز شد، با پیام کوتاه شامگاه ۲۱ آذر به نقطه عطفی در نسبت میان نهاد رهبری و نهاد مرجعیت رسید و از بامداد ۲۳ تا ۲۷ آذر به واکنش هماهنگ چهره‌های حوزوی و خطبای جمعه در دفاع از اصل ولایت فقیه پیوند خورد (<span class="wiki-link" data-jump="sec-timeline">مشاهده روند زمانی</span>). پس از بیانیه <span class="term-hint" data-gloss="هیئت‌رئیسه مجمع عمومی جامعه مدرسین">هیئت‌رئیسه مجمع عمومی جامعه مدرسین</span> (۱۱ آذر)، نامه حدود ۸۰۰ روحانی و استاد حوزه (۱۶ آذر) و مصوبه ۲۰ آذر <span class="term-hint" data-gloss="شورای عالی جامعه مدرسین">شورای عالی جامعه مدرسین</span> مبنی بر احراز صلاحیت افتاء و مرجعیت ایشان، رهبر انقلاب در پیام ۲۱ آذر عنوان <span class="term-hint" data-gloss="مرجعیت در افتاء">«مرجعیت در افتاء»</span> را نپذیرفتند و مقلدان رهبر فقید را برای <span class="term-hint" data-gloss="بقاء بر میت">بقاء بر میت</span> به مراجع زنده واجد شرایط ارجاع دادند.
+          <p class="nar-para" id="nar-p1">
+            ماجرای مرجعیت آیت‌الله سیدمجتبی خامنه‌ای در بازه یک‌ماهه (۲۰ آبان تا ۲۷ آذر ۱۴۰۵) از یک مطالبه حوزوی و مردمی آغاز شد، با پیام کوتاه شامگاه ۲۱ آذر به نقطه عطفی در نسبت میان نهاد رهبری و نهاد مرجعیت رسید و از بامداد ۲۳ تا ۲۷ آذر به واکنش هماهنگ چهره‌های حوزوی و خطبای جمعه در دفاع از اصل ولایت فقیه پیوند خورد <button type="button" class="chart-ref-pill" data-jump="sec-timeline">نمودار ۲: سیر زمانی ↗</button>. پس از بیانیه <span class="term-hint" data-gloss="هیئت‌رئیسه مجمع عمومی جامعه مدرسین">هیئت‌رئیسه مجمع عمومی جامعه مدرسین</span> (۱۱ آذر)، نامه حدود ۸۰۰ روحانی و استاد حوزه (۱۶ آذر) و مصوبه ۲۰ آذر <span class="term-hint" data-gloss="شورای عالی جامعه مدرسین">شورای عالی جامعه مدرسین</span> مبنی بر احراز صلاحیت افتاء و مرجعیت ایشان، رهبر انقلاب در پیام ۲۱ آذر عنوان <span class="term-hint" data-gloss="مرجعیت در افتاء">«مرجعیت در افتاء»</span> را نپذیرفتند و مقلدان رهبر فقید را برای <span class="term-hint" data-gloss="بقاء بر میت">بقاء بر میت</span> به مراجع زنده واجد شرایط ارجاع دادند.
           </p>
-          <p>
-            بر پایه قواعد فقهی حوزه، نپذیرفتن مرجعیت در افتاء به‌معنای نداشتن اجتهاد یا کاهش اختیارات ولی فقیه در احکام حکومتی و <span class="term-hint" data-gloss="امور حسبیه">امور حسبیه</span> نیست (<span class="wiki-link" data-jump="sec-fiqh">مشاهده چارچوب ساده فقهی</span>). از مجموع ۳۰۲ مورد پایش‌شده، ۷۵.۲٪ (۲۲۷ مورد) متعلق به داخل کشور و ۲۴.۸٪ (۷۵ مورد) متعلق به رسانه‌های خارجی و معاند بود (<span class="wiki-link" data-jump="sec-macro">نمودار توزیع کلان</span> | <span class="wiki-link" data-jump="sec-bars">وزن تمام جریان‌ها</span>). در ادامه نیز مسیر انتشار ۵ خط روایتی، ۴ زمینه مشترک فکری-رسانه‌ای و جایگاه دومحوری جریان‌ها به‌صورت تصویری ترسیم شده است (<span class="wiki-link" data-jump="sec-lineage">دیاگرام منشأیابی و گسترش‌دهنده‌ها</span> | <span class="wiki-link" data-jump="sec-quadrant">نقشه دومحوری</span>).
+          <p class="nar-para" id="nar-p2">
+            بر پایه قواعد فقهی حوزه، نپذیرفتن مرجعیت در افتاء به‌معنای نداشتن اجتهاد یا کاهش اختیارات ولی فقیه در احکام حکومتی و <span class="term-hint" data-gloss="امور حسبیه">امور حسبیه</span> نیست <button type="button" class="chart-ref-pill" data-jump="sec-fiqh">بخش ۲: چارچوب ساده فقهی ↗</button>. از مجموع ۳۰۲ مورد پایش‌شده، ۷۵.۲٪ (۲۲۷ مورد) متعلق به داخل کشور و ۲۴.۸٪ (۷۵ مورد) متعلق به رسانه‌های خارجی و معاند بود <button type="button" class="chart-ref-pill" data-jump="sec-donut">نمودار ۱: توزیع کلان ↗</button> و در رتبه‌بندی کامل جریان‌ها، نگاه «اخلاقی-سنتی» (۴۶.۷٪ داخل) دست بالا را داشت و رسانه‌های خارجی نیز بر پایه سطح آشنایی با حوزه تفکیک شدند <button type="button" class="chart-ref-pill" data-jump="sec-bars">نمودار ۳: وزن ۹ جریان ↗</button> <button type="button" class="chart-ref-pill" data-jump="sec-foreign">نمودار ۴: فضای خارجی ↗</button>.
+          </p>
+          <p class="nar-para" id="nar-p3">
+            برای روشن‌شدن ریشه موج‌های ثانویه (وجوهات، مرجعیت شورایی و غیبت عمومی)، مسیر انتشار ۵ خط روایتی و ۴ زمینه مشترک فکری-رسانه‌ای با تفکیک «یافته قطعی رصدی» از «تحلیل احتمالی» ترسیم شده <button type="button" class="chart-ref-pill" data-jump="sec-lineage">نمودار ۵: منشأیابی و ۴ زمینه ↗</button> و جایگاه همه جریان‌ها نسبت به «اصل ولایت فقیه» و «سنت حوزه» در یک نقشه دومحوری جمع‌بندی گردیده است <button type="button" class="chart-ref-pill" data-jump="sec-quadrant">نمودار ۶: نقشه دومحوری ↗</button>.
           </p>
         </div>
         <div class="stages-grid">
@@ -1478,11 +3003,40 @@
           <div class="stage-box" style="--s-color:#d97706;"><strong>مرحله ۳: طرح مباحث نهادی و غیبت عمومی</strong>تلاش برای طرح <span class="term-hint" data-gloss="مرجعیت شورایی">مرجعیت شورایی</span>، اصلاح قانون اساسی و تمرکز رسانه‌ای بر غیبت عمومی رهبری.</div>
           <div class="stage-box" style="--s-color:#0d9488;"><strong>مرحله ۴: تثبیت حوزوی و دفاع از ولایت</strong>بیانیه ۲۴ آذر شورای عالی جامعه مدرسین هم‌زمان با موضع هماهنگ خطبای نماز جمعه ۲۷ آذر.</div>
         </div>
+        <div class="story-map-strip" id="nar-roadmap">
+          <div class="story-map-label"><span>🧭</span><span>نقشه راه خواندن نمودارها بر پایه روایت بالا (با کلیک مستقیم به هر نمودار بروید):</span></div>
+          <div class="story-map-grid">
+            <button type="button" class="story-map-item" style="--sm-col:#16325c;" data-jump="sec-donut">
+              <span class="story-map-num">نمودار ۱ | توزیع کلان</span>
+              <span class="story-map-txt">سهم ۷۵.۲٪ داخل در برابر ۲۴.۸٪ خارج</span>
+            </button>
+            <button type="button" class="story-map-item" style="--sm-col:#be123c;" data-jump="sec-timeline">
+              <span class="story-map-num">نمودار ۲ | سیر زمانی</span>
+              <span class="story-map-txt">روند ۲۰ آبان تا ۲۷ آذر و اوج ۲۲ آذر (۱۲۶)</span>
+            </button>
+            <button type="button" class="story-map-item" style="--sm-col:#0d9488;" data-jump="sec-bars">
+              <span class="story-map-num">نمودار ۳ | وزن ۹ جریان</span>
+              <span class="story-map-txt">مقایسه عددی همه دیدگاه‌ها و خبرها</span>
+            </button>
+            <button type="button" class="story-map-item" style="--sm-col:#d97706;" data-jump="sec-foreign">
+              <span class="story-map-num">نمودار ۴ | فضای خارجی</span>
+              <span class="story-map-txt">تفکیک آشنایان به حوزه و ۳ خطای فقهی</span>
+            </button>
+            <button type="button" class="story-map-item" style="--sm-col:#4f46e5;" data-jump="sec-lineage">
+              <span class="story-map-num">نمودار ۵ | منشأیابی</span>
+              <span class="story-map-txt">مسیر ۵ خط روایتی و ۴ زمینه مشترک</span>
+            </button>
+            <button type="button" class="story-map-item" style="--sm-col:#0369a1;" data-jump="sec-quadrant">
+              <span class="story-map-num">نمودار ۶ | نقشه دومحوری</span>
+              <span class="story-map-txt">جایگاه جریان‌ها در نسبت با ولایت و حوزه</span>
+            </button>
+          </div>
+        </div>
         <div class="cmt-panel" id="panel-narrative"></div>
       </section>
 
       <!-- KPI STRIP -->
-      <section class="kpi-grid" aria-label="شاخص‌های کلیدی رصد">
+      <section class="kpi-grid" id="sec-kpi" aria-label="شاخص‌های کلیدی رصد" data-tab="narrative">
         <div class="kpi-card" style="--accent:#16325c; --tag-bg:rgba(22,50,92,0.1); --tag-fg:#16325c;"
              data-tt-title="کل مطالب پالایش‌شده و راستی‌آزمایی‌شده"
              data-tt-metric="۳۰۲ مورد مرتبط از ۸۳۰ مطلب اولیه"
@@ -1536,7 +3090,7 @@
 
       <!-- SECTION 1 & 2: MACRO DONUT + FIQH CONCEPTS -->
       <div class="two-col" id="sec-macro">
-        <section class="section-card">
+        <section class="section-card" id="sec-donut" data-tab="trends">
           <div class="section-header">
             <div class="section-title-box">
               <span class="section-num num">۱</span>
@@ -1550,6 +3104,7 @@
               <span class="cmt-count num" id="cnt-macro">۰</span>
             </button>
           </div>
+          <div class="narrative-bridge"><div class="nb-content"><div class="nb-kicker"><span>🔗 پیوند با متن روایت: سهم فضای داخل در برابر خارج چقدر بود؟</span><span class="nb-chap">فصل ۱ و ۴ گزارش ۵۰</span></div><div>این نمودار نشان می‌دهد سه‌چهارم مطالب (۷۵.۲٪؛ ۲۲۷ مورد) در داخل کشور و یک‌چهارم (۲۴.۸٪؛ ۷۵ مورد) در رسانه‌های خارجی تولید شده است؛ یعنی میدان اصلی بحث درون‌حوزوی و داخلی بوده است.</div></div><button type="button" class="nb-back-btn" data-jump="nar-p2">↩ بازگشت به بند مرتبط در روایت</button></div>
           <div class="donut-layout">
             <div class="donut-box">
               <svg id="donutSvg" viewBox="0 0 206 206" width="206" height="206" role="img" aria-label="نمودار حلقه‌ای سهم فضاها"></svg>
@@ -1587,7 +3142,7 @@
         </section>
 
         <!-- Plain Fiqhi Guide -->
-        <section class="section-card" id="sec-fiqh">
+        <section class="section-card" id="sec-fiqh" data-tab="narrative">
           <div class="section-header">
             <div class="section-title-box">
               <span class="section-num num">۲</span>
@@ -1623,7 +3178,7 @@
       </div>
 
       <!-- SECTION 3 (CHART 2): TIMELINE WAVE CHART -->
-      <section class="section-card" id="sec-timeline">
+      <section class="section-card" id="sec-timeline" data-tab="trends">
         <div class="section-header">
           <div class="section-title-box">
             <span class="section-num num">۳</span>
@@ -1637,6 +3192,8 @@
             <span class="cmt-count num" id="cnt-timeline">۰</span>
           </button>
         </div>
+        <div class="narrative-bridge"><div class="nb-content"><div class="nb-kicker"><span>🔗 پیوند با متن روایت: ماجرا از کجا آغاز شد و چه زمانی به اوج رسید؟</span><span class="nb-chap">فصل ۲ گزارش ۵۰</span></div><div>منحنی زیر خط سیر یک‌ماهه روایت را تصویر می‌کند: از تحرکات پیشینی (۲۰ آبان تا ۱۶ آذر)، نقطه عطف پیام شامگاه ۲۱ آذر و قله انتشار ۲۲ آذر (۱۲۶ مورد) تا موج وجوهات، بیانیه جامعه مدرسین و خطبه‌های جمعه ۲۷ آذر.</div></div><button type="button" class="nb-back-btn" data-jump="nar-p1">↩ بازگشت به بند مرتبط در روایت</button></div>
+        <div class="mobile-swipe-hint">برای دیدن عرض کامل نمودار زمانی به چپ و راست بکشید ⇆ (روی هر نقطه ضربه بزنید)</div>
         <div class="svg-stage">
           <svg id="timelineSvg" class="responsive-svg" viewBox="0 0 1180 296" role="img" aria-label="نمودار روند زمانی ۲۰ آبان تا ۲۷ آذر ۱۴۰۵"></svg>
         </div>
@@ -1662,7 +3219,7 @@
       </section>
 
       <!-- SECTION 4 (CHART 3): UNIFIED INTERACTIVE HORIZONTAL BAR CHART -->
-      <section class="section-card" id="sec-bars">
+      <section class="section-card" id="sec-bars" data-tab="streams">
         <div class="section-header">
           <div class="section-title-box">
             <span class="section-num num">۴</span>
@@ -1688,12 +3245,13 @@
             </button>
           </div>
         </div>
+        <div class="narrative-bridge"><div class="nb-content"><div class="nb-kicker"><span>🔗 پیوند با متن روایت: کدام نگاه در کل فضای رسانه‌ای دست بالا را داشت؟</span><span class="nb-chap">فصل ۴ و ۵ گزارش ۵۰</span></div><div>در مقایسه یکپارچه همه ۹ ردیف، نگاه «اخلاقی-سنتی» با ۱۰۶ مورد (۳۵.۱٪ کل؛ ۴۶.۷٪ داخل) پرتکرارترین جریان است و پس از آن نگاه «ساختاری-نهادی» (۴۴ مورد) قرار دارد. ردیف خبرهای خنثی (۳۰ مورد) جداگانه آمده تا وزن تحلیل‌ها دقیق بماند.</div></div><button type="button" class="nb-back-btn" data-jump="nar-p2">↩ بازگشت به بند مرتبط در روایت</button></div>
         <div id="barsContainer" class="bars-container"></div>
         <div class="cmt-panel" id="panel-bars"></div>
       </section>
 
       <!-- SECTION 5 (CHART 4): FOREIGN LOLLIPOP + SPECIALIST SEPARATION -->
-      <section class="section-card" id="sec-foreign">
+      <section class="section-card" id="sec-foreign" data-tab="streams">
         <div class="section-header">
           <div class="section-title-box">
             <span class="section-num num">۵</span>
@@ -1707,8 +3265,9 @@
             <span class="cmt-count num" id="cnt-foreign">۰</span>
           </button>
         </div>
+        <div class="narrative-bridge"><div class="nb-content"><div class="nb-kicker"><span>🔗 پیوند با متن روایت: رسانه‌های خارجی چقدر با قواعد حوزوی آشنا بودند؟</span><span class="nb-chap">فصل ۵ گزارش ۵۰</span></div><div>۷۵ مورد خارجی به ۴ رویکرد تقسیم شده تا تحلیلگران آشنا با سنت حوزه از رسانه‌های غیرمتخصص جدا شوند؛ کادرهای قرمز پایین نمودار دقیقاً ۳ خطای فقهی رایج رسانه‌های غیرمتخصص را نشان می‌دهند.</div></div><button type="button" class="nb-back-btn" data-jump="nar-p2">↩ بازگشت به بند مرتبط در روایت</button></div>
         <div class="lollipop-list" id="lollipopContainer"></div>
-        <div class="err-strip">
+        <div class="err-strip" id="sec-foreign-notes">
           <div class="err-card"><strong>خطای مفهومی ۱: ربط دادن به جهاد ابتدایی</strong>گزارش ۱۲ آذر بی‌بی‌سی فارسی میان مرجعیت احکام فردی با اختیارات کلان ولی فقیه در امور دفاعی و حکومتی خلط کرده است.</div>
           <div class="err-card"><strong>خطای مفهومی ۲: ادعای تناقض با اصل ۱۰۹</strong>بیانیه‌های NCRI و مسعود رجوی تفاوت «اجتهاد لازم برای رهبری» را با «پذیرش عملی فتوادادن» نادیده گرفته‌اند.</div>
           <div class="err-card"><strong>خطای مفهومی ۳: خلط خمس ولایی با افتاء</strong>سهام‌نیوز و بخشی از ایران‌اینترنشنال، شأن ولی فقیه در امور حسبیه و خمس را با دریافت وجوهات مرجعیت عبادی یکی گرفته‌اند.</div>
@@ -1720,7 +3279,7 @@
       </section>
 
       <!-- SECTION 6 (CHARTS 5-A & 5-B): VISUAL LINEAGE FLOW + 4 SHARED GROUNDS CLUSTER MAP -->
-      <section class="section-card" id="sec-lineage">
+      <section class="section-card" id="sec-lineage" data-tab="maps">
         <div class="section-header">
           <div class="section-title-box">
             <span class="section-num num">۶</span>
@@ -1740,6 +3299,8 @@
             </button>
           </div>
         </div>
+
+        <div class="narrative-bridge"><div class="nb-content"><div class="nb-kicker"><span>🔗 پیوند با متن روایت: هر روایت از کجا شروع شد و چطور گسترش یافت؟</span><span class="nb-chap">فصل ۶ گزارش ۵۰</span></div><div>ستون راست نقطه شروع هر خط روایتی، ستون میانی گسترش‌دهنده‌ها و ستون چپ خروجی نهایی را نشان می‌دهد. برچسب سبز «یافته قطعی رصدی» از برچسب زرد «تحلیل احتمالی» تفکیک شده تا از قضاوت شتاب‌زده پرهیز شود.</div></div><button type="button" class="nb-back-btn" data-jump="nar-p3">↩ بازگشت به بند مرتبط در روایت</button></div>
 
         <!-- Chart 5-A: Flow Diagram -->
         <div id="s6-flow" class="tab-panel active">
@@ -1764,7 +3325,7 @@
       </section>
 
       <!-- SECTION 7 (CHART 6): PURE RESPONSIVE SVG 2D QUADRANT BUBBLE MAP -->
-      <section class="section-card" id="sec-quadrant">
+      <section class="section-card" id="sec-quadrant" data-tab="maps">
         <div class="section-header">
           <div class="section-title-box">
             <span class="section-num num">۷</span>
@@ -1778,6 +3339,8 @@
             <span class="cmt-count num" id="cnt-quadrant">۰</span>
           </button>
         </div>
+        <div class="narrative-bridge"><div class="nb-content"><div class="nb-kicker"><span>🔗 پیوند با متن روایت: جریان‌ها نسبت به اصل ولایت فقیه و سنت حوزه کجا ایستاده‌اند؟</span><span class="nb-chap">فصل ۷ گزارش ۵۰</span></div><div>راهنمای خوانش ساده: هر کره یک جریان است و اندازه آن نشانه تعداد مطالب آن است. هرچه بالاتر = تثبیت بیشتر ولایت فقیه؛ هرچه راست‌تر = تکریم بیشتر سنت حوزه. بنابراین گوشه بالا-راست محل تمرکز جریان‌های اصلی داخلی و پایین-چپ محل رسانه‌های برانداز است.</div></div><button type="button" class="nb-back-btn" data-jump="nar-p3">↩ بازگشت به بند مرتبط در روایت</button></div>
+        <div class="mobile-swipe-hint">برای دیدن عرض کامل نقشه دومحوری به چپ و راست بکشید ⇆ (روی هر کره ضربه بزنید)</div>
         <div class="svg-stage">
           <svg id="quadSvg" class="responsive-svg" viewBox="0 0 1140 430" role="img" aria-label="نقشه جایگاه‌یابی دومحوری هفت جریان اصلی"></svg>
         </div>
@@ -1788,7 +3351,7 @@
       </section>
 
       <!-- SECTION 8: COMPARATIVE MATRIX + 4 IMPACT AREAS + QUICK GLOSSARY -->
-      <section class="section-card" id="sec-matrix">
+      <section class="section-card" id="sec-matrix" data-tab="table">
         <div class="section-header">
           <div class="section-title-box">
             <span class="section-num num">۸</span>
@@ -1916,7 +3479,7 @@
       </section>
 
       <!-- MASTER COMMENT PANEL (CLEAN & DISTRACTION-FREE) -->
-      <section class="notes-panel" id="rasad-notes-panel">
+      <section class="notes-panel" id="rasad-notes-panel" data-tab="table">
         <div class="narrative-top">
           <div class="narrative-title">پنل جامع تحلیل‌ها و نقد گزارش</div>
           <span class="num" id="rsTotalBadge" style="font-size:0.8rem; font-weight:700; color:var(--slate-600);"></span>
@@ -1946,7 +3509,7 @@
       </section>
 
       <!-- FOOTER -->
-      <footer class="dash-footer">
+      <footer class="dash-footer" id="dashFooter" data-tab="table">
         <div class="footer-right">
           <strong>منبع داده و بازه زمانی:</strong> مدیریت رصد و مطالعات راهبردی قرارگاه مقابله با جنگ ترکیبی بلاغ مبین — پژوهشکده مطالعات راهبردی حوزه و روحانیت | گروه رصد و آینده‌پژوهی. پایش منابع آشکار (اوسینت) از ۸۳۰ مطلب اولیه و راستی‌آزمایی ۳۰۲ مورد مرتبط در بازه <strong>۲۰ تا ۲۷ آذر ۱۴۰۵</strong>.
         </div>
@@ -1959,12 +3522,153 @@
     </div>
   </div>
 
+  <!-- DESKTOP RIGHT-SIDE COLLAPSIBLE EDGE HANDLE -->
+  <button type="button" id="drawerEdgeHandle" class="drawer-edge-handle" title="باز کردن کشوی فهرست تفصیلی" aria-label="باز کردن فهرست تفصیلی">
+    <span>فهرست تفصیلی</span>
+    <b style="font-size:0.82rem;">◂</b>
+  </button>
+
+  <!-- DESKTOP RIGHT-SIDE DETAILED NAVIGATION DRAWER (ACCORDION WITH SUBHEADINGS) -->
+  <aside id="desktopDrawer" class="desktop-drawer" aria-label="فهرست تفصیلی بخش‌های داشبورد">
+    <div class="dd-progress-track"><div class="dd-progress-bar" id="ddProgressBar"></div></div>
+    <div class="dd-head">
+      <div class="dd-head-top">
+        <div class="dd-title"><span class="dd-title-dot"></span><span>فهرست تفصیلی گزارش ۵۰</span></div>
+        <button type="button" id="ddCloseBtn" class="dd-close-btn" title="بستن کشوی سمت راست" aria-label="بستن کشو">×</button>
+      </div>
+      <div class="dd-head-actions">
+        <button type="button" id="ddToggleAllBtn" class="dd-mini-btn">بستن زیرعناوین</button>
+        <span id="ddPctLabel" class="dd-pct-label num">۰٪ مطالعه</span>
+      </div>
+    </div>
+
+    <div class="dd-body" id="ddBody">
+      <!-- Group 1 -->
+      <div class="dd-group is-open" data-dd-group="g1">
+        <button type="button" class="dd-group-btn" aria-expanded="true">
+          <span class="dd-g-right"><span class="dd-g-num num">۱</span><span>مقدمه، روایت و فقه</span></span>
+          <span class="dd-chevron">▾</span>
+        </button>
+        <div class="dd-sublist">
+          <button type="button" class="dd-sub-item active" data-jump="sec-narrative"><span>خلاصه روایی و ۴ مرحله</span><span class="dd-sub-tag">شروع</span></button>
+          <button type="button" class="dd-sub-item" data-jump="nar-roadmap"><span>نقشه راه خواندن نمودارها</span><span class="dd-sub-tag num">۶ گام</span></button>
+          <button type="button" class="dd-sub-item" data-jump="sec-kpi"><span>شاخص‌های کلیدی رصد</span><span class="dd-sub-tag num">۵ شاخص</span></button>
+          <button type="button" class="dd-sub-item" data-jump="sec-fiqh"><span>چارچوب ساده فقهی-حوزوی</span><span class="dd-sub-tag num">۳ معیار</span></button>
+        </div>
+      </div>
+
+      <!-- Group 2 -->
+      <div class="dd-group is-open" data-dd-group="g2">
+        <button type="button" class="dd-group-btn" aria-expanded="true">
+          <span class="dd-g-right"><span class="dd-g-num num">۲</span><span>توزیع کلان و سیر زمانی</span></span>
+          <span class="dd-chevron">▾</span>
+        </button>
+        <div class="dd-sublist">
+          <button type="button" class="dd-sub-item" data-jump="sec-donut"><span>نمودار ۱: توزیع کلان داخل و خارج</span><span class="dd-sub-tag num">۳۰۲</span></button>
+          <button type="button" class="dd-sub-item" data-jump="sec-timeline"><span>نمودار ۲: روند ۲۰ آبان تا ۲۷ آذر</span><span class="dd-sub-tag">اوج ۲۲ آذر</span></button>
+        </div>
+      </div>
+
+      <!-- Group 3 -->
+      <div class="dd-group is-open" data-dd-group="g3">
+        <button type="button" class="dd-group-btn" aria-expanded="true">
+          <span class="dd-g-right"><span class="dd-g-num num">۳</span><span>وزن جریان‌ها و فضای خارجی</span></span>
+          <span class="dd-chevron">▾</span>
+        </button>
+        <div class="dd-sublist">
+          <button type="button" class="dd-sub-item" data-jump="sec-bars"><span>نمودار ۳: وزن ۹ جریان و خبرها</span><span class="dd-sub-tag">فیلتردار</span></button>
+          <button type="button" class="dd-sub-item" data-jump="sec-foreign"><span>نمودار ۴: تفکیک فضای خارجی</span><span class="dd-sub-tag num">۷۵ مورد</span></button>
+          <button type="button" class="dd-sub-item" data-jump="sec-foreign-notes"><span>۳ خطای مفهومی و پی‌نوشت رصانه</span><span class="dd-sub-tag">تکمیلی</span></button>
+        </div>
+      </div>
+
+      <!-- Group 4 -->
+      <div class="dd-group is-open" data-dd-group="g4">
+        <button type="button" class="dd-group-btn" aria-expanded="true">
+          <span class="dd-g-right"><span class="dd-g-num num">۴</span><span>منشأیابی و نقشه دومحوری</span></span>
+          <span class="dd-chevron">▾</span>
+        </button>
+        <div class="dd-sublist">
+          <button type="button" class="dd-sub-item" data-jump="sec-lineage" data-subtab="s6-flow"><span>نمودار ۵-الف: دیاگرام ۵ خط روایتی</span><span class="dd-sub-tag">جریانی</span></button>
+          <button type="button" class="dd-sub-item" data-jump="sec-lineage" data-subtab="s6-cluster"><span>نمودار ۵-ب: نقشه ۴ زمینه مشترک</span><span class="dd-sub-tag">خوشه‌ای</span></button>
+          <button type="button" class="dd-sub-item" data-jump="sec-quadrant"><span>نمودار ۶: نقشه دومحوری جریان‌ها</span><span class="dd-sub-tag num">۷ جریان</span></button>
+        </div>
+      </div>
+
+      <!-- Group 5 -->
+      <div class="dd-group is-open" data-dd-group="g5">
+        <button type="button" class="dd-group-btn" aria-expanded="true">
+          <span class="dd-g-right"><span class="dd-g-num num">۵</span><span>جدول تطبیقی، پیامدها و واژه‌نامه</span></span>
+          <span class="dd-chevron">▾</span>
+        </button>
+        <div class="dd-sublist">
+          <button type="button" class="dd-sub-item" data-jump="sec-matrix" data-subtab="s8-table"><span>جدول تطبیقی ۷ جریان اصلی</span><span class="dd-sub-tag">ارزیابی</span></button>
+          <button type="button" class="dd-sub-item" data-jump="sec-matrix" data-subtab="s8-impacts"><span>۴ حوزه پیامدها و سکوت‌های معنادار</span><span class="dd-sub-tag">تحلیلی</span></button>
+          <button type="button" class="dd-sub-item" data-jump="sec-matrix" data-subtab="s8-glossary"><span>راهنمای افراد، رسانه‌ها و مفاهیم</span><span class="dd-sub-tag num">۸۴ مدخل</span></button>
+        </div>
+      </div>
+
+      <!-- Group 6 -->
+      <div class="dd-group is-open" data-dd-group="g6">
+        <button type="button" class="dd-group-btn" aria-expanded="true">
+          <span class="dd-g-right"><span class="dd-g-num num">۶</span><span>مشارکت، تحلیل و نقد گزارش</span></span>
+          <span class="dd-chevron">▾</span>
+        </button>
+        <div class="dd-sublist">
+          <button type="button" class="dd-sub-item" data-jump="authorBar"><span>مشخصات نویسنده تحلیل</span><span class="dd-sub-tag">پروفایل</span></button>
+          <button type="button" class="dd-sub-item" data-jump="rasad-notes-panel"><span>پنل جامع تحلیل‌ها و نقد گزارش</span><span class="dd-sub-tag">ثبت نظر</span></button>
+          <button type="button" class="dd-sub-item" data-jump="dashFooter"><span>منبع داده و خروجی جلسه</span><span class="dd-sub-tag">TXT</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dd-foot">
+      <button type="button" id="ddBackTopBtn" class="dd-top-btn">↑ بازگشت به بالا</button>
+      <span style="font-size:0.69rem; color:var(--slate-400); font-weight:700;">نمای دسکتاپ</span>
+    </div>
+  </aside>
+
   <!-- DISCREET CORNER TOGGLE FOR PRESENTATION / CLEAN PRINT MODE -->
   <button id="cmtMasterToggle" class="cmt-master-toggle" type="button" title="مخفی یا نمایان کردن پنل تحلیل و حاشیه‌نویسی برای ارائه">
     <span class="cmt-t-dot"></span>
     <span>💬</span>
     <span class="cmt-t-label">حالت ارائه (مخفی‌سازی پنل تحلیل)</span>
   </button>
+
+  <!-- MOBILE TOUCH DETAIL SHEET (TAP-TO-INSPECT ON PHONES) -->
+  <div id="touchSheet" class="touch-sheet" role="dialog" aria-live="polite">
+    <div class="touch-sheet-head">
+      <div class="touch-sheet-title" id="tsTitle"></div>
+      <button type="button" id="tsClose" class="touch-sheet-close" aria-label="بستن">×</button>
+    </div>
+    <div class="tt-metric" id="tsMetric"></div>
+    <div id="tsBody"></div>
+    <div class="tt-meta" id="tsMeta"></div>
+  </div>
+
+  <!-- FIXED MOBILE BOTTOM NAVIGATION BAR (APP-LIKE TABS) -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="ناوبری بخش‌های داشبورد">
+    <button type="button" class="mbn-btn active" data-mbn="narrative">
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>روایت و فقه</span>
+    </button>
+    <button type="button" class="mbn-btn" data-mbn="trends">
+      <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-3 3"/></svg>
+      <span>توزیع و روند</span>
+    </button>
+    <button type="button" class="mbn-btn" data-mbn="streams">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span>جریان‌ها</span>
+    </button>
+    <button type="button" class="mbn-btn" data-mbn="maps">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/><circle cx="16" cy="8" r="1.6" fill="currentColor"/><circle cx="8" cy="16" r="1.6" fill="currentColor"/></svg>
+      <span>نقشه‌ها</span>
+    </button>
+    <button type="button" class="mbn-btn" data-mbn="table">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+      <span>جدول و تحلیل</span>
+    </button>
+  </nav>
 
   <script>
   (() => {
@@ -2098,13 +3802,50 @@
     }
     function hideTooltip() { tt.classList.remove('visible'); }
 
+    const touchSheet = document.getElementById('touchSheet');
+    const tsTitle = document.getElementById('tsTitle');
+    const tsMetric = document.getElementById('tsMetric');
+    const tsBody = document.getElementById('tsBody');
+    const tsMeta = document.getElementById('tsMeta');
+    const isTouchLike = () => window.matchMedia('(hover: none), (pointer: coarse)').matches || window.innerWidth <= 900;
+
+    function openTouchSheet(p) {
+      if (!touchSheet) return;
+      tsTitle.textContent = p.title || '';
+      tsMetric.textContent = p.metric || '';
+      tsMetric.style.display = p.metric ? 'inline-block' : 'none';
+      tsBody.textContent = p.body || '';
+      tsMeta.textContent = p.meta || '';
+      tsMeta.style.display = p.meta ? 'block' : 'none';
+      touchSheet.classList.add('open');
+    }
+    function closeTouchSheet() {
+      touchSheet?.classList.remove('open');
+    }
+    document.getElementById('tsClose')?.addEventListener('click', closeTouchSheet);
+    document.addEventListener('click', (e) => {
+      if (touchSheet?.classList.contains('open') && !touchSheet.contains(e.target) && !e.target.closest('[data-tt-bound="1"]')) {
+        closeTouchSheet();
+      }
+    });
+
     function bindTooltipEl(el, getPayload) {
+      el.dataset.ttBound = '1';
       el.addEventListener('mouseenter', (e) => {
+        if (isTouchLike()) return;
         const p = getPayload();
         showTooltip(e, p.title, p.metric, p.body, p.meta);
       });
-      el.addEventListener('mousemove', moveTooltip);
+      el.addEventListener('mousemove', (e) => {
+        if (!isTouchLike()) moveTooltip(e);
+      });
       el.addEventListener('mouseleave', hideTooltip);
+      el.addEventListener('click', (e) => {
+        if (!isTouchLike()) return;
+        if (e.target.closest('a, button')) return;
+        e.stopPropagation();
+        openTouchSheet(getPayload());
+      });
     }
 
     const INLINE_GLOSSARY = {"اوسینت": "روش علمی گردآوری، راستی‌آزمایی و تحلیل اطلاعات صرفاً از منابع عمومی و در دسترس همگان (خبرگزاری‌ها، وب‌سایت‌ها، شبکه‌های اجتماعی و گزارش‌های منتشرشده).", "هیئت‌رئیسه مجمع عمومی جامعه مدرسین": "بدنه‌ای گسترده‌تر در ساختار جامعه مدرسین؛ بیانیه ۱۱ آذر به نام هیئت‌رئیسه این مجمع صادر شد و وزن حقوقی آن با بیانیه رسمی شورای عالی جامعه مدرسین متفاوت است.", "شورای عالی جامعه مدرسین": "بالاترین رکن رسمی جامعه مدرسین قم که از دهه‌ها پیش مسئولیت بررسی و معرفی مراجع واجد شرایط تقلید را بر عهده داشته‌است.", "مرجعیت در افتاء": "پاسخ‌گویی به استفتائات و بیان احکام فردی و عبادی مردم در قالب رساله عملیه؛ این شأن از مسئولیت «ولایت فقیه» در احکام حکومتی و اداره کلان کشور متمایز است.", "بقاء بر میت": "ادامه تقلید مقلدان یک مرجع تقلید پس از درگذشت او، که طبق فقه شیعه منوط به اجازه و فتوای یک مجتهد زنده واجد شرایط است.", "امور حسبیه": "اموری در جامعه اسلامی که به هیچ وجه نباید بر زمین بماند (مانند حفظ نظم عمومی، سرپرستی ایتام و ساماندهی وجوهات شرعی) و سرپرستی آن‌ها بر عهده فقیه جامع‌الشرایط و ولی فقیه است.", "مرجعیت شورایی": "ایده‌ای که پیشنهاد می‌کند به‌جای تقلید از یک فقیه مشخص، شورایی از فقها تشکیل شده و نظر اکثریت آنان به‌عنوان حکم شرعی اعلام شود؛ این ایده در سنت رایج فقه شیعه پذیرفته نشده و از سوی برخی منتقدان زمینه‌ساز طرح «رهبری شورایی» تلقی می‌شود.", "اصل ۱۰۹": "پس از بازنگری سال ۱۳۶۸، شرط «مرجعیت بالفعل» از شرایط رهبری حذف شد و صلاحیت علمی لازم برای افتاء (اجتهاد)، عدالت و تقوا، و بینش صحیح سیاسی-اجتماعی و مدیریت کافی برای رهبری تعیین گردید.", "واجب عینی": "تکلیفی که مستقیماً بر عهده فرد معینی قرار دارد و با اقدام دیگران از او ساقط نمی‌شود (برخلاف واجب کفایی که با قیام عده‌ای به اندازه کفایت از دیگران ساقط می‌گردد).", "تفرّغ برای استنباط": "داشتن فراغت کامل فکری و زمانی برای تحقیق عمیق فقهی و استخراج احکام شرعی؛ برخی فقها معتقدند مشغله سنگین اداره کشور، فراغت لازم برای فتوادادن در همه جزئیات فقهی را باقی نمی‌گذارد.", "دو شاهد تاریخی (امام خمینی و آیت‌الله بروجردی)": "امام خمینی(ره) به‌دلیل سنگینی مسئولیت اداره کشور و کمبود فرصت، بخشی از استفتائات و پرسش‌های فقهی جزئی را به دیگر فقها و علما ارجاع می‌دادند؛ همچنین نقل شده است که آیت‌الله‌العظمی بروجردی در دوران زعامت و مشغله فراوان مرجعیت در قم، از فراغت علمی و فرصت تحقیق عمیق فقهی در سال‌های پیش از آن (دوران اقامت در بروجرد) با حسرت یاد می‌کردند.", "نامه ۹ اردیبهشت ۱۳۶۸ امام خمینی(ره)": "امام خمینی(ره) در این نامه تصریح کردند که از ابتدا معتقد بوده‌اند شرط «مرجعیت» برای رهبری لازم نیست و «مجتهد عادل مورد تایید خبرگان محترم سراسر کشور کفایت می‌کند»؛ همین نامه مبنای بازنگری اصل ۱۰۹ قانون اساسی قرار گرفت.", "بیانات ۲۳ آذر ۱۳۷۳ رهبر شهید انقلاب": "پس از ارتحال آیت‌الله‌العظمی اراکی و معرفی رهبر انقلاب در فهرست هفت‌نفره مراجع از سوی جامعه مدرسین قم، ایشان در جمع مردم تصریح کردند که به‌دلیل سنگینی بار مسئولیت رهبری، پذیرش بار مرجعیت در داخل کشور را به صلاح نمی‌دانند و از قبول آن معذورند (درحالی‌که برای خارج از کشور حکم مسئله را متفاوت دانستند) و بر حضور مراجع برجسته و واجد شرایط در حوزه قم تاکید کردند.", "تعیّن تدریجی": "سنت دیرینه حوزه‌های علمیه که بر پایه آن، مرجعیت یک فقیه به‌جای تبلیغات شتاب‌زده، به‌مرور زمان و با انتشار آثار علمی، تربیت شاگردان و اقبال طبیعی اهل علم و مردم تثبیت می‌شود."};
@@ -2128,18 +3869,255 @@
       }));
     });
 
-    /* ================= WIKI SMOOTH JUMP ================= */
-    document.querySelectorAll('[data-jump]').forEach((el) => {
-      el.addEventListener('click', () => {
-        const target = document.getElementById(el.getAttribute('data-jump'));
-        if (!target) return;
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        target.classList.remove('flash-focus');
+    /* ================= MOBILE BOTTOM BAR & SMART CROSS-TAB JUMP ================= */
+    const VIEW_MODE_KEY = 'rasad_report50_viewmode';
+    const viewModeBtn = document.getElementById('viewModeBtn');
+    const dashHeaderEl = document.getElementById('dashHeader');
+    const mobileHeaderToggle = document.getElementById('mobileHeaderToggle');
+    const desktopHeaderToggle = document.getElementById('desktopHeaderToggle');
+    const twoColEl = document.getElementById('sec-macro');
+    let activeMobileTab = 'narrative';
+
+    function setMobileHeaderExpanded(expanded) {
+      if (!dashHeaderEl) return;
+      dashHeaderEl.classList.toggle('mobile-expanded', expanded);
+      if (mobileHeaderToggle) {
+        mobileHeaderToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        mobileHeaderToggle.textContent = expanded ? 'بستن شناسنامه ▴' : 'شناسنامه ▾';
+      }
+    }
+
+    mobileHeaderToggle?.addEventListener('click', () => {
+      const next = !dashHeaderEl?.classList.contains('mobile-expanded');
+      setMobileHeaderExpanded(next);
+    });
+
+    desktopHeaderToggle?.addEventListener('click', () => {
+      if (!dashHeaderEl) return;
+      const collapsed = dashHeaderEl.classList.toggle('is-collapsed');
+      desktopHeaderToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      desktopHeaderToggle.textContent = collapsed ? 'نمایش سربرگ ▾' : 'جمع‌کردن سربرگ ▴';
+    });
+
+    function setMobileTab(tabName, shouldScrollTop = true) {
+      activeMobileTab = tabName;
+      document.querySelectorAll('[data-tab]').forEach((el) => {
+        el.classList.toggle('tab-active', el.dataset.tab === tabName);
+      });
+      if (twoColEl) {
+        const hasVisibleChild = tabName === 'narrative' || tabName === 'trends';
+        twoColEl.classList.toggle('two-col-empty', !hasVisibleChild);
+      }
+      document.querySelectorAll('#mobileBottomNav .mbn-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.mbn === tabName);
+      });
+      closeTouchSheet();
+      setMobileHeaderExpanded(false);
+      if (shouldScrollTop && document.body.classList.contains('mobile-tabs-on')) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function setMobileMode(enabled, persist = false) {
+      document.body.classList.toggle('mobile-tabs-on', enabled);
+      if (viewModeBtn) {
+        viewModeBtn.textContent = enabled ? '🖥 نمای کامل' : '📱 نمای موبایل';
+        viewModeBtn.title = enabled ? 'بازگشت به نمای یکپارچه دسکتاپ' : 'نمایش به سبک موبایل با دکمه‌های پایین صفحه';
+      }
+      setMobileHeaderExpanded(false);
+      if (enabled) setMobileTab(activeMobileTab, false);
+      if (persist) {
+        try { localStorage.setItem(VIEW_MODE_KEY, enabled ? 'mobile' : 'desktop'); } catch {}
+      }
+    }
+
+    // Auto-activate mobile bottom-bar mode on mobile screens (<= 900px) unless user explicitly toggled
+    let initialMobile = window.innerWidth <= 900;
+    try {
+      const savedMode = localStorage.getItem(VIEW_MODE_KEY);
+      if (savedMode === 'mobile') initialMobile = true;
+      else if (savedMode === 'desktop' && window.innerWidth > 900) initialMobile = false;
+    } catch {}
+    setMobileMode(initialMobile, false);
+
+    viewModeBtn?.addEventListener('click', () => {
+      const next = !document.body.classList.contains('mobile-tabs-on');
+      setMobileMode(next, true);
+    });
+
+    document.querySelectorAll('#mobileBottomNav .mbn-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setMobileTab(btn.dataset.mbn, true));
+    });
+
+    /* ================= WIKI / NARRATIVE <-> CHART SMART JUMP (WITH INNER SUBTAB SUPPORT) ================= */
+    function activateInnerSubtab(subtabId) {
+      if (!subtabId) return;
+      const s6Btn = document.querySelector(`[data-s6="${subtabId}"]`);
+      if (s6Btn) s6Btn.click();
+      const s8Btn = document.querySelector(`[data-s8="${subtabId}"]`);
+      if (s8Btn) s8Btn.click();
+    }
+
+    function jumpToTarget(targetId, subtabId = '') {
+      const target = document.getElementById(targetId);
+      if (!target) return;
+      if (subtabId) activateInnerSubtab(subtabId);
+      const tabHost = target.matches('[data-tab]') ? target : target.closest('[data-tab]');
+      if (document.body.classList.contains('mobile-tabs-on') && tabHost && tabHost.dataset.tab) {
+        setMobileTab(tabHost.dataset.tab, false);
+      }
+      requestAnimationFrame(() => {
+        target.scrollIntoView({ behavior: 'smooth', block: target.classList.contains('nar-para') ? 'center' : 'start' });
+        const pulseCls = target.classList.contains('nar-para') ? 'nar-pulse' : 'flash-focus';
+        target.classList.remove(pulseCls);
         void target.offsetWidth;
-        target.classList.add('flash-focus');
-        setTimeout(() => target.classList.remove('flash-focus'), 1500);
+        target.classList.add(pulseCls);
+        setTimeout(() => target.classList.remove(pulseCls), 2000);
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const jumper = e.target.closest('[data-jump]');
+      if (!jumper) return;
+      const targetId = jumper.getAttribute('data-jump');
+      const subtabId = jumper.getAttribute('data-subtab') || '';
+      jumpToTarget(targetId, subtabId);
+      if (jumper.classList.contains('dd-sub-item')) {
+        highlightDrawerItem(jumper);
+        if (window.innerWidth < 1200) setDesktopDrawerOpen(false, false);
+      }
+    });
+
+    /* ================= DESKTOP RIGHT-SIDE DETAILED DRAWER CONTROLLER ================= */
+    const DRAWER_KEY = 'rasad_report50_desktop_drawer';
+    const desktopDrawerToggle = document.getElementById('desktopDrawerToggle');
+    const drawerEdgeHandle = document.getElementById('drawerEdgeHandle');
+    const ddCloseBtn = document.getElementById('ddCloseBtn');
+    const ddToggleAllBtn = document.getElementById('ddToggleAllBtn');
+    const ddBackTopBtn = document.getElementById('ddBackTopBtn');
+    const ddProgressBar = document.getElementById('ddProgressBar');
+    const ddPctLabel = document.getElementById('ddPctLabel');
+
+    function setDesktopDrawerOpen(open, persist = false) {
+      document.body.classList.toggle('desktop-drawer-open', open);
+      if (desktopDrawerToggle) {
+        desktopDrawerToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        desktopDrawerToggle.textContent = open ? '📑 بستن فهرست' : '📑 فهرست تفصیلی';
+      }
+      if (persist) {
+        try { localStorage.setItem(DRAWER_KEY, open ? 'open' : 'closed'); } catch {}
+      }
+    }
+
+    // Default open on wide desktops (>= 1320px) unless user explicitly closed it
+    let initialDrawerOpen = window.innerWidth >= 1320 && !document.body.classList.contains('mobile-tabs-on');
+    try {
+      const savedDrawer = localStorage.getItem(DRAWER_KEY);
+      if (savedDrawer === 'open' && window.innerWidth > 900) initialDrawerOpen = true;
+      else if (savedDrawer === 'closed') initialDrawerOpen = false;
+    } catch {}
+    setDesktopDrawerOpen(initialDrawerOpen, false);
+
+    desktopDrawerToggle?.addEventListener('click', () => {
+      setDesktopDrawerOpen(!document.body.classList.contains('desktop-drawer-open'), true);
+    });
+    drawerEdgeHandle?.addEventListener('click', () => setDesktopDrawerOpen(true, true));
+    ddCloseBtn?.addEventListener('click', () => setDesktopDrawerOpen(false, true));
+    ddBackTopBtn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Accordion toggle per main group
+    function syncToggleAllLabel() {
+      if (!ddToggleAllBtn) return;
+      const groups = [...document.querySelectorAll('#desktopDrawer .dd-group')];
+      const anyOpen = groups.some((g) => g.classList.contains('is-open'));
+      ddToggleAllBtn.textContent = anyOpen ? 'بستن زیرعناوین' : 'باز کردن همه';
+    }
+
+    document.querySelectorAll('#desktopDrawer .dd-group-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const grp = btn.closest('.dd-group');
+        if (!grp) return;
+        const willOpen = !grp.classList.contains('is-open');
+        grp.classList.toggle('is-open', willOpen);
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        syncToggleAllLabel();
       });
     });
+
+    ddToggleAllBtn?.addEventListener('click', () => {
+      const groups = [...document.querySelectorAll('#desktopDrawer .dd-group')];
+      const anyOpen = groups.some((g) => g.classList.contains('is-open'));
+      groups.forEach((g) => {
+        g.classList.toggle('is-open', !anyOpen);
+        g.querySelector('.dd-group-btn')?.setAttribute('aria-expanded', !anyOpen ? 'true' : 'false');
+      });
+      syncToggleAllLabel();
+    });
+
+    function highlightDrawerItem(activeItem) {
+      document.querySelectorAll('#desktopDrawer .dd-sub-item').forEach((it) => it.classList.remove('active'));
+      document.querySelectorAll('#desktopDrawer .dd-group').forEach((g) => g.classList.remove('has-active'));
+      if (!activeItem) return;
+      activeItem.classList.add('active');
+      const grp = activeItem.closest('.dd-group');
+      if (grp) grp.classList.add('has-active');
+    }
+
+    // Scroll-Spy + Reading Progress Indicator for Desktop Drawer
+    const spyOrder = [
+      'sec-narrative', 'nar-roadmap', 'sec-kpi', 'sec-fiqh',
+      'sec-donut', 'sec-timeline', 'sec-bars', 'sec-foreign',
+      'sec-foreign-notes', 'sec-lineage', 'sec-quadrant',
+      'sec-matrix', 'rasad-notes-panel', 'dashFooter'
+    ];
+    let spyTick = false;
+
+    function updateDrawerScrollSpy() {
+      spyTick = false;
+      if (document.body.classList.contains('mobile-tabs-on') || window.innerWidth <= 900) return;
+
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, Math.round((scrollTop / docH) * 100)));
+      if (ddProgressBar) ddProgressBar.style.width = pct + '%';
+      if (ddPctLabel) ddPctLabel.textContent = faDigits(pct) + '٪ مطالعه';
+
+      let currentId = spyOrder[0];
+      const threshold = 165;
+      for (const id of spyOrder) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= threshold) currentId = id;
+      }
+
+      let matchBtn = null;
+      if (currentId === 'sec-lineage') {
+        const activeS6 = document.querySelector('#s6TabBar .switch-btn.active')?.dataset.s6 || 's6-flow';
+        matchBtn = document.querySelector(`#desktopDrawer .dd-sub-item[data-jump="sec-lineage"][data-subtab="${activeS6}"]`);
+      } else if (currentId === 'sec-matrix') {
+        const activeS8 = document.querySelector('#s8TabBar .switch-btn.active')?.dataset.s8 || 's8-table';
+        matchBtn = document.querySelector(`#desktopDrawer .dd-sub-item[data-jump="sec-matrix"][data-subtab="${activeS8}"]`);
+      }
+      if (!matchBtn) {
+        matchBtn = document.querySelector(`#desktopDrawer .dd-sub-item[data-jump="${currentId}"]`);
+      }
+      if (matchBtn) highlightDrawerItem(matchBtn);
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!spyTick) {
+        spyTick = true;
+        requestAnimationFrame(updateDrawerScrollSpy);
+      }
+    }, { passive: true });
+    window.addEventListener('resize', () => {
+      if (!spyTick) {
+        spyTick = true;
+        requestAnimationFrame(updateDrawerScrollSpy);
+      }
+    });
+    updateDrawerScrollSpy();
 
     /* ================= DATA: ALL 9 STREAMS ================= */
     const STREAMS = [
@@ -2818,6 +4796,7 @@
         document.querySelectorAll('#s6TabBar .switch-btn').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         document.getElementById(target)?.classList.add('active');
+        updateDrawerScrollSpy();
       });
     });
 
@@ -2828,6 +4807,7 @@
         document.querySelectorAll('#s8TabBar .switch-btn').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         document.getElementById(target)?.classList.add('active');
+        updateDrawerScrollSpy();
       });
     });
 
@@ -3094,7 +5074,7 @@
 
     document.getElementById('exportNotesBtn')?.addEventListener('click', exportTXT);
     document.getElementById('jumpNotesBtn')?.addEventListener('click', () => {
-      document.getElementById('rasad-notes-panel')?.scrollIntoView({ behavior: 'smooth' });
+      jumpToTarget('rasad-notes-panel');
     });
 
     const toggleBtn = document.getElementById('cmtMasterToggle');
