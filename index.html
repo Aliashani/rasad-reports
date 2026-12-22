@@ -2877,6 +2877,420 @@
       }
     }
 
+
+    /* ================= MOBILE-NATIVE ADAPTIVE CHARTS (5-A, 5-B, 2, 6 & TABLE) ================= */
+    .flow-arrow-v { display: none; }
+    .flow-step-lbl { display: none; }
+    .flow-mobile-filter { display: none; }
+    .cluster-mid-bridges { display: none; }
+    .mobile-chart-switch { display: none; }
+    .tl-mobile-list { display: none; }
+    .quad-mobile-wrap { display: none; }
+
+    /* Vertical stacked Flow Diagram (Chart 5-A) on <= 1020px: downward arrows + bounded cards */
+    @media (max-width: 1020px) {
+      .flow-arrow-h { display: none !important; }
+      .flow-arrow-v { display: block !important; }
+      .flow-track {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-top: 3.5px solid var(--ft-col, var(--navy));
+        border-radius: 13px;
+        padding: 9px 10px 10px;
+        margin-bottom: 11px;
+        box-shadow: 0 5px 15px -8px rgba(15, 23, 42, 0.14);
+        gap: 4px;
+      }
+      .flow-track.is-hidden-mobile {
+        display: none !important;
+      }
+      .flow-step-lbl {
+        display: inline-block;
+        font-family: var(--font-ui);
+        font-size: 0.64rem;
+        font-weight: 800;
+        color: var(--slate-500);
+        margin-bottom: 3px;
+        letter-spacing: 0.01em;
+      }
+      .flow-arrow-cell {
+        height: auto !important;
+        padding: 1px 0;
+        flex-direction: row;
+        justify-content: center;
+        gap: 6px;
+        font-size: 0.71rem;
+      }
+      .flow-amps {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+      }
+      .flow-amps-tags {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px;
+      }
+    }
+
+    /* Full Mobile-Native Chart Suite on Phones (<= 760px) */
+    @media (max-width: 760px) {
+      /* Chart 5-A mobile line selector */
+      .flow-mobile-filter {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        overflow-x: auto;
+        padding: 2px 1px 6px;
+        margin-bottom: 6px;
+        scrollbar-width: none;
+      }
+      .flow-mobile-filter::-webkit-scrollbar { display: none; }
+      .fmf-btn {
+        font-family: var(--font-ui);
+        border: 1px solid #cbd5e1;
+        background: var(--slate-50);
+        color: var(--slate-700);
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-size: 0.71rem;
+        font-weight: 700;
+        white-space: nowrap;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: all 0.14s ease;
+      }
+      .fmf-btn.active {
+        background: var(--navy);
+        color: #ffffff;
+        border-color: var(--navy);
+      }
+
+      /* Chart 5-B mobile native hub banner + mid-bridge connectors */
+      .cluster-bridge-row {
+        display: none !important;
+      }
+      .cluster-mid-bridges {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        padding: 6px 8px;
+        background: var(--slate-50);
+        border: 1px dashed #94a3b8;
+        border-radius: 10px;
+      }
+      .cluster-mid-bridges .cluster-bridge-pill {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        font-size: 0.71rem;
+        line-height: 1.48;
+        padding: 5px 9px;
+        border-radius: 8px;
+      }
+      .cluster-hub-col {
+        padding: 0 !important;
+      }
+      .cluster-hub-circle {
+        width: 100% !important;
+        height: auto !important;
+        border-radius: 12px !important;
+        border-width: 2px !important;
+        padding: 9px 12px !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        text-align: right !important;
+        gap: 8px;
+        animation: none !important;
+      }
+      .cluster-hub-circle .hub-title-grp {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .cluster-hub-circle strong { font-size: 0.86rem !important; }
+      .cluster-hub-circle span { font-size: 0.71rem !important; margin-top: 0 !important; }
+      .cluster-hub-circle .hub-num {
+        margin-top: 0 !important;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: rgba(94, 234, 212, 0.16);
+        border: 1px solid rgba(94, 234, 212, 0.35);
+        font-size: 0.72rem !important;
+        white-space: nowrap;
+      }
+      .cluster-main-grid {
+        gap: 8px !important;
+      }
+      .cluster-zone {
+        padding: 9px !important;
+        gap: 7px !important;
+      }
+      .cluster-card {
+        padding: 8px 10px !important;
+      }
+      .cluster-title { font-size: 0.8rem !important; }
+      .cluster-body { font-size: 0.74rem !important; line-height: 1.56 !important; }
+
+      /* Mobile Mode Switcher for Chart 2 (Timeline) & Chart 6 (Quadrant) */
+      .mobile-chart-switch {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        background: var(--slate-100);
+        border: 1px solid var(--slate-200);
+        border-radius: 10px;
+        padding: 3px;
+        margin-bottom: 8px;
+      }
+      .mcs-btn {
+        flex: 1;
+        font-family: var(--font-ui);
+        border: none;
+        background: transparent;
+        color: var(--slate-600);
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 5px 6px;
+        border-radius: 7px;
+        cursor: pointer;
+        text-align: center;
+        transition: all 0.14s ease;
+      }
+      .mcs-btn.active {
+        background: #ffffff;
+        color: var(--navy);
+        font-weight: 800;
+        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+      }
+
+      /* Toggle visibility between mobile-native view and wide SVG pan view */
+      .svg-stage-wrap[data-mview="mobile"] .svg-stage,
+      .svg-stage-wrap[data-mview="mobile"] .mobile-swipe-hint {
+        display: none !important;
+      }
+      .svg-stage-wrap[data-mview="mobile"] .tl-mobile-list {
+        display: flex !important;
+      }
+      .svg-stage-wrap[data-mview="mobile"] .quad-mobile-wrap {
+        display: block !important;
+      }
+      .svg-stage-wrap[data-mview="svg"] .tl-mobile-list,
+      .svg-stage-wrap[data-mview="svg"] .quad-mobile-wrap {
+        display: none !important;
+      }
+      .svg-stage-wrap[data-mview="svg"] .svg-stage {
+        display: block !important;
+      }
+      .svg-stage-wrap[data-mview="svg"] .mobile-swipe-hint {
+        display: block !important;
+      }
+
+      /* Chart 2 Mobile-Native Vertical Timeline */
+      .tl-mobile-list {
+        flex-direction: column;
+        gap: 6px;
+        position: relative;
+        padding-right: 16px;
+      }
+      .tl-mobile-list::before {
+        content: "";
+        position: absolute;
+        top: 10px;
+        bottom: 10px;
+        right: 5px;
+        width: 2.5px;
+        border-radius: 99px;
+        background: linear-gradient(180deg, #94a3b8 0%, #4f46e5 32%, #be123c 56%, #0d9488 78%, #16325c 100%);
+      }
+      .tlm-divider {
+        font-family: var(--font-ui);
+        font-size: 0.7rem;
+        font-weight: 800;
+        padding: 3px 9px;
+        border-radius: 7px;
+        margin: 2px 0;
+        display: inline-block;
+        align-self: flex-start;
+      }
+      .tlm-divider.pre { background: var(--slate-100); color: var(--slate-600); }
+      .tlm-divider.main { background: #ccfbf1; color: var(--teal-dark); }
+      .tlm-item {
+        position: relative;
+        background: var(--slate-50);
+        border: 1px solid var(--slate-200);
+        border-right: 3.5px solid var(--tm-col, var(--navy));
+        border-radius: 10px;
+        padding: 7px 10px;
+        cursor: pointer;
+        transition: background 0.14s ease;
+      }
+      .tlm-item.is-peak {
+        background: #fff1f2;
+        border-color: #fecdd3;
+      }
+      .tlm-item::before {
+        content: "";
+        position: absolute;
+        right: -17px;
+        top: 13px;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: #ffffff;
+        border: 3px solid var(--tm-col, var(--navy));
+        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22);
+      }
+      .tlm-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        margin-bottom: 2px;
+      }
+      .tlm-date {
+        font-size: 0.79rem;
+        font-weight: 800;
+        color: var(--tm-col, var(--navy));
+      }
+      .tlm-pill {
+        font-family: var(--font-ui);
+        font-size: 0.66rem;
+        font-weight: 800;
+        padding: 1px 7px;
+        border-radius: 999px;
+        background: #ffffff;
+        border: 1px solid var(--slate-200);
+        color: var(--slate-700);
+        white-space: nowrap;
+      }
+      .tlm-item.is-peak .tlm-pill {
+        background: #be123c;
+        color: #ffffff;
+        border-color: #be123c;
+      }
+      .tlm-desc {
+        font-size: 0.74rem;
+        color: var(--slate-700);
+        line-height: 1.5;
+      }
+
+      /* Chart 6 Mobile-Native 2x2 Quadrant Grid */
+      .quad-mobile-wrap {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        padding: 8px;
+      }
+      .qm-axis-top, .qm-axis-bot {
+        font-family: var(--font-ui);
+        text-align: center;
+        font-size: 0.68rem;
+        font-weight: 800;
+        color: var(--navy);
+        padding: 2px 0;
+      }
+      .qm-axis-lr {
+        display: flex;
+        justify-content: space-between;
+        font-family: var(--font-ui);
+        font-size: 0.66rem;
+        font-weight: 700;
+        color: var(--slate-600);
+        margin: 4px 2px 5px;
+      }
+      .qm-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .qm-cell {
+        border-radius: 10px;
+        padding: 7px;
+        border: 1px solid var(--slate-200);
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        min-height: 104px;
+      }
+      .qm-cell.q-tr { background: #ecfdf5; border-color: #a7f3d0; }
+      .qm-cell.q-tl { background: #f8fafc; border-color: #cbd5e1; }
+      .qm-cell.q-br { background: #fefce8; border-color: #fde68a; }
+      .qm-cell.q-bl { background: #fff1f2; border-color: #fecdd3; }
+      .qm-cell-title {
+        font-family: var(--font-ui);
+        font-size: 0.67rem;
+        font-weight: 800;
+        line-height: 1.35;
+        padding-bottom: 3px;
+        border-bottom: 1px dashed rgba(100, 116, 139, 0.25);
+      }
+      .qm-bubble {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: #ffffff;
+        border: 1px solid rgba(15, 23, 42, 0.1);
+        border-right: 3px solid var(--qb-col, var(--navy));
+        border-radius: 8px;
+        padding: 5px 6px;
+        cursor: pointer;
+        box-shadow: 0 2px 5px -2px rgba(15, 23, 42, 0.1);
+      }
+      .qm-dot {
+        border-radius: 50%;
+        background: var(--qb-col, var(--navy));
+        color: #ffffff;
+        font-size: 0.64rem;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: inset 0 2px 3px rgba(255,255,255,0.35);
+      }
+      .qm-b-txt {
+        font-size: 0.7rem;
+        font-weight: 800;
+        color: var(--slate-800);
+        line-height: 1.3;
+      }
+      .qm-empty {
+        font-size: 0.68rem;
+        color: var(--slate-400);
+        margin: auto 0;
+        text-align: center;
+        padding: 8px 2px;
+      }
+      .qm-conv-bar {
+        margin-top: 6px;
+        text-align: center;
+        font-size: 0.69rem;
+        font-weight: 800;
+        color: var(--slate-700);
+        background: #f1f5f9;
+        border: 1px dashed #94a3b8;
+        border-radius: 8px;
+        padding: 4px 8px;
+      }
+
+      /* Section 8 Table: Sticky first column on mobile so row labels never scroll away */
+      table.data-table { min-width: 720px; font-size: 0.76rem; }
+      table.data-table thead th:first-child,
+      table.data-table tbody td:first-child {
+        position: sticky;
+        right: 0;
+        z-index: 3;
+        width: 108px;
+        min-width: 108px;
+        box-shadow: -4px 0 10px -4px rgba(15, 23, 42, 0.18);
+      }
+      table.data-table thead th:first-child { z-index: 4; }
+    }
+
     @media print {
       .mobile-mini-bar, .header-collapse-desktop, .header-meta-mobile { display: none !important; }
       body.mobile-tabs-on .header-details { display: block !important; border: none !important; padding: 0 !important; background: transparent !important; }
@@ -3193,9 +3607,16 @@
           </button>
         </div>
         <div class="narrative-bridge"><div class="nb-content"><div class="nb-kicker"><span>🔗 پیوند با متن روایت: ماجرا از کجا آغاز شد و چه زمانی به اوج رسید؟</span><span class="nb-chap">فصل ۲ گزارش ۵۰</span></div><div>منحنی زیر خط سیر یک‌ماهه روایت را تصویر می‌کند: از تحرکات پیشینی (۲۰ آبان تا ۱۶ آذر)، نقطه عطف پیام شامگاه ۲۱ آذر و قله انتشار ۲۲ آذر (۱۲۶ مورد) تا موج وجوهات، بیانیه جامعه مدرسین و خطبه‌های جمعه ۲۷ آذر.</div></div><button type="button" class="nb-back-btn" data-jump="nar-p1">↩ بازگشت به بند مرتبط در روایت</button></div>
-        <div class="mobile-swipe-hint">برای دیدن عرض کامل نمودار زمانی به چپ و راست بکشید ⇆ (روی هر نقطه ضربه بزنید)</div>
-        <div class="svg-stage">
-          <svg id="timelineSvg" class="responsive-svg" viewBox="0 0 1180 296" role="img" aria-label="نمودار روند زمانی ۲۰ آبان تا ۲۷ آذر ۱۴۰۵"></svg>
+        <div class="svg-stage-wrap" id="tlStageWrap" data-mview="mobile">
+          <div class="mobile-chart-switch" data-mview-bar="tlStageWrap">
+            <button type="button" class="mcs-btn active" data-set-mview="mobile">📱 نمای زمانی موبایل (کامل و خوانا)</button>
+            <button type="button" class="mcs-btn" data-set-mview="svg">📈 نمودار موجی افقی ⇆</button>
+          </div>
+          <div id="timelineMobileList" class="tl-mobile-list" aria-label="خط زمانی موبایل"></div>
+          <div class="mobile-swipe-hint">برای دیدن عرض کامل نمودار زمانی به چپ و راست بکشید ⇆ (روی هر نقطه ضربه بزنید)</div>
+          <div class="svg-stage">
+            <svg id="timelineSvg" class="responsive-svg" viewBox="0 0 1180 296" role="img" aria-label="نمودار روند زمانی ۲۰ آبان تا ۲۷ آذر ۱۴۰۵"></svg>
+          </div>
         </div>
         <div class="peak-cards-grid">
           <div class="peak-card" style="--p-col:#64748b;">
@@ -3300,7 +3721,7 @@
           </div>
         </div>
 
-        <div class="narrative-bridge"><div class="nb-content"><div class="nb-kicker"><span>🔗 پیوند با متن روایت: هر روایت از کجا شروع شد و چطور گسترش یافت؟</span><span class="nb-chap">فصل ۶ گزارش ۵۰</span></div><div>ستون راست نقطه شروع هر خط روایتی، ستون میانی گسترش‌دهنده‌ها و ستون چپ خروجی نهایی را نشان می‌دهد. برچسب سبز «یافته قطعی رصدی» از برچسب زرد «تحلیل احتمالی» تفکیک شده تا از قضاوت شتاب‌زده پرهیز شود.</div></div><button type="button" class="nb-back-btn" data-jump="nar-p3">↩ بازگشت به بند مرتبط در روایت</button></div>
+        <div class="narrative-bridge"><div class="nb-content"><div class="nb-kicker"><span>🔗 پیوند با متن روایت: هر روایت از کجا شروع شد و چطور گسترش یافت؟</span><span class="nb-chap">فصل ۶ گزارش ۵۰</span></div><div>برای هر خط روایتی، سه مرحله «نقطه شروع»، «گسترش‌دهنده‌ها» و «خروجی نهایی» به ترتیب نمایش داده شده است. برچسب سبز «یافته قطعی رصدی» از برچسب زرد «تحلیل احتمالی» تفکیک شده تا از قضاوت شتاب‌زده پرهیز شود.</div></div><button type="button" class="nb-back-btn" data-jump="nar-p3">↩ بازگشت به بند مرتبط در روایت</button></div>
 
         <!-- Chart 5-A: Flow Diagram -->
         <div id="s6-flow" class="tab-panel active">
@@ -3310,6 +3731,14 @@
             <div class="flow-col-h" style="background:#334155;">۲. گسترش‌دهنده‌ها و بازنشرها</div>
             <div></div>
             <div class="flow-col-h" style="background:#0f766e;">۳. خروجی روایتی، مرز تمایز و سطح اعتبار</div>
+          </div>
+          <div class="flow-mobile-filter" id="flowMobileFilter" aria-label="فیلتر خطوط روایتی در موبایل">
+            <button type="button" class="fmf-btn active" data-flow-idx="all">همه ۵ خط</button>
+            <button type="button" class="fmf-btn" data-flow-idx="0">۱. فایل نجف</button>
+            <button type="button" class="fmf-btn" data-flow-idx="1">۲. غیبت عمومی</button>
+            <button type="button" class="fmf-btn" data-flow-idx="2">۳. شورایی/قانون</button>
+            <button type="button" class="fmf-btn" data-flow-idx="3">۴. الگوی سوم</button>
+            <button type="button" class="fmf-btn" data-flow-idx="4">۵. وجوهات</button>
           </div>
           <div id="flowTracksContainer"></div>
           <div style="font-size:0.78rem; color:var(--slate-500); margin-top:8px; background:var(--slate-50); border:1px dashed #cbd5e1; border-radius:9px; padding:8px 12px;">
@@ -3340,9 +3769,16 @@
           </button>
         </div>
         <div class="narrative-bridge"><div class="nb-content"><div class="nb-kicker"><span>🔗 پیوند با متن روایت: جریان‌ها نسبت به اصل ولایت فقیه و سنت حوزه کجا ایستاده‌اند؟</span><span class="nb-chap">فصل ۷ گزارش ۵۰</span></div><div>راهنمای خوانش ساده: هر کره یک جریان است و اندازه آن نشانه تعداد مطالب آن است. هرچه بالاتر = تثبیت بیشتر ولایت فقیه؛ هرچه راست‌تر = تکریم بیشتر سنت حوزه. بنابراین گوشه بالا-راست محل تمرکز جریان‌های اصلی داخلی و پایین-چپ محل رسانه‌های برانداز است.</div></div><button type="button" class="nb-back-btn" data-jump="nar-p3">↩ بازگشت به بند مرتبط در روایت</button></div>
-        <div class="mobile-swipe-hint">برای دیدن عرض کامل نقشه دومحوری به چپ و راست بکشید ⇆ (روی هر کره ضربه بزنید)</div>
-        <div class="svg-stage">
-          <svg id="quadSvg" class="responsive-svg" viewBox="0 0 1140 430" role="img" aria-label="نقشه جایگاه‌یابی دومحوری هفت جریان اصلی"></svg>
+        <div class="svg-stage-wrap" id="quadStageWrap" data-mview="mobile">
+          <div class="mobile-chart-switch" data-mview-bar="quadStageWrap">
+            <button type="button" class="mcs-btn active" data-set-mview="mobile">📱 نقشه چهارناحیه‌ای موبایل</button>
+            <button type="button" class="mcs-btn" data-set-mview="svg">🗺 نمای گرافیکی کامل ⇆</button>
+          </div>
+          <div id="quadMobileGrid" class="quad-mobile-wrap" aria-label="نقشه چهارناحیه‌ای موبایل"></div>
+          <div class="mobile-swipe-hint">برای دیدن عرض کامل نقشه دومحوری به چپ و راست بکشید ⇆ (روی هر کره ضربه بزنید)</div>
+          <div class="svg-stage">
+            <svg id="quadSvg" class="responsive-svg" viewBox="0 0 1140 430" role="img" aria-label="نقشه جایگاه‌یابی دومحوری هفت جریان اصلی"></svg>
+          </div>
         </div>
         <div style="margin-top:10px; font-size:0.84rem; color:var(--slate-700); background:var(--slate-50); border:1px solid var(--slate-200); border-right:3.5px solid var(--teal); border-radius:10px; padding:10px 14px;">
           <strong>نکته تطبیقی مهم در خط‌چین میانی نمودار ۶:</strong> نگاه ساختاری-نهادی داخلی (۴۴ مورد) و بخشی از تحلیلگران خارجی و عربی در یک نقطه موضعی («مفید بودن جدایی وظیفه رهبری از مرجعیت افتائی در شرایط فعلی») به هم نزدیک می‌شوند، اما مبنا و انگیزه دو گروه کاملاً متفاوت است: گروه اول آن را تدبیر ایجابی برای حفظ استقلال حوزه می‌داند و گروه دوم آن را عقب‌نشینی اجباری برای کاهش هزینه‌ها تحلیل می‌کند.
@@ -3375,6 +3811,7 @@
 
         <!-- Tab 1: Comparative Table -->
         <div id="s8-table" class="tab-panel active">
+          <div class="mobile-swipe-hint">جدول را به چپ و راست بکشید ⇆ (ستون عنوان شاخص‌ها ثابت می‌ماند)</div>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
@@ -4366,6 +4803,36 @@
           meta: 'برای مشاهده منابع مستند به کارت‌های پایین نمودار یا فصل ۲ گزارش مراجعه کنید.'
         }));
       });
+
+      // Populate mobile-native vertical timeline list
+      const mList = document.getElementById('timelineMobileList');
+      if (mList) {
+        const mHtml = [];
+        pts.forEach((p, idx) => {
+          if (idx === 0) mHtml.push('<div class="tlm-divider pre">پیشینه تحولات (۲۰ آبان تا ۱۶ آذر)</div>');
+          if (idx === 3) mHtml.push('<div class="tlm-divider main">بازه پایش اصلی (۲۰ تا ۲۷ آذر — ۳۰۲ مورد)</div>');
+          const isPeak = idx === 5;
+          mHtml.push(`
+            <div class="tlm-item ${isPeak ? 'is-peak' : ''}" data-midx="${idx}" style="--tm-col:${p.color};">
+              <div class="tlm-head">
+                <span class="tlm-date">${esc(p.date)} — ${esc(p.sub)}</span>
+                <span class="tlm-pill num">${isPeak ? 'اوج: ۱۲۶ مورد' : esc(p.metric)}</span>
+              </div>
+              <div class="tlm-desc">${esc(p.body)}</div>
+            </div>
+          `);
+        });
+        mList.innerHTML = mHtml.join('');
+        mList.querySelectorAll('.tlm-item').forEach((el) => {
+          const p = pts[Number(el.dataset.midx)];
+          bindTooltipEl(el, () => ({
+            title: p.title,
+            metric: p.metric,
+            body: p.body,
+            meta: 'منبع: فصل ۲ گزارش رصدی شماره ۵۰'
+          }));
+        });
+      }
     }
 
     /* ================= CHART 3: INTERACTIVE HORIZONTAL BARS ================= */
@@ -4541,23 +5008,30 @@
       const container = document.getElementById('flowTracksContainer');
       if (!container) return;
       container.innerHTML = FLOW_TRACKS.map((tr, i) => `
-        <div class="flow-track" data-fidx="${i}">
+        <div class="flow-track" data-fidx="${i}" style="--ft-col:${tr.originColor};">
           <div class="flow-origin" style="background:${tr.originBg}; border:1px solid ${tr.originBorder}; border-right:4px solid ${tr.originColor};">
+            <span class="flow-step-lbl">گام ۱ • نقطه شروع شناخته‌شده</span>
             <div class="flow-origin-title" style="color:${tr.originColor};">${esc(tr.originTitle)}</div>
             <div class="flow-origin-sub">${esc(tr.originSub)}</div>
           </div>
           <div class="flow-arrow-cell" style="color:${tr.originColor};">
-            <svg width="42" height="14" viewBox="0 0 42 14"><line x1="40" y1="7" x2="7" y2="7" stroke="${tr.originColor}" stroke-width="2"/><polygon points="8,3 1,7 8,11" fill="${tr.originColor}"/></svg>
+            <svg class="flow-arrow-h" width="42" height="14" viewBox="0 0 42 14"><line x1="40" y1="7" x2="7" y2="7" stroke="${tr.originColor}" stroke-width="2"/><polygon points="8,3 1,7 8,11" fill="${tr.originColor}"/></svg>
+            <svg class="flow-arrow-v" width="16" height="22" viewBox="0 0 16 22"><line x1="8" y1="1" x2="8" y2="15" stroke="${tr.originColor}" stroke-width="2.2"/><polygon points="3.5,13.5 8,21 12.5,13.5" fill="${tr.originColor}"/></svg>
             <span>${esc(tr.arrow1)}</span>
           </div>
           <div class="flow-amps">
-            ${tr.amps.map((a) => `<span class="amp-tag">${esc(a)}</span>`).join('')}
+            <span class="flow-step-lbl" style="text-align:center;">گام ۲ • گسترش‌دهنده‌ها و بازنشرها</span>
+            <div class="flow-amps-tags">
+              ${tr.amps.map((a) => `<span class="amp-tag">${esc(a)}</span>`).join('')}
+            </div>
           </div>
           <div class="flow-arrow-cell" style="color:${tr.arrowColor};">
-            <svg width="58" height="14" viewBox="0 0 58 14"><line x1="56" y1="7" x2="8" y2="7" stroke="${tr.arrowColor}" stroke-width="2" ${tr.arrowDashed ? 'stroke-dasharray="5 4" class="anim-dash"' : ''}/><polygon points="9,3 1,7 9,11" fill="${tr.arrowColor}"/></svg>
+            <svg class="flow-arrow-h" width="58" height="14" viewBox="0 0 58 14"><line x1="56" y1="7" x2="8" y2="7" stroke="${tr.arrowColor}" stroke-width="2" ${tr.arrowDashed ? 'stroke-dasharray="5 4" class="anim-dash"' : ''}/><polygon points="9,3 1,7 9,11" fill="${tr.arrowColor}"/></svg>
+            <svg class="flow-arrow-v" width="16" height="24" viewBox="0 0 16 24"><line x1="8" y1="1" x2="8" y2="17" stroke="${tr.arrowColor}" stroke-width="2.2" ${tr.arrowDashed ? 'stroke-dasharray="4 3" class="anim-dash"' : ''}/><polygon points="3.5,15.5 8,23 12.5,15.5" fill="${tr.arrowColor}"/></svg>
             <span>${esc(tr.arrow2)}</span>
           </div>
           <div class="flow-outcome" style="border-right:3.5px solid ${tr.originColor};">
+            <span class="flow-step-lbl">گام ۳ • خروجی روایتی و سطح اعتبار</span>
             <div class="flow-out-top">
               <span class="flow-out-title">${esc(tr.outTitle)}</span>
               <span class="status-pill" style="background:${tr.badgeBg}; color:${tr.badgeFg};">${esc(tr.badge)}</span>
@@ -4575,6 +5049,17 @@
           body: tr.note,
           meta: `گسترش‌دهنده‌ها: ${tr.amps.join('، ')}`
         }));
+      });
+
+      document.querySelectorAll('#flowMobileFilter .fmf-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#flowMobileFilter .fmf-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const sel = btn.dataset.flowIdx;
+          container.querySelectorAll('.flow-track').forEach((row) => {
+            row.classList.toggle('is-hidden-mobile', sel !== 'all' && row.dataset.fidx !== sel);
+          });
+        });
       });
     }
 
@@ -4619,10 +5104,18 @@
             <!-- Center Hub Column -->
             <div class="cluster-hub-col">
               <div class="cluster-hub-circle">
-                <strong>پیام ۲۱ آذر</strong>
-                <span>و مسئله مرجعیت</span>
+                <div class="hub-title-grp">
+                  <strong>پیام ۲۱ آذر</strong>
+                  <span>و مسئله مرجعیت</span>
+                </div>
                 <div class="hub-num num">۳۰۲ مورد رصد</div>
               </div>
+            </div>
+
+            <!-- Mobile Mid-Connector Bridges (between Domestic & Foreign zones) -->
+            <div class="cluster-mid-bridges" aria-label="پل‌های ارتباطی دو جبهه">
+              <span class="cluster-bridge-pill rose">⇅ پل اثرگذاری ۱: جبهه داخلی ← بهره‌برداری معاند (موج وجوهات)</span>
+              <span class="cluster-bridge-pill amber">⇅ پل اثرگذاری ۲: تعبیر الگوی سوم داخل ← بازتفسیر امواج‌مدیا</span>
             </div>
 
             <!-- Left Zone (RTL third column): Foreign & Opposition -->
@@ -4786,7 +5279,79 @@
           meta: s.detail
         }));
       });
+
+      // Populate Mobile-Native 2x2 Quadrant Grid
+      const qm = document.getElementById('quadMobileGrid');
+      if (qm) {
+        const makeMobBubble = (id, shortLbl, dotPx) => {
+          const b = bubbles.find((x) => x.id === id);
+          if (!b) return '';
+          return `
+            <div class="qm-bubble" data-qmid="${b.id}" style="--qb-col:${b.color};">
+              <span class="qm-dot num" style="width:${dotPx}px; height:${dotPx}px;">${faDigits(b.count)}</span>
+              <span class="qm-b-txt">${esc(shortLbl)}</span>
+            </div>
+          `;
+        };
+        qm.innerHTML = `
+          <div class="qm-axis-top">▲ تثبیت بیشتر اصل ولایت فقیه</div>
+          <div class="qm-axis-lr">
+            <span>راست: تکریم سنت حوزه ▸</span>
+            <span>◂ چپ: تقابل با حوزه</span>
+          </div>
+          <div class="qm-grid">
+            <div class="qm-cell q-tr">
+              <div class="qm-cell-title" style="color:#0f766e;">تثبیت ولایت فقیه و سنت حوزه</div>
+              ${makeMobBubble('d1', 'داخلی ۱: اخلاقی-سنتی', 30)}
+              ${makeMobBubble('d3', 'داخلی ۳: ولایی-فقهی', 24)}
+              ${makeMobBubble('d4', 'داخلی ۴: سیاسی-امنیتی', 22)}
+            </div>
+            <div class="qm-cell q-tl">
+              <div class="qm-cell-title" style="color:#475569;">ناحیه میانی بدون تقابل</div>
+              <div class="qm-empty">جریان عمده‌ای در این ناحیه متمرکز نیست</div>
+            </div>
+            <div class="qm-cell q-br">
+              <div class="qm-cell-title" style="color:#b45309;">تفکیک کارکردی و استقلال حوزه</div>
+              ${makeMobBubble('d2', 'داخلی ۲: ساختاری-نهادی', 27)}
+            </div>
+            <div class="qm-cell q-bl">
+              <div class="qm-cell-title" style="color:#be123c;">انکار صلاحیت و تقابل</div>
+              ${makeMobBubble('f3', 'خارجی ۳: جهانی و عربی', 22)}
+              ${makeMobBubble('f2', 'خارجی ۲: اندیشکده/معاند', 24)}
+              ${makeMobBubble('f1', 'خارجی ۱: برانداز و هجو', 24)}
+            </div>
+          </div>
+          <div class="qm-conv-bar">⇄ همگرایی موضعی بر تفکیک کارکردی: «ساختاری-نهادی (۴۴)» و «جهانی و عربی (۱۸)» با دو مبنای متفاوت</div>
+          <div class="qm-axis-bot">▼ انکار یا تضعیف اصل ولایت فقیه (روی هر جریان ضربه بزنید)</div>
+        `;
+        qm.querySelectorAll('.qm-bubble').forEach((el) => {
+          const b = bubbles.find((x) => x.id === el.dataset.qmid);
+          const s = STREAMS.find((x) => x.id === el.dataset.qmid);
+          if (!b || !s) return;
+          bindTooltipEl(el, () => ({
+            title: b.name,
+            metric: `${faDigits(s.count)} مورد | ${faDigits(s.totalPct)}٪ کل | ${faDigits(s.spacePct)}٪ فضای ${s.spaceLabel}`,
+            body: b.body,
+            meta: s.detail
+          }));
+        });
+      }
     }
+
+    // Wire up mobile-native vs wide-SVG toggle buttons for Chart 2 & Chart 6
+    document.querySelectorAll('[data-mview-bar]').forEach((bar) => {
+      const wrapId = bar.getAttribute('data-mview-bar');
+      const wrap = document.getElementById(wrapId);
+      if (!wrap) return;
+      bar.querySelectorAll('[data-set-mview]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-set-mview');
+          wrap.setAttribute('data-mview', mode);
+          bar.querySelectorAll('[data-set-mview]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+    });
 
     /* ================= SECTION 6 & 8 TABS ================= */
     document.querySelectorAll('[data-s6]').forEach((btn) => {
