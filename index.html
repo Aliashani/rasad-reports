@@ -74,7 +74,7 @@
     a { color: #1d4ed8; text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    /* Main Frame */
+    
     .dashboard-shell {
       max-width: 1280px;
       margin: 0 auto;
@@ -91,7 +91,7 @@
     }
     .dashboard-inner { padding: 26px 30px 26px; }
 
-    /* Header */
+    
     .dash-header {
       display: flex;
       align-items: flex-start;
@@ -159,8 +159,7 @@
       white-space: nowrap;
     }
 
-
-    /* Compact Font Size (+/-) & Online Font Picker Control */
+    
     .font-control-wrap {
       position: relative;
       display: inline-flex;
@@ -280,7 +279,7 @@
     }
     .font-opt.active .font-opt-sub { color: var(--teal-dark); }
 
-    /* Inline Glossary Terms */
+    
     .term-hint {
       border-bottom: 1.5px dotted #0d9488;
       color: #0f172a;
@@ -290,7 +289,7 @@
     }
     .term-hint:hover { background: rgba(13, 148, 136, 0.12); border-radius: 4px; }
 
-    /* Minimalist Author & Notes Bar */
+    
     .author-bar {
       display: flex;
       align-items: center;
@@ -354,7 +353,7 @@
     }
     .author-btn:hover { background: var(--teal-dark); }
 
-    /* Plain Executive Narrative Card */
+    
     .narrative-card {
       background: linear-gradient(135deg, #f8fafc 0%, #f0f9ff 100%);
       border: 1px solid #cbd5e1;
@@ -404,7 +403,7 @@
     }
     .stage-box strong { display: block; color: var(--s-color, var(--navy)); font-size: 0.83rem; margin-bottom: 3px; }
 
-    /* KPI Strip (Zoom-proof fluid grid) */
+    
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -454,7 +453,7 @@
     .kpi-unit { font-size: 0.86rem; font-weight: 700; color: var(--slate-500); }
     .kpi-desc { font-size: 0.78rem; color: var(--slate-500); line-height: 1.5; }
 
-    /* Section Cards */
+    
     .section-card {
       background: var(--white);
       border: 1px solid var(--slate-200);
@@ -494,7 +493,7 @@
     .section-title { font-size: 1.12rem; font-weight: 800; color: var(--navy); line-height: 1.4; }
     .section-sub { font-size: 0.82rem; color: var(--slate-500); margin-top: 2px; }
 
-    /* Switch Controls & Comment Button */
+    
     .controls-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .switch-bar {
       display: inline-flex;
@@ -550,7 +549,7 @@
       font-weight: 800;
     }
 
-    /* Inline Comment Drawer */
+    
     .cmt-panel {
       display: none;
       margin-top: 15px;
@@ -631,11 +630,11 @@
       color: var(--slate-700);
     }
 
-    /* Two-column layout */
+    
     .two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 18px; margin-bottom: 20px; }
     .two-col .section-card { margin-bottom: 0; }
 
-    /* Chart 1: Donut + Breakdown */
+    
     .donut-layout { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
     .donut-box { position: relative; width: 206px; height: 206px; flex-shrink: 0; margin: 0 auto; }
     .donut-slice { cursor: pointer; transition: opacity 0.16s ease, stroke-width 0.16s ease; }
@@ -674,7 +673,7 @@
     }
     .mini-chip:hover { border-color: var(--navy); transform: translateY(-1px); }
 
-    /* Responsive SVG Stages (Zoom-proof & No Clipping) */
+    
     .svg-stage { width: 100%; overflow-x: auto; padding-bottom: 4px; }
     .responsive-svg {
       width: 100%;
@@ -707,7 +706,7 @@
     .peak-date { font-size: 0.78rem; font-weight: 800; color: var(--p-col, var(--navy)); display: flex; justify-content: space-between; margin-bottom: 4px; gap: 6px; flex-wrap: wrap; }
     .peak-badge { font-size: 0.7rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: #fff; border: 1px solid var(--slate-200); color: var(--slate-700); }
 
-    /* Fiqhi Cards */
+    
     .fiqh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 13px; }
     .fiqh-card {
       background: var(--slate-50);
@@ -724,7 +723,7 @@
     .fiqh-text { font-size: 0.82rem; color: var(--slate-700); line-height: 1.74; }
     .fiqh-links { font-size: 0.76rem; margin-top: auto; padding-top: 7px; border-top: 1px dashed var(--slate-200); color: var(--slate-500); }
 
-    /* Chart 3: Horizontal Bars (Zoom-proof fluid grid) */
+    
     .bars-container { display: flex; flex-direction: column; gap: 9px; }
     .bar-row {
       display: grid;
@@ -747,7 +746,7 @@
     .bar-stat { text-align: left; font-size: 0.85rem; font-weight: 800; color: var(--slate-900); white-space: nowrap; }
     .bar-stat-sub { display: block; font-size: 0.73rem; font-weight: 500; color: var(--slate-500); }
 
-    /* Chart 4: Foreign Lollipop (Zoom-proof fluid grid) */
+    
     .lollipop-list { display: flex; flex-direction: column; gap: 10px; }
     .lollipop-row {
       display: grid;
@@ -803,7 +802,7 @@
     }
     .post-window-note strong { color: #92400e; }
 
-    /* Chart 5-A: Visual Flow Diagram (Fluid Grid) */
+    
     .flow-header-row {
       display: grid;
       grid-template-columns: minmax(0, 1.05fr) 54px minmax(0, 1.3fr) 82px minmax(0, 1.85fr);
@@ -890,7 +889,7 @@
     }
     .flow-out-note { font-size: 0.76rem; color: var(--slate-600); line-height: 1.58; }
 
-    /* Chart 5-B: 100% Fluid Zoom-Proof Cluster Map (No Fixed Width / No Clipping) */
+    
     .cluster-grid-shell {
       display: flex;
       flex-direction: column;
@@ -975,9 +974,10 @@
       padding: 12px;
       color: #fff;
     }
-    .cluster-hub-circle strong { font-size: 0.98rem; line-height: 1.35; }
-    .cluster-hub-circle span { font-size: 0.76rem; color: #cbd5e1; margin-top: 2px; }
-    .cluster-hub-circle .hub-num { font-size: 0.82rem; font-weight: 800; color: #5eead4; margin-top: 4px; }
+    .cluster-hub-circle .hub-title-grp { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .cluster-hub-circle strong { display: block; font-size: 0.98rem; line-height: 1.35; white-space: nowrap; }
+    .cluster-hub-circle span { display: block; font-size: 0.76rem; color: #cbd5e1; margin-top: 1px; line-height: 1.35; white-space: nowrap; }
+    .cluster-hub-circle .hub-num { font-size: 0.82rem; font-weight: 800; color: #5eead4; margin-top: 5px; white-space: nowrap; }
     .cluster-card {
       background: #ffffff;
       border-radius: 12px;
@@ -993,7 +993,7 @@
     .cluster-title { font-size: 0.86rem; font-weight: 800; }
     .cluster-body { font-size: 0.79rem; color: var(--slate-700); line-height: 1.68; overflow-wrap: break-word; }
 
-    /* Tables & Tabs */
+    
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
     .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--slate-200); border-radius: 12px; }
@@ -1020,7 +1020,7 @@
     .eval-row td { background: #fdfcf7 !important; border-top: 1.5px solid #cbd5e1; }
     .eval-row td:first-child { background: #fef3c7 !important; color: #92400e !important; }
 
-    /* Four Impact Areas */
+    
     .impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 13px; }
     .impact-card {
       background: var(--slate-50);
@@ -1032,7 +1032,7 @@
     .impact-title { font-size: 0.91rem; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
     .impact-desc { font-size: 0.83rem; color: var(--slate-700); line-height: 1.75; }
 
-    /* Glossary Search Panel */
+    
     .gloss-search-row { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
     .gloss-input {
       flex: 1;
@@ -1061,7 +1061,7 @@
     .gloss-cat.c-person { background: #ccfbf1; color: #0f766e; }
     .gloss-cat.c-media { background: #fef3c7; color: #92400e; }
 
-    /* Master Comment Section (Clean UI) */
+    
     .notes-panel {
       background: var(--slate-50);
       border: 1px solid #cbd5e1;
@@ -1095,7 +1095,7 @@
     }
     .notes-btn:hover { background: var(--teal-dark); }
 
-    /* Footer */
+    
     .dash-footer {
       margin-top: 22px;
       padding-top: 16px;
@@ -1125,7 +1125,7 @@
     }
     .export-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
 
-    /* Glass Tooltip */
+    
     .glass-tooltip {
       position: fixed;
       z-index: 9999;
@@ -1150,7 +1150,7 @@
     .tt-metric { display: inline-block; font-weight: 800; color: #5eead4; margin-bottom: 3px; }
     .tt-meta { font-size: 0.73rem; color: #cbd5e1; margin-top: 4px; }
 
-    /* Discreet Corner Toggle for Presentation / Clean Print Mode */
+    
     body.comments-off .cmt-trigger,
     body.comments-off .cmt-panel,
     body.comments-off .export-btn,
@@ -1244,7 +1244,7 @@
       .responsive-svg { min-width: 640px; }
     }
 
-    /* ================= 3D DEPTH, LIVING ANIMATIONS & SAFE ZOOM STAGE ================= */
+    
     @keyframes softPulseRing {
       0% { transform: scale(1); opacity: 0.72; }
       70% { transform: scale(2.15); opacity: 0; }
@@ -1276,7 +1276,7 @@
       animation: flowDashAnim 2.4s linear infinite;
     }
 
-    /* 3D Glossy Bars & Lollipops */
+    
     .bar-track {
       box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.12);
     }
@@ -1320,7 +1320,7 @@
       box-shadow: 0 5px 12px rgba(15, 23, 42, 0.32);
     }
 
-    /* 3D Donut Center & Slices */
+    
     .donut-box {
       filter: drop-shadow(0 10px 16px rgba(22, 50, 92, 0.16));
       transition: transform 0.22s ease;
@@ -1345,7 +1345,7 @@
       justify-content: center;
     }
 
-    /* 3D Cluster Hub & Cards */
+    
     .cluster-hub-circle {
       background: radial-gradient(circle at 32% 26%, #2c5aa0 0%, #16325c 56%, #0d1f3d 100%);
       animation: hubAmbient 3.4s ease-in-out infinite;
@@ -1358,7 +1358,7 @@
       box-shadow: 0 14px 28px -10px rgba(15, 23, 42, 0.22);
     }
 
-    /* 3D Flow Cards */
+    
     .flow-origin, .flow-outcome {
       box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255,255,255,0.85);
       transition: transform 0.18s ease, box-shadow 0.18s ease;
@@ -1372,7 +1372,7 @@
       box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.08);
     }
 
-    /* 3D Timeline & Quadrant Nodes */
+    
     .tl-node {
       transition: transform 0.16s ease, filter 0.16s ease;
       transform-box: fill-box;
@@ -1387,8 +1387,7 @@
       .pulse-ring, .anim-dash, .conv-dash, .cluster-hub-circle { animation: none !important; }
     }
 
-
-    /* ================= VIEW MODE TOGGLE & MOBILE BOTTOM NAV BAR ================= */
+    
     .view-mode-btn {
       font-family: var(--font-ui);
       display: inline-flex;
@@ -1421,7 +1420,7 @@
       color: #ffffff;
     }
 
-    /* Mobile App-Style Tabbed Layout */
+    
     body.mobile-tabs-on {
       padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
     }
@@ -1456,7 +1455,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Fixed Bottom Navigation Bar */
+    
     .mobile-bottom-nav {
       display: none;
       position: fixed;
@@ -1530,12 +1529,12 @@
     .mbn-btn.active span { font-weight: 800; color: var(--navy); }
     .mbn-btn.active svg { color: var(--teal-dark); }
 
-    /* Keep discreet corner toggle above bottom nav bar */
+    
     body.mobile-tabs-on .cmt-master-toggle {
       bottom: calc(76px + env(safe-area-inset-bottom, 0px));
     }
 
-    /* Mobile Tap-to-Inspect Detail Sheet (fixes hover-only limitation on phones) */
+    
     .touch-sheet {
       position: fixed;
       right: 12px;
@@ -1581,7 +1580,7 @@
       flex-shrink: 0;
     }
 
-    /* ================= NARRATIVE <-> CHART DIRECT BINDING UI ================= */
+    
     .chart-ref-pill {
       display: inline-flex;
       align-items: center;
@@ -1618,7 +1617,7 @@
       box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.3);
     }
 
-    /* Story-to-Charts 6-Step Visual Guide inside Narrative Card */
+    
     .story-map-strip {
       margin-top: 14px;
       padding: 11px 13px;
@@ -1671,7 +1670,7 @@
       line-height: 1.45;
     }
 
-    /* Narrative Bridge Box placed directly above EVERY chart */
+    
     .narrative-bridge {
       display: flex;
       align-items: flex-start;
@@ -1727,7 +1726,7 @@
       border-color: var(--teal-dark);
     }
 
-    /* Mobile SVG Swipe Hint */
+    
     .mobile-swipe-hint {
       display: none;
       font-size: 0.73rem;
@@ -1754,7 +1753,7 @@
       .nb-back-btn { width: 100%; text-align: center; }
     }
 
-    /* ================= ADAPTIVE COLLAPSIBLE HEADER (MOBILE & DESKTOP) ================= */
+    
     .mobile-mini-bar {
       display: none;
     }
@@ -1781,7 +1780,7 @@
       border-color: var(--navy);
     }
 
-    /* Desktop collapsed state (when user explicitly minimizes header on desktop) */
+    
     body:not(.mobile-tabs-on) .dash-header.is-collapsed {
       padding-bottom: 12px;
       margin-bottom: 14px;
@@ -1797,7 +1796,7 @@
       margin-bottom: 0;
     }
 
-    /* Mobile App Mode Header: Ultra-compact by default, expandable on tap */
+    
     body.mobile-tabs-on .dash-header {
       flex-direction: column;
       gap: 8px;
@@ -1867,7 +1866,7 @@
       border-color: var(--navy);
     }
 
-    /* Compact utility row in Mobile App Mode */
+    
     body.mobile-tabs-on .header-badge-group {
       width: 100%;
       align-items: stretch;
@@ -1922,7 +1921,7 @@
       display: none;
     }
 
-    /* Mobile safe font-menu alignment & cleaner viewport spacing */
+    
     body.mobile-tabs-on .font-menu {
       left: 0;
       right: auto;
@@ -1950,9 +1949,9 @@
       }
     }
 
-    /* ================= COMPACT BALANCED MOBILE DENSITY (ZERO WHITESPACE WASTE, ZERO BREAKAGE) ================= */
+    
     @media (max-width: 760px) {
-      /* Edge-to-edge native mobile app frame */
+      
       body.mobile-tabs-on {
         padding: 0 0 calc(64px + env(safe-area-inset-bottom, 0px));
         background: #f1f5f9;
@@ -1972,7 +1971,7 @@
         margin-bottom: 8px;
       }
 
-      /* Compact section cards & headers */
+      
       body.mobile-tabs-on .section-card {
         padding: 10px 10px;
         margin-bottom: 10px;
@@ -2020,7 +2019,7 @@
         padding: 4px 8px;
       }
 
-      /* Chart 1: Donut & Breakdown (compact, single-line headers, tight chips) */
+      
       body.mobile-tabs-on .donut-layout {
         flex-direction: column;
         align-items: stretch;
@@ -2079,7 +2078,7 @@
         border-radius: 6px;
       }
 
-      /* Narrative, Stages, Roadmap & KPIs */
+      
       body.mobile-tabs-on .narrative-card {
         padding: 10px 11px;
         margin-bottom: 10px;
@@ -2170,7 +2169,7 @@
         line-height: 1.38;
       }
 
-      /* Narrative Bridge Boxes & Auxiliary Grids */
+      
       body.mobile-tabs-on .narrative-bridge {
         padding: 7px 9px;
         margin-bottom: 9px;
@@ -2226,7 +2225,7 @@
         margin-top: 9px;
       }
 
-      /* Bars, Lollipop, Flow & Cluster Map Compactness */
+      
       body.mobile-tabs-on .bars-container,
       body.mobile-tabs-on .lollipop-list {
         gap: 6px;
@@ -2296,7 +2295,7 @@
         padding: 8px 10px;
       }
 
-      /* Notes, Author Bar, Bottom Nav & Touch Sheet Compactness */
+      
       body.mobile-tabs-on .author-bar {
         padding: 8px 10px;
         margin-bottom: 10px;
@@ -2330,8 +2329,7 @@
       }
     }
 
-
-    /* ================= DESKTOP RIGHT-SIDE DETAILED COLLAPSIBLE DRAWER ================= */
+    
     .drawer-header-btn {
       font-family: var(--font-ui);
       display: inline-flex;
@@ -2361,7 +2359,7 @@
       display: none !important;
     }
 
-    /* Smooth desktop content shift when drawer is open on spacious screens */
+    
     body:not(.mobile-tabs-on) {
       transition: padding-right 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -2371,7 +2369,7 @@
       }
     }
 
-    /* Fixed Right-Side Glass Drawer */
+    
     .desktop-drawer {
       position: fixed;
       top: 18px;
@@ -2400,7 +2398,7 @@
       pointer-events: auto;
     }
 
-    /* Drawer Reading Progress Line */
+    
     .dd-progress-track {
       height: 3.5px;
       width: 100%;
@@ -2414,7 +2412,7 @@
       transition: width 0.14s linear;
     }
 
-    /* Drawer Header */
+    
     .dd-head {
       padding: 12px 13px 10px;
       border-bottom: 1px solid var(--slate-200);
@@ -2496,7 +2494,7 @@
       color: var(--teal-dark);
     }
 
-    /* Drawer Scroll Body & Accordion Groups */
+    
     .dd-body {
       flex: 1;
       overflow-y: auto;
@@ -2574,7 +2572,7 @@
       color: var(--navy);
     }
 
-    /* Collapsible Subheadings List */
+    
     .dd-sublist {
       display: none;
       padding: 0 8px 7px 6px;
@@ -2632,7 +2630,7 @@
       color: var(--teal-dark);
     }
 
-    /* Drawer Footer Shortcut */
+    
     .dd-foot {
       padding: 8px 11px;
       border-top: 1px solid var(--slate-200);
@@ -2661,7 +2659,7 @@
       border-color: var(--navy);
     }
 
-    /* Docked Right-Edge Handle when Drawer is Collapsed on Desktop */
+    
     .drawer-edge-handle {
       position: fixed;
       right: 0;
@@ -2717,8 +2715,7 @@
       }
     }
 
-
-    /* ================= DESKTOP BALANCED FULL-WIDTH LAYOUT (ZERO WASTED WHITESPACE & ZERO ORPHANS) ================= */
+    
     body:not(.mobile-tabs-on) .dash-header {
       flex-direction: column;
       align-items: stretch;
@@ -2773,7 +2770,7 @@
       margin-bottom: 0;
     }
 
-    /* Eliminate awkward 50/50 height mismatch & 2+1 orphan card void in Section 1 & 2 */
+    
     body:not(.mobile-tabs-on) .two-col {
       grid-template-columns: 1fr;
       gap: 18px;
@@ -2815,7 +2812,7 @@
       gap: 13px;
     }
 
-    /* Prevent orphan cards across ALL desktop grids (even when right drawer is open!) */
+    
     @media (min-width: 980px) {
       body:not(.mobile-tabs-on) .kpi-grid {
         grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -2877,8 +2874,7 @@
       }
     }
 
-
-    /* ================= MOBILE-NATIVE ADAPTIVE CHARTS (5-A, 5-B, 2, 6 & TABLE) ================= */
+    
     .flow-arrow-v { display: none; }
     .flow-step-lbl { display: none; }
     .flow-mobile-filter { display: none; }
@@ -2887,7 +2883,7 @@
     .tl-mobile-list { display: none; }
     .quad-mobile-wrap { display: none; }
 
-    /* Vertical stacked Flow Diagram (Chart 5-A) on <= 1020px: downward arrows + bounded cards */
+    
     @media (max-width: 1020px) {
       .flow-arrow-h { display: none !important; }
       .flow-arrow-v { display: block !important; }
@@ -2934,9 +2930,9 @@
       }
     }
 
-    /* Full Mobile-Native Chart Suite on Phones (<= 760px) */
+    
     @media (max-width: 760px) {
-      /* Chart 5-A mobile line selector */
+      
       .flow-mobile-filter {
         display: flex;
         align-items: center;
@@ -2967,7 +2963,7 @@
         border-color: var(--navy);
       }
 
-      /* Chart 5-B mobile native hub banner + mid-bridge connectors */
+      
       .cluster-bridge-row {
         display: none !important;
       }
@@ -3034,7 +3030,7 @@
       .cluster-title { font-size: 0.8rem !important; }
       .cluster-body { font-size: 0.74rem !important; line-height: 1.56 !important; }
 
-      /* Mobile Mode Switcher for Chart 2 (Timeline) & Chart 6 (Quadrant) */
+      
       .mobile-chart-switch {
         display: flex;
         align-items: center;
@@ -3067,7 +3063,7 @@
         box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
       }
 
-      /* Toggle visibility between mobile-native view and wide SVG pan view */
+      
       .svg-stage-wrap[data-mview="mobile"] .svg-stage,
       .svg-stage-wrap[data-mview="mobile"] .mobile-swipe-hint {
         display: none !important;
@@ -3089,7 +3085,7 @@
         display: block !important;
       }
 
-      /* Chart 2 Mobile-Native Vertical Timeline */
+      
       .tl-mobile-list {
         flex-direction: column;
         gap: 6px;
@@ -3178,7 +3174,7 @@
         line-height: 1.5;
       }
 
-      /* Chart 6 Mobile-Native 2x2 Quadrant Grid */
+      
       .quad-mobile-wrap {
         background: #ffffff;
         border: 1px solid #cbd5e1;
@@ -3277,7 +3273,7 @@
         padding: 4px 8px;
       }
 
-      /* Section 8 Table: Sticky first column on mobile so row labels never scroll away */
+      
       table.data-table { min-width: 720px; font-size: 0.76rem; }
       table.data-table thead th:first-child,
       table.data-table tbody td:first-child {
@@ -3312,9 +3308,7 @@
     <div class="top-accent-bar"></div>
     <div class="dashboard-inner">
 
-      <!-- HEADER (ADAPTIVE: FULL ON DESKTOP, COMPACT COLLAPSIBLE DRAWER ON MOBILE) -->
       <header class="dash-header" id="dashHeader">
-        <!-- Mobile Compact Top Strip (only shown in Mobile App Mode) -->
         <div class="mobile-mini-bar">
           <div class="mmb-brand">
             <span class="mmb-badge num">گزارش ۵۰</span>
@@ -3323,7 +3317,6 @@
           <button type="button" id="mobileHeaderToggle" class="mmb-toggle" aria-expanded="false" aria-controls="headerDetails">شناسنامه ▾</button>
         </div>
 
-        <!-- Main Header Details (Always visible on Desktop unless minimized; collapsible drawer on Mobile) -->
         <div class="header-details" id="headerDetails">
           <div class="header-kicker">
             <span class="kicker-dot"></span>
@@ -3339,7 +3332,6 @@
           </div>
         </div>
 
-        <!-- Controls & Desktop Badges -->
         <div class="header-badge-group">
           <div class="header-meta-desktop">
             <div class="report-pill"><span>گزارش شماره ۵۰</span><span>|</span><span>پایش رصدی-تحلیلی</span></div>
@@ -3378,7 +3370,6 @@
         </div>
       </header>
 
-      <!-- MINIMALIST AUTHOR BAR -->
       <div class="author-bar" id="authorBar" data-tab="table" aria-label="مشخصات نویسنده تحلیل و حاشیه">
         <div class="author-bar-title">
           <span class="author-avatar" id="sessionAvatar">ت</span>
@@ -3391,10 +3382,9 @@
         </div>
       </div>
 
-      <!-- LAYER 1: PLAIN MANAGER-FRIENDLY NARRATIVE SUMMARY -->
       <section class="narrative-card" id="sec-narrative" data-tab="narrative">
         <div class="narrative-top">
-          <div class="narrative-title">خلاصه روایی ماجرا و بستر تحولات پساجنگ (روی کلمات خط‌چین کلیک یا اشاره کنید)</div>
+          <div class="narrative-title">خلاصه روایی، نقشه ساختار گزارش و بستر تحولات پساجنگ (روی کلمات خط‌چین کلیک یا اشاره کنید)</div>
           <button class="cmt-trigger" data-cmt-sec="narrative" type="button">
             <span>تحلیل و نقد</span>
             <span class="cmt-count num" id="cnt-narrative">۰</span>
@@ -3405,10 +3395,10 @@
             ماجرای مرجعیت آیت‌الله سیدمجتبی خامنه‌ای در بازه یک‌ماهه (۲۰ آبان تا ۲۷ آذر ۱۴۰۵) از یک مطالبه حوزوی و مردمی آغاز شد، با پیام کوتاه شامگاه ۲۱ آذر به نقطه عطفی در نسبت میان نهاد رهبری و نهاد مرجعیت رسید و از بامداد ۲۳ تا ۲۷ آذر به واکنش هماهنگ چهره‌های حوزوی و خطبای جمعه در دفاع از اصل ولایت فقیه پیوند خورد <button type="button" class="chart-ref-pill" data-jump="sec-timeline">نمودار ۲: سیر زمانی ↗</button>. پس از بیانیه <span class="term-hint" data-gloss="هیئت‌رئیسه مجمع عمومی جامعه مدرسین">هیئت‌رئیسه مجمع عمومی جامعه مدرسین</span> (۱۱ آذر)، نامه حدود ۸۰۰ روحانی و استاد حوزه (۱۶ آذر) و مصوبه ۲۰ آذر <span class="term-hint" data-gloss="شورای عالی جامعه مدرسین">شورای عالی جامعه مدرسین</span> مبنی بر احراز صلاحیت افتاء و مرجعیت ایشان، رهبر انقلاب در پیام ۲۱ آذر عنوان <span class="term-hint" data-gloss="مرجعیت در افتاء">«مرجعیت در افتاء»</span> را نپذیرفتند و مقلدان رهبر فقید را برای <span class="term-hint" data-gloss="بقاء بر میت">بقاء بر میت</span> به مراجع زنده واجد شرایط ارجاع دادند.
           </p>
           <p class="nar-para" id="nar-p2">
-            بر پایه قواعد فقهی حوزه، نپذیرفتن مرجعیت در افتاء به‌معنای نداشتن اجتهاد یا کاهش اختیارات ولی فقیه در احکام حکومتی و <span class="term-hint" data-gloss="امور حسبیه">امور حسبیه</span> نیست <button type="button" class="chart-ref-pill" data-jump="sec-fiqh">بخش ۲: چارچوب ساده فقهی ↗</button>. از مجموع ۳۰۲ مورد پایش‌شده، ۷۵.۲٪ (۲۲۷ مورد) متعلق به داخل کشور و ۲۴.۸٪ (۷۵ مورد) متعلق به رسانه‌های خارجی و معاند بود <button type="button" class="chart-ref-pill" data-jump="sec-donut">نمودار ۱: توزیع کلان ↗</button> و در رتبه‌بندی کامل جریان‌ها، نگاه «اخلاقی-سنتی» (۴۶.۷٪ داخل) دست بالا را داشت و رسانه‌های خارجی نیز بر پایه سطح آشنایی با حوزه تفکیک شدند <button type="button" class="chart-ref-pill" data-jump="sec-bars">نمودار ۳: وزن ۹ جریان ↗</button> <button type="button" class="chart-ref-pill" data-jump="sec-foreign">نمودار ۴: فضای خارجی ↗</button>.
+            بر پایه قواعد فقهی حوزه، نپذیرفتن مرجعیت در افتاء به‌معنای نداشتن اجتهاد یا کاهش اختیارات ولی فقیه در احکام حکومتی و <span class="term-hint" data-gloss="امور حسبیه">امور حسبیه</span> نیست <button type="button" class="chart-ref-pill" data-jump="sec-fiqh">بخش ۲: چارچوب ساده فقهی ↗</button>. در فضای داخلی (۲۲۷ مورد؛ ۷۵.۲٪ کل؛ شامل ۱۹۷ موضع تحلیلی و ۳۰ خبر مستقیم بدون موضع‌گیری)، چهار دسته تحلیلی شکل گرفت که نگاه «اخلاقی-سنتی» (۵۳.۸٪ مواضع تحلیلی داخل) پرتکرارترین و نگاه «ساختاری-نهادی» (۲۲.۳٪) دومین جریان بود؛ در سوی مقابل، در فضای خارجی و معاند (۷۵ مورد؛ ۲۴.۸٪ کل) چهار رویکرد شامل تخریب و طنز تند (۳۳.۳٪)، «عقب‌نشینی تاکتیکی» (۳۳.۳٪)، پوشش خبری بین‌المللی و عربی (۲۴٪) و جریان‌های حاشیه‌ای (۹.۳٪) شکل گرفت <button type="button" class="chart-ref-pill" data-jump="sec-donut">نمودار ۱: توزیع کلان ↗</button> <button type="button" class="chart-ref-pill" data-jump="sec-bars">نمودار ۳: وزن جریان‌ها ↗</button> <button type="button" class="chart-ref-pill" data-jump="sec-foreign">نمودار ۴: فضای خارجی ↗</button>.
           </p>
           <p class="nar-para" id="nar-p3">
-            برای روشن‌شدن ریشه موج‌های ثانویه (وجوهات، مرجعیت شورایی و غیبت عمومی)، مسیر انتشار ۵ خط روایتی و ۴ زمینه مشترک فکری-رسانه‌ای با تفکیک «یافته قطعی رصدی» از «تحلیل احتمالی» ترسیم شده <button type="button" class="chart-ref-pill" data-jump="sec-lineage">نمودار ۵: منشأیابی و ۴ زمینه ↗</button> و جایگاه همه جریان‌ها نسبت به «اصل ولایت فقیه» و «سنت حوزه» در یک نقشه دومحوری جمع‌بندی گردیده است <button type="button" class="chart-ref-pill" data-jump="sec-quadrant">نمودار ۶: نقشه دومحوری ↗</button>.
+            <strong>راهنمای نقشه ساختار گزارش:</strong> دسته‌بندی اصلی مواضع صرفاً شامل «۴ دسته تحلیلی در فضای داخلی» (۱۹۷ موضع تحلیلی؛ افزون بر ۳۰ خبر مستقیمِ بند ۱-۲) و «۴ رویکرد در فضای خارجی» است؛ بخش منشأیابی صرفاً مبدأ انتشار ۵ خط روایتی و پل‌های اثرگذاری متقابل را ردیابی می‌کند <button type="button" class="chart-ref-pill" data-jump="sec-lineage">نمودار ۵: منشأیابی و ۴ زمینه ↗</button>، بخش جمع‌بندی تطبیقی جایگاه جریان‌ها را بر پایه مبانی رهبران انقلاب ارزیابی می‌نماید <button type="button" class="chart-ref-pill" data-jump="sec-quadrant">نمودار ۶: نقشه دومحوری ↗</button> و بخش پایانی پیامدهای راهبردی پیشِ رو را در چهار حوزه جمع‌بندی می‌کند.
           </p>
         </div>
         <div class="stages-grid">
@@ -3429,8 +3419,8 @@
               <span class="story-map-txt">روند ۲۰ آبان تا ۲۷ آذر و اوج ۲۲ آذر (۱۲۶)</span>
             </button>
             <button type="button" class="story-map-item" style="--sm-col:#0d9488;" data-jump="sec-bars">
-              <span class="story-map-num">نمودار ۳ | وزن ۹ جریان</span>
-              <span class="story-map-txt">مقایسه عددی همه دیدگاه‌ها و خبرها</span>
+              <span class="story-map-num">نمودار ۳ | وزن ۸ جریان تحلیلی</span>
+              <span class="story-map-txt">۴ دسته داخلی (۱۹۷) و ۴ رویکرد خارجی (۷۵)</span>
             </button>
             <button type="button" class="story-map-item" style="--sm-col:#d97706;" data-jump="sec-foreign">
               <span class="story-map-num">نمودار ۴ | فضای خارجی</span>
@@ -3449,7 +3439,6 @@
         <div class="cmt-panel" id="panel-narrative"></div>
       </section>
 
-      <!-- KPI STRIP -->
       <section class="kpi-grid" id="sec-kpi" aria-label="شاخص‌های کلیدی رصد" data-tab="narrative">
         <div class="kpi-card" style="--accent:#16325c; --tag-bg:rgba(22,50,92,0.1); --tag-fg:#16325c;"
              data-tt-title="کل مطالب پالایش‌شده و راستی‌آزمایی‌شده"
@@ -3466,9 +3455,9 @@
              data-tt-metric="۲۲۷ مورد (۷۵.۲٪ از کل ۳۰۲ مورد)"
              data-tt-body="شامل ۴ نگاه تحلیلی (اخلاقی-سنتی ۱۰۶، ساختاری-نهادی ۴۴، ولایی-فقهی ۲۶، سیاسی-امنیتی ۲۱) به‌همراه ۳۰ خبر مستقیم بدون موضع‌گیری."
              data-tt-meta="با تفکیک کامل سطح علما از سطح رسانه‌ای و غیرحوزوی">
-          <div class="kpi-label"><span>سهم فضای داخل کشور</span><span class="kpi-tag num">۴ نگاه + خبر</span></div>
+          <div class="kpi-label"><span>سهم فضای داخل کشور</span><span class="kpi-tag num">۱۹۷ تحلیلی</span></div>
           <div class="kpi-value num">۷۵.۲٪</div>
-          <div class="kpi-desc num">۲۲۷ مورد (تفکیک حوزوی و غیرحوزوی)</div>
+          <div class="kpi-desc num">۲۲۷ مورد (۱۹۷ تحلیلی + ۳۰ خبر مستقیم)</div>
         </div>
 
         <div class="kpi-card" style="--accent:#d97706; --tag-bg:rgba(217,119,6,0.13); --tag-fg:#b45309;"
@@ -3483,12 +3472,12 @@
 
         <div class="kpi-card" style="--accent:#4f46e5; --tag-bg:rgba(79,70,229,0.12); --tag-fg:#4338ca;"
              data-tt-title="پرتکرارترین نگاه در داخل و کل"
-             data-tt-metric="۱۰۶ مورد | ۴۶.۷٪ داخل | ۳۵.۱٪ کل"
+             data-tt-metric="۱۰۶ مورد | ۵۳.۸٪ تحلیلی داخل | ۳۵.۱٪ کل"
              data-tt-body="نگاه اخلاقی-سنتی و پیروی از سیره علمای گذشته (تکیه بر بیانیه جامعه مدرسین، دروس خارج قم، سیره ۱۳۴۰ امام خمینی و بیانات ۲۳ آذر ۱۳۷۳)."
-             data-tt-meta="دومین نگاه داخل: ساختاری-نهادی (۱۹.۴٪)">
+             data-tt-meta="دومین نگاه داخل: ساختاری-نهادی (۲۲.۳٪ مواضع تحلیلی داخل)">
           <div class="kpi-label"><span>پرتکرارترین نگاه (اخلاقی-سنتی)</span><span class="kpi-tag num">۱۰۶ مورد</span></div>
-          <div class="kpi-value num">۴۶.۷٪</div>
-          <div class="kpi-desc num">سهم فضای داخلی (۳۵.۱٪ کل جامعه)</div>
+          <div class="kpi-value num">۵۳.۸٪</div>
+          <div class="kpi-desc num">مواضع تحلیلی داخل (۳۵.۱٪ کل ۳۰۲)</div>
         </div>
 
         <div class="kpi-card" style="--accent:#be123c; --tag-bg:rgba(190,18,60,0.1); --tag-fg:#be123c;"
@@ -3502,7 +3491,6 @@
         </div>
       </section>
 
-      <!-- SECTION 1 & 2: MACRO DONUT + FIQH CONCEPTS -->
       <div class="two-col" id="sec-macro">
         <section class="section-card" id="sec-donut" data-tab="trends">
           <div class="section-header">
@@ -3532,12 +3520,12 @@
                 <div class="space-box-head"><span>فضای حوزوی و رسانه‌ای داخل کشور</span><span class="num">۷۵.۲٪ (۲۲۷ مورد)</span></div>
                 <div class="prog-track"><div class="prog-fill" style="width:75.2%; background:linear-gradient(90deg,#0d9488,#16325c);"></div></div>
                 <div class="chip-wrap">
-                  <span class="mini-chip num" data-tt-title="نگاه ۱: اخلاقی-سنتی" data-tt-metric="۱۰۶ مورد | ۴۶.۷٪ داخل | ۳۵.۱٪ کل" data-tt-body="شورای عالی جامعه مدرسین، آیات شب‌زنده‌دار، اراکی، مروی، فقیهی، احمد خاتمی و مطبوعات رسمی.">اخلاقی-سنتی: ۱۰۶</span>
-                  <span class="mini-chip num" data-tt-title="نگاه ۲: ساختاری-نهادی" data-tt-metric="۴۴ مورد | ۱۹.۴٪ داخل | ۱۴.۶٪ کل" data-tt-body="آیت‌الله قایینی، مهری، مسائلی، آیت پیمان، ناظم‌زاده، صادق‌نیا، مظاهری، داوری، مطهری و نورنیوز.">ساختاری-نهادی: ۴۴</span>
-                  <span class="mini-chip num" data-tt-title="ردیف خبری مستقل" data-tt-metric="۳۰ مورد | ۱۳.۲٪ داخل | ۹.۹٪ کل" data-tt-body="خبرهای مستقیم متن پیام در برنا، دانشجو، رسا، هم‌میهن، قدس آنلاین و بازتاب رویترز در اطلاعات و ساعدنیوز.">خبری مستقیم: ۳۰</span>
-                  <span class="mini-chip num" data-tt-title="نگاه ۳: ولایی-فقهی" data-tt-metric="۲۶ مورد | ۱۱.۵٪ داخل | ۸.۶٪ کل" data-tt-body="آیات رجبی و اشکوری، نامه ۳۵۸ امام جماعت خراسان رضوی، یادداشت تسنیم و روزنامه جوان (وجوهات).">ولایی-فقهی: ۲۶</span>
-                  <span class="mini-chip num" data-tt-title="نگاه ۴: سیاسی-امنیتی" data-tt-metric="۲۱ مورد | ۹.۳٪ داخل | ۷.۰٪ کل" data-tt-body="آیات رمضانی، میرباقری، خطبای جمعه ۲۷ آذر (تهران، قم، مشهد، همدان)، فارس، مشرق‌نیوز و قنبریان.">سیاسی-امنیتی: ۲۱</span>
+                  <span class="mini-chip num" data-tt-title="نگاه ۱: اخلاقی-سنتی" data-tt-metric="۱۰۶ مورد | ۵۳.۸٪ تحلیلی داخل | ۳۵.۱٪ کل" data-tt-body="شورای عالی جامعه مدرسین، آیات شب‌زنده‌دار، اراکی، مروی، فقیهی، شریفی، قنبریان و مطبوعات رسمی.">اخلاقی-سنتی: ۱۰۶</span>
+                  <span class="mini-chip num" data-tt-title="نگاه ۲: ساختاری-نهادی" data-tt-metric="۴۴ مورد | ۲۲.۳٪ تحلیلی داخل | ۱۴.۶٪ کل" data-tt-body="آیت‌الله قایینی، مهری، مسائلی، آیت پیمان، ناظم‌زاده، صادق‌نیا، مظاهری، داوری، مطهری و نورنیوز.">ساختاری-نهادی: ۴۴</span>
+                  <span class="mini-chip num" data-tt-title="نگاه ۳: ولایی-فقهی" data-tt-metric="۲۶ مورد | ۱۳.۲٪ تحلیلی داخل | ۸.۶٪ کل" data-tt-body="آیات رجبی و اشکوری، نامه ۳۵۸ امام جماعت خراسان رضوی، یادداشت تسنیم و روزنامه جوان (وجوهات).">ولایی-فقهی: ۲۶</span>
+                  <span class="mini-chip num" data-tt-title="نگاه ۴: سیاسی-امنیتی" data-tt-metric="۲۱ مورد | ۱۰.۷٪ تحلیلی داخل | ۷٪ کل" data-tt-body="آیات رمضانی، میرباقری، خطبای جمعه ۲۷ آذر (تهران، قم، مشهد، همدان)، فارس، مشرق‌نیوز و همشهری.">سیاسی-امنیتی: ۲۱</span>
                 </div>
+                <div style="font-size:0.71rem; color:var(--slate-500); margin-top:6px;">شامل ۱۹۷ موضع تحلیلی بالا + ۳۰ خبر مستقیم بدون موضع‌گیری (ثبت‌شده در بند ۱-۲؛ خارج از رتبه‌بندی جریانی)</div>
               </div>
 
               <div class="space-box" style="--sb-col:#b45309; background:#fffbeb; border-color:#fde68a;">
@@ -3546,7 +3534,7 @@
                 <div class="chip-wrap">
                   <span class="mini-chip num" data-tt-title="رویکرد ۱: برانداز و هجو" data-tt-metric="۲۵ مورد | ۳۳.۳٪ خارج | ۸.۳٪ کل" data-tt-body="سیمای آزادی، NCRI، سهام‌نیوز، شبکه کلمه، امید دانا و کانال‌های طنز تند (عمدتاً غیرمتخصص در حوزه).">برانداز و هجو: ۲۵</span>
                   <span class="mini-chip num" data-tt-title="رویکرد ۲: اندیشکده و تاکتیکی" data-tt-metric="۲۵ مورد | ۳۳.۳٪ خارج | ۸.۳٪ کل" data-tt-body="INSS (راز زیمت)، رصانه، امواج‌مدیا، بی‌بی‌سی فارسی، ایران‌اینترنشنال، رادیو فردا و ایران‌وایر.">اندیشکده و تاکتیکی: ۲۵</span>
-                  <span class="mini-chip num" data-tt-title="رویکرد ۳: جهانی و عربی" data-tt-metric="۱۸ مورد | ۲۴.۰٪ خارج | ۶.۰٪ کل" data-tt-body="رویترز (بازنشر در المانیتور، استریتس تایمز و تایمز آو اسرائیل)، العربیه، العربی الجدید، المصری الیوم، میدل‌ایست آی و نیوزکورد.">جهانی و عربی: ۱۸</span>
+                  <span class="mini-chip num" data-tt-title="رویکرد ۳: جهانی و عربی" data-tt-metric="۱۸ مورد | ۲۴٪ خارج | ۶٪ کل" data-tt-body="رویترز (بازنشر در المانیتور، استریتس تایمز و تایمز آو اسرائیل)، العربیه، العربی الجدید، المصری الیوم، میدل‌ایست آی و نیوزکورد.">جهانی و عربی: ۱۸</span>
                   <span class="mini-chip num" data-tt-title="رویکرد ۴: حاشیه‌ای" data-tt-metric="۷ مورد | ۹.۳٪ خارج | ۲.۳٪ کل" data-tt-body="پیک نت، نقدآگین، نشست صدای فرهیختگان (تفرشی و فتحی)، تریبون زمانه و تحلیلگر یمنی همسو.">حاشیه‌ای: ۷</span>
                 </div>
               </div>
@@ -3555,7 +3543,6 @@
           <div class="cmt-panel" id="panel-macro"></div>
         </section>
 
-        <!-- Plain Fiqhi Guide -->
         <section class="section-card" id="sec-fiqh" data-tab="narrative">
           <div class="section-header">
             <div class="section-title-box">
@@ -3591,7 +3578,6 @@
         </section>
       </div>
 
-      <!-- SECTION 3 (CHART 2): TIMELINE WAVE CHART -->
       <section class="section-card" id="sec-timeline" data-tab="trends">
         <div class="section-header">
           <div class="section-title-box">
@@ -3621,7 +3607,7 @@
         <div class="peak-cards-grid">
           <div class="peak-card" style="--p-col:#64748b;">
             <div class="peak-date"><span>۸ تا ۱۶ آذر (پیشینه)</span><span class="peak-badge">پیش‌زمینه</span></div>
-            بیانیه مجمع عمومی (۱۱ آذر)، نامه حدود ۸۰۰ روحانی (۱۶ آذر)، تکذیب دفتر آیت‌الله جواهری (<a href="https://www.mehrnews.com/news/7036027/%D9%81%DA%A9%D8%AA-%DA%86%DA%A9-%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1%DB%8C-%DA%A9%D9%87-%DB%B1%DB%B6-%D8%A2%D8%B0%D8%B1-%DB%B1%DB%B4%DB%B0%DB%B5-%D8%AA%DA%A9%D8%B0%DB%8C%D8%A8-%D8%B4%D8%AF%D9%86%D8%AF" target="_blank" rel="noopener">خبرگزاری مهر</a>) و گزارش <a href="https://bbc.in/3W0wNLo" target="_blank" rel="noopener">بی‌بی‌سی فارسی</a> درباره جهاد ابتدایی.
+            بیانیه مجمع عمومی (۱۱ آذر)، نامه حدود ۸۰۰ روحانی (۱۶ آذر)، تکذیب <strong style="color:#404040; font-size:0.96em;">دفتر آیت‌الله جواهری</strong> (<a href="https://www.mehrnews.com/news/7036027/%D9%81%DA%A9%D8%AA-%DA%86%DA%A9-%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1%DB%8C-%DA%A9%D9%87-%DB%B1%DB%B6-%D8%A2%D8%B0%D8%B1-%DB%B1%DB%B4%DB%B0%DB%B5-%D8%AA%DA%A9%D8%B0%DB%8C%D8%A8-%D8%B4%D8%AF%D9%86%D8%AF" target="_blank" rel="noopener">خبرگزاری مهر</a>) و گزارش <a href="https://bbc.in/3W0wNLo" target="_blank" rel="noopener">بی‌بی‌سی فارسی</a> درباره جهاد ابتدایی.
           </div>
           <div class="peak-card" style="--p-col:#be123c;">
             <div class="peak-date"><span>۲۱ و ۲۲ آذر (نقطه عطف و اوج)</span><span class="peak-badge num">۱۲۶ مورد</span></div>
@@ -3639,20 +3625,19 @@
         <div class="cmt-panel" id="panel-timeline"></div>
       </section>
 
-      <!-- SECTION 4 (CHART 3): UNIFIED INTERACTIVE HORIZONTAL BAR CHART -->
       <section class="section-card" id="sec-bars" data-tab="streams">
         <div class="section-header">
           <div class="section-title-box">
             <span class="section-num num">۴</span>
             <div>
-              <h2 class="section-title">نمودار ۳: وزن همه رویکردهای داخلی و خارجی و جایگاه گویندگان (۳۰۲ مورد)</h2>
-              <p class="section-sub">فیلتر میان فضاها و تغییر مقیاس عددی (درصد کل / درصد درون‌فضایی / تعداد) — تفکیک ردیف خبری از تحلیل‌ها</p>
+              <h2 class="section-title">نمودار ۳: وزن هشت جریان تحلیلی داخلی و خارجی و جایگاه گویندگان (۲۷۲ موضع تحلیلی)</h2>
+              <p class="section-sub">فیلتر میان فضاها و تغییر مقیاس عددی — ۳۰ خبر مستقیم بدون موضع‌گیری در رتبه‌بندی این نمودار نیامده است</p>
             </div>
           </div>
           <div class="controls-wrap">
             <div class="switch-bar" id="spaceSwitch">
-              <button class="switch-btn active" data-space="all" type="button">همه (۹ ردیف)</button>
-              <button class="switch-btn" data-space="domestic" type="button">داخلی (۲۲۷)</button>
+              <button class="switch-btn active" data-space="all" type="button">همه (۸ جریان)</button>
+              <button class="switch-btn" data-space="domestic" type="button">داخلی (۱۹۷ تحلیلی)</button>
               <button class="switch-btn" data-space="foreign" type="button">خارجی (۷۵)</button>
             </div>
             <div class="switch-bar" id="metricSwitch">
@@ -3666,12 +3651,14 @@
             </button>
           </div>
         </div>
-        <div class="narrative-bridge"><div class="nb-content"><div class="nb-kicker"><span>🔗 پیوند با متن روایت: کدام نگاه در کل فضای رسانه‌ای دست بالا را داشت؟</span><span class="nb-chap">فصل ۴ و ۵ گزارش ۵۰</span></div><div>در مقایسه یکپارچه همه ۹ ردیف، نگاه «اخلاقی-سنتی» با ۱۰۶ مورد (۳۵.۱٪ کل؛ ۴۶.۷٪ داخل) پرتکرارترین جریان است و پس از آن نگاه «ساختاری-نهادی» (۴۴ مورد) قرار دارد. ردیف خبرهای خنثی (۳۰ مورد) جداگانه آمده تا وزن تحلیل‌ها دقیق بماند.</div></div><button type="button" class="nb-back-btn" data-jump="nar-p2">↩ بازگشت به بند مرتبط در روایت</button></div>
+        <div class="narrative-bridge"><div class="nb-content"><div class="nb-kicker"><span>🔗 پیوند با متن روایت: کدام نگاه در کل فضای رسانه‌ای دست بالا را داشت؟</span><span class="nb-chap">فصل ۴ و ۵ گزارش ۵۰</span></div><div>دسته‌بندی اصلی مواضع صرفاً شامل ۴ دسته متمایز داخلی (۱. اخلاقی-سنتی: تقوا و سیره علما؛ ۲. ساختاری-نهادی: بازنگری ۱۳۶۸ و استقلال حوزه؛ ۳. ولایی-فقهی: ظرفیت افتاء، مطالبات و وجوهات؛ ۴. سیاسی-امنیتی: دفاع از ولایت فقیه در برابر خط شورایی/قانون اساسی) و ۴ رویکرد خارجی است؛ ۳۰ خبر مستقیم بدون موضع‌گیری جداگانه تفکیک شده تا با دسته‌های تحلیلی تداخل نداشته باشد.</div></div><button type="button" class="nb-back-btn" data-jump="nar-p2">↩ بازگشت به بند مرتبط در روایت</button></div>
         <div id="barsContainer" class="bars-container"></div>
+        <div style="font-size:0.78rem; color:var(--slate-600); margin-top:10px; background:var(--slate-50); border:1px dashed #cbd5e1; border-right:3.5px solid #64748b; border-radius:9px; padding:8px 12px; line-height:1.68;">
+          <strong>یادداشت آماری (بند ۱-۲ روش‌شناسی):</strong> درصدهای درون‌فضایی داخل بر مبنای <strong>۱۹۷ موضع تحلیلی داخل (۱۰۰٪)</strong> محاسبه شده‌اند؛ ۳۰ خبر مستقیم و بدون موضع‌گیری (بازتاب رسمی متن پیام در خبرگزاری‌های برنا، دانشجو، رسا، هم‌میهن، آسیانیوز، قدس آنلاین، الکوثر و بازتاب رویترز در اطلاعات و ساعدنیوز) به‌دلیل نداشتن جهت‌گیری تحلیلی، در رتبه‌بندی این نمودار نیامده است.
+        </div>
         <div class="cmt-panel" id="panel-bars"></div>
       </section>
 
-      <!-- SECTION 5 (CHART 4): FOREIGN LOLLIPOP + SPECIALIST SEPARATION -->
       <section class="section-card" id="sec-foreign" data-tab="streams">
         <div class="section-header">
           <div class="section-title-box">
@@ -3699,14 +3686,13 @@
         <div class="cmt-panel" id="panel-foreign"></div>
       </section>
 
-      <!-- SECTION 6 (CHARTS 5-A & 5-B): VISUAL LINEAGE FLOW + 4 SHARED GROUNDS CLUSTER MAP -->
       <section class="section-card" id="sec-lineage" data-tab="maps">
         <div class="section-header">
           <div class="section-title-box">
             <span class="section-num num">۶</span>
             <div>
               <h2 class="section-title">نمودارهای ۵-الف و ۵-ب: منشأیابی روایت‌ها، گسترش‌دهنده‌ها و چهار زمینه مشترک</h2>
-              <p class="section-sub">نمایش منصفانه مسیر انتشار هر روایت، مرز تفاوت انگیزه‌ها و تفکیک شفاف «یافته قطعی رصدی» از «تحلیل احتمالی»</p>
+              <p class="section-sub">پیگیری مسیر انتشار پنج خط روایتی، پل‌های اثرگذاری متقابل و تفکیک سطوح تحلیل («یافته قطعی رصدی» و «تحلیل احتمالی»)</p>
             </div>
           </div>
           <div class="controls-wrap">
@@ -3721,9 +3707,8 @@
           </div>
         </div>
 
-        <div class="narrative-bridge"><div class="nb-content"><div class="nb-kicker"><span>🔗 پیوند با متن روایت: هر روایت از کجا شروع شد و چطور گسترش یافت؟</span><span class="nb-chap">فصل ۶ گزارش ۵۰</span></div><div>برای هر خط روایتی، سه مرحله «نقطه شروع»، «گسترش‌دهنده‌ها» و «خروجی نهایی» به ترتیب نمایش داده شده است. برچسب سبز «یافته قطعی رصدی» از برچسب زرد «تحلیل احتمالی» تفکیک شده تا از قضاوت شتاب‌زده پرهیز شود.</div></div><button type="button" class="nb-back-btn" data-jump="nar-p3">↩ بازگشت به بند مرتبط در روایت</button></div>
+        <div class="narrative-bridge"><div class="nb-content"><div class="nb-kicker"><span>🔗 پیوند با متن روایت: هر روایت از کجا شروع شد و چطور گسترش یافت؟</span><span class="nb-chap">فصل ۶ گزارش ۵۰</span></div><div>برای هر خط روایتی، سه مرحله «نقطه شروع»، «گسترش‌دهنده‌ها» و «خروجی نهایی» به ترتیب نمایش داده شده است. برچسب سبز بیانگر «یافته قطعی رصدی» در منابع آشکار (اوسینت) و برچسب زرد بیانگر موارد دسته‌بندی‌شده در سطح «تحلیل احتمالی» است.</div></div><button type="button" class="nb-back-btn" data-jump="nar-p3">↩ بازگشت به بند مرتبط در روایت</button></div>
 
-        <!-- Chart 5-A: Flow Diagram -->
         <div id="s6-flow" class="tab-panel active">
           <div class="flow-header-row">
             <div class="flow-col-h" style="background:#16325c;">۱. نقطه شروع شناخته‌شده</div>
@@ -3742,24 +3727,25 @@
           </div>
           <div id="flowTracksContainer"></div>
           <div style="font-size:0.78rem; color:var(--slate-500); margin-top:8px; background:var(--slate-50); border:1px dashed #cbd5e1; border-radius:9px; padding:8px 12px;">
-            <strong>راهنما و نکته انصاف تحلیلی:</strong> پیکان ممتد بیانگر پیوند و بازنشر قطعی رصدی است؛ پیکان خط‌چین نشان‌دهنده چرخش معنایی، بهره‌برداری ثانویه یا نسبت احتمالی است و به‌معنای هماهنگی قصدی میان گویندگان دو سو نیست.
+            <strong>راهنمای خوانش نمودار:</strong> پیکان ممتد بیانگر پیوند و بازنشر قطعی در منابع آشکار (اوسینت) است؛ پیکان خط‌چین نشان‌دهنده چرخش معنایی، بهره‌برداری ثانویه یا مواردی است که خارج از دامنه منابع آشکار و در سطح «تحلیل احتمالی» دسته‌بندی شده‌اند.
           </div>
         </div>
 
-        <!-- Chart 5-B: Fluid Zoom-Proof Cluster Map -->
         <div id="s6-cluster" class="tab-panel">
           <div id="clusterContainer"></div>
+          <div style="font-size:0.79rem; color:var(--slate-700); margin-top:10px; background:var(--slate-50); border:1px solid var(--slate-200); border-right:3.5px solid var(--indigo); border-radius:9px; padding:9px 13px; line-height:1.72;">
+            <strong>جمع‌بندی پل‌های اثرگذاری و تفکیک سطوح تحلیل (بخش ۶-۲ گزارش):</strong> مهم‌ترین نقطه آسیب‌پذیر در جبهه داخلی، بازتفسیر و بهره‌برداری فوری رسانه‌های خارجی از دو موضوع داخلی (طرح بدون پیش‌توضیح وجوهات در ۲۳ آذر و کلیدواژه «جمهوری اسلامی سوم» در گزارش امواج‌مدیا) بوده است. در خوانش این چهار زمینه، تمایز میان نگاه درون‌حوزوی (مبتنی بر نامه ۹ اردیبهشت ۱۳۶۸ امام خمینی و استقلال حوزه) با خوانش رسانه‌های برون‌مرزی و نیز محدودیت فنی پایش منابع آشکار (اوسینت) در تفکیک «هم‌زمانی قطعی» از «تحلیل احتمالی» لحاظ شده است.
+          </div>
         </div>
         <div class="cmt-panel" id="panel-lineage"></div>
       </section>
 
-      <!-- SECTION 7 (CHART 6): PURE RESPONSIVE SVG 2D QUADRANT BUBBLE MAP -->
       <section class="section-card" id="sec-quadrant" data-tab="maps">
         <div class="section-header">
           <div class="section-title-box">
             <span class="section-num num">۷</span>
             <div>
-              <h2 class="section-title">نمودار ۶: نقشه جایگاه‌یابی دومحوری هفت جریان اصلی داخلی و خارجی</h2>
+              <h2 class="section-title">نمودار ۶: جمع‌بندی تطبیقی و نقشه جایگاه‌یابی دومحوری هفت جریان اصلی</h2>
               <p class="section-sub">اندازه هر دایره متناسب با فراوانی واقعی آن جریان است — روی هر دایره حرکت کنید تا تحلیل تطبیقی و مبنای آن نمایش داده شود</p>
             </div>
           </div>
@@ -3781,12 +3767,11 @@
           </div>
         </div>
         <div style="margin-top:10px; font-size:0.84rem; color:var(--slate-700); background:var(--slate-50); border:1px solid var(--slate-200); border-right:3.5px solid var(--teal); border-radius:10px; padding:10px 14px;">
-          <strong>نکته تطبیقی مهم در خط‌چین میانی نمودار ۶:</strong> نگاه ساختاری-نهادی داخلی (۴۴ مورد) و بخشی از تحلیلگران خارجی و عربی در یک نقطه موضعی («مفید بودن جدایی وظیفه رهبری از مرجعیت افتائی در شرایط فعلی») به هم نزدیک می‌شوند، اما مبنا و انگیزه دو گروه کاملاً متفاوت است: گروه اول آن را تدبیر ایجابی برای حفظ استقلال حوزه می‌داند و گروه دوم آن را عقب‌نشینی اجباری برای کاهش هزینه‌ها تحلیل می‌کند.
+          <strong>راهنمای خوانش فصل ۷:</strong> نمودار ۶ و جدول تطبیقی همان جریان‌های اصلی فصول ۴ و ۵ را در یک صفحه کنار هم قرار می‌دهد؛ ارزش افزوده مستقل این بخش، نمایش «خط همگرایی ظاهری» میان نگاه ساختاری-نهادی داخلی (۴۴ مورد) و بخشی از تحلیلگران خارجی و عربی (با دو مبنای متفاوت، ر.ک: بخش ۶) و افزودن ردیف پایانی «ارزیابی بر پایه مبانی رهبران انقلاب اسلامی» است.
         </div>
         <div class="cmt-panel" id="panel-quadrant"></div>
       </section>
 
-      <!-- SECTION 8: COMPARATIVE MATRIX + 4 IMPACT AREAS + QUICK GLOSSARY -->
       <section class="section-card" id="sec-matrix" data-tab="table">
         <div class="section-header">
           <div class="section-title-box">
@@ -3809,7 +3794,6 @@
           </div>
         </div>
 
-        <!-- Tab 1: Comparative Table -->
         <div id="s8-table" class="tab-panel active">
           <div class="mobile-swipe-hint">جدول را به چپ و راست بکشید ⇆ (ستون عنوان شاخص‌ها ثابت می‌ماند)</div>
           <div class="table-wrap">
@@ -3820,9 +3804,9 @@
                   <th>داخلی ۱: اخلاقی-سنتی<span class="th-sub num">۳۵.۱٪ کل (۱۰۶)</span></th>
                   <th>داخلی ۲: ساختاری-نهادی<span class="th-sub num">۱۴.۶٪ کل (۴۴)</span></th>
                   <th>داخلی ۳: ولایی-فقهی<span class="th-sub num">۸.۶٪ کل (۲۶)</span></th>
-                  <th>داخلی ۴: سیاسی-امنیتی<span class="th-sub num">۷.۰٪ کل (۲۱)</span></th>
+                  <th>داخلی ۴: سیاسی-امنیتی<span class="th-sub num">۷٪ کل (۲۱)</span></th>
                   <th>خارجی ۲: اندیشکده/معاند<span class="th-sub num">۸.۳٪ کل (۲۵)</span></th>
-                  <th>خارجی ۳: جهانی/عربی<span class="th-sub num">۶.۰٪ کل (۱۸)</span></th>
+                  <th>خارجی ۳: جهانی/عربی<span class="th-sub num">۶٪ کل (۱۸)</span></th>
                   <th>خارجی ۱: برانداز/هجو<span class="th-sub num">۸.۳٪ کل (۲۵)</span></th>
                 </tr>
               </thead>
@@ -3872,33 +3856,31 @@
           </div>
         </div>
 
-        <!-- Tab 2: Four Impact Areas + Moderated Silent Groups -->
         <div id="s8-impacts" class="tab-panel">
           <div class="impact-grid">
             <div class="impact-card" style="--im-col:#16325c;">
               <div class="impact-title">۱. حوزه ساختار سیاسی (استحکام رهبری در برابر بحث اصلاح قانون اساسی)</div>
-              <div class="impact-desc">پیام ۲۱ آذر در ساختار سیاسی دو اثر مثبت داشت: نخست، با اجرای عملی منطق بازنگری ۱۳۶۸ (کفایت شرایط اصل ۱۰۹)، شائبه تمرکز قدرت را برطرف و استحکام جایگاه رهبری را بیشتر کرد؛ دوم، مرز روشنی میان «تفکیک وظیفه فتوادادن» و «تضعیف ولایت فقیه» کشید. در مقابل، طرح هم‌زمان «اصلاح قانون اساسی» و نسبت دادن مشکلات اجرایی به ساختار رهبری، بحث سیاسی تازه‌ای گشود که با واکنش هماهنگ خطبای نماز جمعه ۲۷ آذر و اساتید حوزه پاسخ داده شد.</div>
+              <div class="impact-desc">پیام ۲۱ آذر با اجرای عملی منطق بازنگری ۱۳۶۸، شائبه تمرکز قدرت را خنثی و جایگاه رهبری را تثبیت کرد؛ اما چالش پیشِ رو، تداوم تلاش برخی محافل برای گره‌زدن مشکلات اجرایی کشور به بحث «اصلاح قانون اساسی» و تضعیف اصل ولایت فقیه است که نیازمند پاسخ علمی و مستمر (فراتر از واکنش مقطعی خطبه‌های جمعه) خواهد بود.</div>
             </div>
             <div class="impact-card" style="--im-col:#0d9488;">
-              <div class="impact-title">۲. حوزه نهاد حوزه علمیه (آرایش سنی مراجع، تعیّن تدریجی و بحث مرجعیت شورایی)</div>
-              <div class="impact-desc">حوزه‌های قم و نجف در دوره حساسی از جابه‌جایی نسلی مراجع قرار دارند؛ از یک سو حضور مراجع کهن‌سال بالای ۹۰ سال باعث شده است طرح شتاب‌زده و رسانه‌ای مسئله مرجعیت با ملاحظات و احتیاط‌های سنتی حوزه روبه‌رو شود و از سوی دیگر ارتحال برخی مراجع برجسته (آیات شبیری زنجانی و وحید خراسانی) حساسیت نسبت به آینده مرجعیت را بالا برده است. پیام ۲۱ آذر از بروز شکاف میان حوزه قم و نجف جلوگیری کرد، اما دو چالش موازی را آشکار ساخت: تنش میان کارزارهای شتاب‌زده رسانه‌ای با سنت <span class="term-hint" data-gloss="تعیّن تدریجی">تعیّن تدریجی</span> مرجعیت، و تلاش برخی محافل برای طرح ایده مرجعیت شورایی به‌عنوان مقدمه‌ای برای طرح مجدد رهبری شورایی.</div>
+              <div class="impact-title">۲. حوزه نهاد حوزه علمیه (آرایش سِنّی مراجع، تعیّن تدریجی و بحث مرجعیت شورایی)</div>
+              <div class="impact-desc">با توجه به آرایش سِنّی مراجع کهن‌سال بالای ۹۰ سال در قم و نجف و حساسیت جابه‌جایی نسلی، دو چالش میان‌مدت پیشِ روی نهاد حوزه قرار دارد: (۱) ضرورت تنظیم‌گری رسانه‌ای برای پیشگیری از کارزارهای شتاب‌زده در برابر سنت <span class="term-hint" data-gloss="تعیّن تدریجی">«تعیّن تدریجی»</span> مرجعیت؛ (۲) پیشگامی علمی حوزه در مواجهه با ایده «مرجعیت شورایی» تا به مقدمه‌ای برای طرح مجدد «رهبری شورایی» تبدیل نشود.</div>
             </div>
             <div class="impact-card" style="--im-col:#d97706;">
               <div class="impact-title">۳. حوزه جامعه و افکار عمومی (دغدغه شرعی مقلدان و هم‌زمانی با فشارهای معیشتی)</div>
-              <div class="impact-desc">در بدنه اجتماعی متدین، دو پرسش عملی «تکلیف بقاء بر میت رهبر فقید» و «نحوه پرداخت وجوهات شرعی» بیشترین حساسیت را ایجاد کرد. هم‌زمانی پیام ۲۱ آذر با یادداشت ۲۳ آذر روزنامه جوان درباره پرداخت وجوهات به دفتر رهبری، به‌دلیل نبود توضیح فقهی هماهنگ پیشینی، به محور اصلی طنز و نقد رسانه‌های معاند تبدیل شد. همچنین هم‌زمانی این پرونده با فشارهای معیشتی پساجنگ، حساسیت جامعه را نسبت به هرگونه دوگانه‌گویی در جبهه داخلی افزایش داده است.</div>
+              <div class="impact-desc">در لایه افکار عمومی، هم‌زمانی ابهام‌های شرعی (تکلیف بقاء بر میت و نحوه پرداخت وجوهات) با فشارهای معیشتی پساجنگ، حساسیت جامعه نسبت به هرگونه دوگانه‌گویی رسانه‌ای را بالا برده است؛ ازاین‌رو هماهنگی پیشینی رسانه‌های همسو و ارائه راهنمای فقهی ساده به بدنه متدین یک ضرورت فوری است.</div>
             </div>
             <div class="impact-card" style="--im-col:#be123c;">
-              <div class="impact-title">۴. حوزه امنیتی و عملیات روانی (تله کشف الگوی پیام‌رسانی و نقش حفاظتی مرجعیت)</div>
-              <div class="impact-desc">در بررسی رسانه‌ها و اندیشکده‌های متخاصم (از جمله INSS، رصانه و گزارش رویترز) و تحلیل‌های امنیتی داخلی (مشرق‌نیوز)، سه نکته امنیتی برجسته است: نخست، تغییر مسیر فشار آمریکا، انگلیس و رژیم صهیونیستی از درگیری نظامی مستقیم به پروژه‌های امنیتی و تضعیف مشروعیت از درون؛ دوم، «تله کشف الگوی پیام‌رسانی» (تمرکز بر غیبت عمومی با احتمال کشاندن رهبری به ارسال پیام‌های پیاپی و ردیابی مسیرهای ارتباطی)؛ و سوم، «نقش حفاظتی جایگاه مرجعیت» که در نبود عنوان مرجعیت افتائی، بیش از پیش به انسجام حوزه، نقش نهادهای رسمی و پیوند مردم با اصل ولایت فقیه وابسته است.</div>
+              <div class="impact-title">۴. حوزه امنیتی و عملیات روانی (تله کشف الگوی پیام‌رسانی و لایه بازدارندگی مرجعیت)</div>
+              <div class="impact-desc">در لایه امنیتی و عملیات روانی، سه ریسک مستمر پیشِ رو قرار دارد: (۱) تداوم انتقال فشار دشمن به فاز تضعیف مشروعیت از درون؛ (۲) پرهیز از «تله کشف الگوی پیام‌رسانی» در برابر فشار رسانه‌ای برای صدور پیام‌های پیاپی رهبری؛ (۳) کاهش لایهٔ بازدارندگی ناشی از عنوان مرجعیت (که هزینهٔ هرگونه تعرض دشمن به رهبری را در جهان تشیع بالا می‌برد)؛ مسئله‌ای که در نبود مرجعیت افتائی، نیازمند جبران از طریق همبستگی نهادهای رسمی حوزه و تقویت پیوند اجتماعی با اصل ولایت فقیه است.</div>
             </div>
           </div>
           <div style="margin-top:13px; background:var(--slate-50); border:1px solid var(--slate-200); border-right:4px solid var(--indigo); border-radius:12px; padding:12px 15px; font-size:0.82rem; color:var(--slate-700); line-height:1.8;">
-            <strong style="color:var(--navy); display:block; margin-bottom:4px;">بررسی سکوت‌های معنادار (بند ۴-۶ گزارش):</strong>
+            <strong style="color:var(--navy); display:block; margin-bottom:4px;">بررسی سکوت‌های معنادار (پیوست تکمیلی فصل ۴ گزارش):</strong>
             در کنار مواضع ابرازشده، سکوت یا خودداری چهار طیف از ورود مستقیم به این ماجرا قابل توجه است؛ نخست، <strong>دفتر آیت‌الله‌العظمی سیستانی در نجف</strong> که مطابق سنت دیرینه خود در پرهیز از ورود رسمی به مسائل سیاسی ایران و التزام به روند تدریجی مرجعیت، موضعی صادر نکرد؛ دوم، <strong>بیوت مراجع کهن‌سال قم</strong> که سکوت آنان را می‌توان در راستای حفظ وقار و رعایت سلسله‌مراتب سنتی حوزه ارزیابی کرد؛ سوم، <strong>بخشی از چهره‌ها، حلقه‌ها و محافل دگراندیش و منتقد داخلی</strong>؛ و چهارم، <strong>بخشی از نواندیشان دینی منتقد در خارج از کشور</strong>. به‌نظر می‌رسد خودداری این دو طیف اخیر از ورود به بحث، تا حد زیادی بیانگر آن باشد که پیام صریح ۲۱ آذر زمینه و انگیزه طرح مناقشه فقهی را برای آنان کاهش داده است.
           </div>
         </div>
 
-        <!-- Tab 3: Searchable Quick Glossary (84 entries) -->
         <div id="s8-glossary" class="tab-panel">
           <div class="gloss-search-row">
             <input id="glossSearch" class="gloss-input" type="search" placeholder="جست‌وجو در نام افراد، رسانه‌ها، اندیشکده‌ها یا اصطلاحات فقهی (مثلاً: رصانه، امور حسبیه، قایینی، الجزیره، امواج)..." />
@@ -3915,7 +3897,6 @@
         <div class="cmt-panel" id="panel-matrix"></div>
       </section>
 
-      <!-- MASTER COMMENT PANEL (CLEAN & DISTRACTION-FREE) -->
       <section class="notes-panel" id="rasad-notes-panel" data-tab="table">
         <div class="narrative-top">
           <div class="narrative-title">پنل جامع تحلیل‌ها و نقد گزارش</div>
@@ -3945,13 +3926,12 @@
         <div id="rsList" class="cmt-list" style="margin-top:14px;"></div>
       </section>
 
-      <!-- FOOTER -->
       <footer class="dash-footer" id="dashFooter" data-tab="table">
         <div class="footer-right">
-          <strong>منبع داده و بازه زمانی:</strong> مدیریت رصد و مطالعات راهبردی قرارگاه مقابله با جنگ ترکیبی بلاغ مبین — پژوهشکده مطالعات راهبردی حوزه و روحانیت | گروه رصد و آینده‌پژوهی. پایش منابع آشکار (اوسینت) از ۸۳۰ مطلب اولیه و راستی‌آزمایی ۳۰۲ مورد مرتبط در بازه <strong>۲۰ تا ۲۷ آذر ۱۴۰۵</strong>.
+          <strong>منبع داده و بازه زمانی:</strong> مدیریت رصد و مطالعات راهبردی قرارگاه مقابله با جنگ ترکیبی بلاغ مبین — پژوهشکده مطالعات راهبردی حوزه و روحانیت | گروه رصد و آینده‌پژوهی. پایش منابع آشکار (اوسینت) از ۸۳۰ مطلب اولیه و راستی‌آزمایی ۳۰۲ مورد مرتبط در بازه <strong>۲۰ تا ۲۷ آذر ۱۴۰۵</strong> | آغاز رصد و پایش: <strong>۲۳/۰۹/۱۴۰۵</strong> | تاریخ انتشار: <strong>۰۲/۱۰/۱۴۰۵</strong>.
         </div>
         <div class="footer-left">
-          <div><strong>یادداشت روش‌شناختی:</strong> به‌دلیل محدودیت دسترسی یکپارچه به کل کانال‌های پیام‌رسان‌ها، آمار بیانگر ترکیب دیدگاه‌ها در جامعه پایش‌شده است. <span class="cmt-only-text">تحلیل‌ها و نقدهای ثبت‌شده به‌طور خودکار ذخیره و قابل خروجی‌گیری است.</span></div>
+          <div><strong>یادداشت روش‌شناختی:</strong> به‌دلیل محدودیت دسترسی فنی یکپارچه به کل کانال‌های پیام‌رسان‌ها (امکان محاسبه کامل همه مطالب و ثبت دقیق نخستین نقطه انتشار)، آمار بیانگر ترکیب دیدگاه‌ها در جامعه پایش‌شده است. <span class="cmt-only-text">تحلیل‌ها و نقدهای ثبت‌شده به‌طور خودکار ذخیره و قابل خروجی‌گیری است.</span></div>
           <button class="export-btn" id="exportNotesBtn" type="button">خروجی گرفتن از کل تحلیل‌ها و نقدهای جلسه</button>
         </div>
       </footer>
@@ -3959,13 +3939,11 @@
     </div>
   </div>
 
-  <!-- DESKTOP RIGHT-SIDE COLLAPSIBLE EDGE HANDLE -->
   <button type="button" id="drawerEdgeHandle" class="drawer-edge-handle" title="باز کردن کشوی فهرست تفصیلی" aria-label="باز کردن فهرست تفصیلی">
     <span>فهرست تفصیلی</span>
     <b style="font-size:0.82rem;">◂</b>
   </button>
 
-  <!-- DESKTOP RIGHT-SIDE DETAILED NAVIGATION DRAWER (ACCORDION WITH SUBHEADINGS) -->
   <aside id="desktopDrawer" class="desktop-drawer" aria-label="فهرست تفصیلی بخش‌های داشبورد">
     <div class="dd-progress-track"><div class="dd-progress-bar" id="ddProgressBar"></div></div>
     <div class="dd-head">
@@ -3980,7 +3958,6 @@
     </div>
 
     <div class="dd-body" id="ddBody">
-      <!-- Group 1 -->
       <div class="dd-group is-open" data-dd-group="g1">
         <button type="button" class="dd-group-btn" aria-expanded="true">
           <span class="dd-g-right"><span class="dd-g-num num">۱</span><span>مقدمه، روایت و فقه</span></span>
@@ -3994,7 +3971,6 @@
         </div>
       </div>
 
-      <!-- Group 2 -->
       <div class="dd-group is-open" data-dd-group="g2">
         <button type="button" class="dd-group-btn" aria-expanded="true">
           <span class="dd-g-right"><span class="dd-g-num num">۲</span><span>توزیع کلان و سیر زمانی</span></span>
@@ -4006,20 +3982,18 @@
         </div>
       </div>
 
-      <!-- Group 3 -->
       <div class="dd-group is-open" data-dd-group="g3">
         <button type="button" class="dd-group-btn" aria-expanded="true">
           <span class="dd-g-right"><span class="dd-g-num num">۳</span><span>وزن جریان‌ها و فضای خارجی</span></span>
           <span class="dd-chevron">▾</span>
         </button>
         <div class="dd-sublist">
-          <button type="button" class="dd-sub-item" data-jump="sec-bars"><span>نمودار ۳: وزن ۹ جریان و خبرها</span><span class="dd-sub-tag">فیلتردار</span></button>
+          <button type="button" class="dd-sub-item" data-jump="sec-bars"><span>نمودار ۳: ۴ دسته داخلی + ۴ رویکرد خارجی</span><span class="dd-sub-tag">فیلتردار</span></button>
           <button type="button" class="dd-sub-item" data-jump="sec-foreign"><span>نمودار ۴: تفکیک فضای خارجی</span><span class="dd-sub-tag num">۷۵ مورد</span></button>
           <button type="button" class="dd-sub-item" data-jump="sec-foreign-notes"><span>۳ خطای مفهومی و پی‌نوشت رصانه</span><span class="dd-sub-tag">تکمیلی</span></button>
         </div>
       </div>
 
-      <!-- Group 4 -->
       <div class="dd-group is-open" data-dd-group="g4">
         <button type="button" class="dd-group-btn" aria-expanded="true">
           <span class="dd-g-right"><span class="dd-g-num num">۴</span><span>منشأیابی و نقشه دومحوری</span></span>
@@ -4027,12 +4001,11 @@
         </button>
         <div class="dd-sublist">
           <button type="button" class="dd-sub-item" data-jump="sec-lineage" data-subtab="s6-flow"><span>نمودار ۵-الف: دیاگرام ۵ خط روایتی</span><span class="dd-sub-tag">جریانی</span></button>
-          <button type="button" class="dd-sub-item" data-jump="sec-lineage" data-subtab="s6-cluster"><span>نمودار ۵-ب: نقشه ۴ زمینه مشترک</span><span class="dd-sub-tag">خوشه‌ای</span></button>
-          <button type="button" class="dd-sub-item" data-jump="sec-quadrant"><span>نمودار ۶: نقشه دومحوری جریان‌ها</span><span class="dd-sub-tag num">۷ جریان</span></button>
+          <button type="button" class="dd-sub-item" data-jump="sec-lineage" data-subtab="s6-cluster"><span>نمودار ۵-ب: پل‌های اثرگذاری و ۴ زمینه</span><span class="dd-sub-tag">خوشه‌ای</span></button>
+          <button type="button" class="dd-sub-item" data-jump="sec-quadrant"><span>نمودار ۶: جمع‌بندی تطبیقی دومحوری</span><span class="dd-sub-tag num">۷ جریان</span></button>
         </div>
       </div>
 
-      <!-- Group 5 -->
       <div class="dd-group is-open" data-dd-group="g5">
         <button type="button" class="dd-group-btn" aria-expanded="true">
           <span class="dd-g-right"><span class="dd-g-num num">۵</span><span>جدول تطبیقی، پیامدها و واژه‌نامه</span></span>
@@ -4045,7 +4018,6 @@
         </div>
       </div>
 
-      <!-- Group 6 -->
       <div class="dd-group is-open" data-dd-group="g6">
         <button type="button" class="dd-group-btn" aria-expanded="true">
           <span class="dd-g-right"><span class="dd-g-num num">۶</span><span>مشارکت، تحلیل و نقد گزارش</span></span>
@@ -4065,14 +4037,12 @@
     </div>
   </aside>
 
-  <!-- DISCREET CORNER TOGGLE FOR PRESENTATION / CLEAN PRINT MODE -->
   <button id="cmtMasterToggle" class="cmt-master-toggle" type="button" title="مخفی یا نمایان کردن پنل تحلیل و حاشیه‌نویسی برای ارائه">
     <span class="cmt-t-dot"></span>
     <span>💬</span>
     <span class="cmt-t-label">حالت ارائه (مخفی‌سازی پنل تحلیل)</span>
   </button>
 
-  <!-- MOBILE TOUCH DETAIL SHEET (TAP-TO-INSPECT ON PHONES) -->
   <div id="touchSheet" class="touch-sheet" role="dialog" aria-live="polite">
     <div class="touch-sheet-head">
       <div class="touch-sheet-title" id="tsTitle"></div>
@@ -4083,7 +4053,6 @@
     <div class="tt-meta" id="tsMeta"></div>
   </div>
 
-  <!-- FIXED MOBILE BOTTOM NAVIGATION BAR (APP-LIKE TABS) -->
   <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="ناوبری بخش‌های داشبورد">
     <button type="button" class="mbn-btn active" data-mbn="narrative">
       <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -4111,7 +4080,7 @@
   (() => {
     'use strict';
 
-    /* ================= CONFIG & HELPERS ================= */
+    
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwbA1rI5_qfbOZarRTSJLUWs2eYXfi2K89ExXyf32hlvqKMwdEloJCzxPpw1JS1HKzj/exec';
     const REPORT_ID = 'report-50';
     const LOCAL_CACHE_KEY = 'rasad_report50_comments_v3';
@@ -4136,7 +4105,7 @@
       matrix: 'جدول تطبیقی و پیامدها'
     };
 
-    /* ================= COMPACT FONT SIZE (+/-) & ONLINE FONT SWITCHER ================= */
+    
     const MIN_FS = 13, MAX_FS = 21, DEFAULT_FS = 16;
     const FONT_STACKS = {
       niloofar: "'XB Niloofar', 'Noto Naskh Arabic', 'Vazirmatn', 'Tahoma', system-ui, sans-serif",
@@ -4212,7 +4181,7 @@
       closeFontMenu();
     });
 
-    /* ================= GLASS TOOLTIP ENGINE ================= */
+    
     const tt = document.createElement('div');
     tt.className = 'glass-tooltip';
     document.body.appendChild(tt);
@@ -4306,7 +4275,7 @@
       }));
     });
 
-    /* ================= MOBILE BOTTOM BAR & SMART CROSS-TAB JUMP ================= */
+    
     const VIEW_MODE_KEY = 'rasad_report50_viewmode';
     const viewModeBtn = document.getElementById('viewModeBtn');
     const dashHeaderEl = document.getElementById('dashHeader');
@@ -4368,7 +4337,6 @@
       }
     }
 
-    // Auto-activate mobile bottom-bar mode on mobile screens (<= 900px) unless user explicitly toggled
     let initialMobile = window.innerWidth <= 900;
     try {
       const savedMode = localStorage.getItem(VIEW_MODE_KEY);
@@ -4386,7 +4354,7 @@
       btn.addEventListener('click', () => setMobileTab(btn.dataset.mbn, true));
     });
 
-    /* ================= WIKI / NARRATIVE <-> CHART SMART JUMP (WITH INNER SUBTAB SUPPORT) ================= */
+    
     function activateInnerSubtab(subtabId) {
       if (!subtabId) return;
       const s6Btn = document.querySelector(`[data-s6="${subtabId}"]`);
@@ -4425,7 +4393,7 @@
       }
     });
 
-    /* ================= DESKTOP RIGHT-SIDE DETAILED DRAWER CONTROLLER ================= */
+    
     const DRAWER_KEY = 'rasad_report50_desktop_drawer';
     const desktopDrawerToggle = document.getElementById('desktopDrawerToggle');
     const drawerEdgeHandle = document.getElementById('drawerEdgeHandle');
@@ -4446,7 +4414,6 @@
       }
     }
 
-    // Default open on wide desktops (>= 1320px) unless user explicitly closed it
     let initialDrawerOpen = window.innerWidth >= 1320 && !document.body.classList.contains('mobile-tabs-on');
     try {
       const savedDrawer = localStorage.getItem(DRAWER_KEY);
@@ -4462,7 +4429,6 @@
     ddCloseBtn?.addEventListener('click', () => setDesktopDrawerOpen(false, true));
     ddBackTopBtn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-    // Accordion toggle per main group
     function syncToggleAllLabel() {
       if (!ddToggleAllBtn) return;
       const groups = [...document.querySelectorAll('#desktopDrawer .dd-group')];
@@ -4500,7 +4466,6 @@
       if (grp) grp.classList.add('has-active');
     }
 
-    // Scroll-Spy + Reading Progress Indicator for Desktop Drawer
     const spyOrder = [
       'sec-narrative', 'nar-roadmap', 'sec-kpi', 'sec-fiqh',
       'sec-donut', 'sec-timeline', 'sec-bars', 'sec-foreign',
@@ -4556,56 +4521,56 @@
     });
     updateDrawerScrollSpy();
 
-    /* ================= DATA: ALL 9 STREAMS ================= */
+    
     const STREAMS = [
       {
-        id: 'd1', space: 'domestic', spaceLabel: 'داخلی',
+        id: 'd1', space: 'domestic', spaceLabel: 'تحلیلی داخل', isNews: false,
         title: '۱. نگاه اخلاقی-سنتی و پیروی از سیره علمای گذشته',
         short: 'اخلاقی-سنتی',
         sub: 'گویندگان غالب: شورای عالی جامعه مدرسین، اساتید درس خارج و مطبوعات رسمی',
-        count: 106, totalPct: 35.1, spacePct: 46.7, color: '#16325c',
+        count: 106, totalPct: 35.1, spacePct: 53.8, color: '#16325c',
         grad: 'linear-gradient(90deg, #2563eb, #16325c)',
-        detail: 'بیانیه ۲۴ آذر شورای عالی جامعه مدرسین، آیات شب‌زنده‌دار، اراکی، مروی، فقیهی، احمد خاتمی، دکتر شریفی و مطبوعات رسمی (صبح نو، اطلاعات، وطن امروز).'
+        detail: 'بیانیه ۲۴ آذر شورای عالی جامعه مدرسین، آیات شب‌زنده‌دار، اراکی، مروی، فقیهی، دکتر شریفی، قنبریان و مطبوعات رسمی (صبح نو، اطلاعات، وطن امروز).'
       },
       {
-        id: 'd2', space: 'domestic', spaceLabel: 'داخلی',
+        id: 'd2', space: 'domestic', spaceLabel: 'تحلیلی داخل', isNews: false,
         title: '۲. نگاه ساختاری-نهادی و تفکیک کارکردی',
         short: 'ساختاری-نهادی',
         sub: 'گویندگان غالب: پژوهشگران حوزوی، جامعه‌شناسان و تحلیلگران سیاسی',
-        count: 44, totalPct: 14.6, spacePct: 19.4, color: '#0d9488',
+        count: 44, totalPct: 14.6, spacePct: 22.3, color: '#0d9488',
         grad: 'linear-gradient(90deg, #14b8a6, #0f766e)',
         detail: 'آیت‌الله محمدی قایینی، مهری، مسائلی، آیت پیمان، ناظم‌زاده قمی، منتجب‌نیا، علی مطهری، صادق خرازی، نورنیوز، صادق‌نیا، مظاهری و داوری.'
       },
       {
-        id: 'd5', space: 'domestic', spaceLabel: 'داخلی',
-        title: '۳. ردیف خبری مستقل (بازتاب رسمی و بدون موضع‌گیری)',
-        short: 'خبری مستقیم',
-        sub: 'گویندگان غالب: خبرگزاری‌های رسمی و مطبوعات داخلی',
-        count: 30, totalPct: 9.9, spacePct: 13.2, color: '#64748b',
-        grad: 'linear-gradient(90deg, #94a3b8, #475569)',
-        detail: 'خبرهای مستقیم متن پیام ۲۱ آذر در برنا، دانشجو، رسا، هم‌میهن، آسیانیوز، قدس آنلاین، الکوثر و بازتاب گزارش رویترز در اطلاعات و ساعدنیوز.'
-      },
-      {
-        id: 'd3', space: 'domestic', spaceLabel: 'داخلی',
-        title: '۴. نگاه ولایی-فقهی، ظرفیت افتاء و موضوع وجوهات',
+        id: 'd3', space: 'domestic', spaceLabel: 'تحلیلی داخل', isNews: false,
+        title: '۳. نگاه ولایی-فقهی، ظرفیت افتاء و موضوع وجوهات',
         short: 'ولایی-فقهی',
         sub: 'گویندگان غالب: برخی اعضای خبرگان، ۳۵۸ امام جماعت و روزنامه‌های اصولگرا',
-        count: 26, totalPct: 8.6, spacePct: 11.5, color: '#0369a1',
+        count: 26, totalPct: 8.6, spacePct: 13.2, color: '#0369a1',
         grad: 'linear-gradient(90deg, #38bdf8, #0369a1)',
         detail: 'آیات محمود رجبی و اشکوری، نامه ۳۵۸ امام جماعت خراسان رضوی، یادداشت تسنیم و تابناک، کارزار اینترنتی و یادداشت ۲۳ آذر روزنامه جوان درباره وجوهات.'
       },
       {
-        id: 'd4', space: 'domestic', spaceLabel: 'داخلی',
-        title: '۵. نگاه سیاسی-امنیتی و دفاع از ولایت فقیه',
+        id: 'd4', space: 'domestic', spaceLabel: 'تحلیلی داخل', isNews: false,
+        title: '۴. نگاه سیاسی-امنیتی و دفاع از ولایت فقیه',
         short: 'سیاسی-امنیتی',
         sub: 'گویندگان غالب: خطبای جمعه ۲۷ آذر، اساتید شاخص و تحلیلگران امنیتی',
-        count: 21, totalPct: 7.0, spacePct: 9.3, color: '#4f46e5',
+        count: 21, totalPct: 7.0, spacePct: 10.7, color: '#4f46e5',
         grad: 'linear-gradient(90deg, #818cf8, #4f46e5)',
         detail: 'آیات رمضانی و میرباقری، خطبای جمعه ۲۷ آذر (تهران، قم، مشهد، همدان)، هشدار فارس و صدای حوزه درباره مرجعیت شورایی و گزارش مشرق‌نیوز.'
       },
       {
-        id: 'f1', space: 'foreign', spaceLabel: 'خارجی',
-        title: '۶. گفتمان براندازانه، هجو سیاسی و تخریب مشروعیت',
+        id: 'd5', space: 'domestic', spaceLabel: 'خبر خنثی', isNews: true,
+        title: 'خبرهای مستقیم بدون موضع‌گیری (ثبت‌شده در بند ۱-۲)',
+        short: 'خبری مستقیم',
+        sub: 'بازتاب رسمی متن پیام در خبرگزاری‌های داخلی (خارج از رتبه‌بندی ۴ دسته)',
+        count: 30, totalPct: 9.9, spacePct: 13.2, color: '#cbd5e1',
+        grad: 'linear-gradient(90deg, #cbd5e1, #94a3b8)',
+        detail: 'خبرهای مستقیم متن پیام ۲۱ آذر در برنا، دانشجو، رسا، هم‌میهن، آسیانیوز، قدس آنلاین، الکوثر و بازتاب گزارش رویترز در اطلاعات و ساعدنیوز (ثبت‌شده در بند ۱-۲ روش‌شناسی).'
+      },
+      {
+        id: 'f1', space: 'foreign', spaceLabel: 'خارجی', isNews: false,
+        title: '۵. گفتمان براندازانه، هجو سیاسی و تخریب مشروعیت',
         short: 'برانداز و هجو',
         sub: 'سطح تخصص: عمدتاً غیرمتخصص در امور حوزوی (خلط اصل ۱۰۹ و وجوهات)',
         count: 25, totalPct: 8.3, spacePct: 33.3, color: '#be123c',
@@ -4613,8 +4578,8 @@
         detail: 'پیام مسعود رجوی در سیمای آزادی، گزارش ۱۴ دسامبر NCRI، کانال‌های ایران آزادی، سهام‌نیوز، شبکه کلمه، امید دانا و کانال‌های طنز تند.'
       },
       {
-        id: 'f2', space: 'foreign', spaceLabel: 'خارجی',
-        title: '۷. تحلیل اندیشکده‌ای و خوانش «عقب‌نشینی تاکتیکی»',
+        id: 'f2', space: 'foreign', spaceLabel: 'خارجی', isNews: false,
+        title: '۶. تحلیل اندیشکده‌ای و خوانش «عقب‌نشینی تاکتیکی»',
         short: 'اندیشکده و تاکتیکی',
         sub: 'سطح تخصص: ترکیبی از متخصصان (رصانه، امواج) و غیرمتخصصان (خطای جهاد ابتدایی)',
         count: 25, totalPct: 8.3, spacePct: 33.3, color: '#d97706',
@@ -4622,8 +4587,8 @@
         detail: 'INSS (راز زیمت)، رصانه، امواج‌مدیا، بی‌بی‌سی فارسی (رضا علیجانی، دانشگر)، ایران‌اینترنشنال (برزگر، سینایی)، رادیو فردا، ایران‌وایر و اکبرین.'
       },
       {
-        id: 'f3', space: 'foreign', spaceLabel: 'خارجی',
-        title: '۸. پوشش خبری-تحلیلی رسانه‌های جریان اصلی جهانی و عربی',
+        id: 'f3', space: 'foreign', spaceLabel: 'خارجی', isNews: false,
+        title: '۷. پوشش خبری-تحلیلی رسانه‌های جریان اصلی جهانی و عربی',
         short: 'جهانی و عربی',
         sub: 'سطح تخصص: خبرگزاری‌های جهانی و برخی متخصصان اسلام‌شناسی (العربیه، کامروا)',
         count: 18, totalPct: 6.0, spacePct: 24.0, color: '#0f766e',
@@ -4631,8 +4596,8 @@
         detail: 'رویترز (بازنشر در المانیتور، استریتس تایمز، تایمز آو اسرائیل، اینترناتزیوناله و BDNews24)، میدل‌ایست آی، ANI، کشمیر آبزرور، العربی الجدید، العربیه، المصری الیوم و نیوزکورد.'
       },
       {
-        id: 'f4', space: 'foreign', spaceLabel: 'خارجی',
-        title: '۹. جریان‌های حاشیه‌ای (چپ، جامعه مدنی و ناظران منطقه‌ای)',
+        id: 'f4', space: 'foreign', spaceLabel: 'خارجی', isNews: false,
+        title: '۸. جریان‌های حاشیه‌ای (چپ، جامعه مدنی و ناظران منطقه‌ای)',
         short: 'حاشیه‌ای',
         sub: 'سطح تخصص: ترکیب جامعه مدنی برون‌مرزی و ناظران منطقه‌ای همسو',
         count: 7, totalPct: 2.3, spacePct: 9.3, color: '#7c2d12',
@@ -4641,7 +4606,7 @@
       }
     ];
 
-    /* ================= CHART 1: DONUT SVG ================= */
+    
     function renderDonut() {
       const svg = document.getElementById('donutSvg');
       if (!svg) return;
@@ -4682,7 +4647,7 @@
       });
     }
 
-    /* ================= CHART 2: TIMELINE WAVE SVG (100% CENTERED TEXT, ZERO CLIP) ================= */
+    
     function renderTimeline() {
       const svg = document.getElementById('timelineSvg');
       if (!svg) return;
@@ -4804,7 +4769,6 @@
         }));
       });
 
-      // Populate mobile-native vertical timeline list
       const mList = document.getElementById('timelineMobileList');
       if (mList) {
         const mHtml = [];
@@ -4835,15 +4799,16 @@
       }
     }
 
-    /* ================= CHART 3: INTERACTIVE HORIZONTAL BARS ================= */
+    
     let currentSpace = 'all';
     let currentMetric = 'totalPct';
 
     function renderBars() {
       const container = document.getElementById('barsContainer');
       if (!container) return;
-      const filtered = currentSpace === 'all' ? STREAMS : STREAMS.filter((s) => s.space === currentSpace);
-      const maxVal = currentMetric === 'count' ? 110 : (currentMetric === 'spacePct' ? 50 : 38);
+      const analytical = STREAMS.filter((s) => !s.isNews);
+      const filtered = currentSpace === 'all' ? analytical : analytical.filter((s) => s.space === currentSpace);
+      const maxVal = currentMetric === 'count' ? 110 : (currentMetric === 'spacePct' ? 58 : 38);
 
       container.innerHTML = filtered.map((s) => {
         const val = currentMetric === 'count' ? s.count : (currentMetric === 'spacePct' ? s.spacePct : s.totalPct);
@@ -4901,7 +4866,7 @@
       });
     });
 
-    /* ================= CHART 4: FOREIGN LOLLIPOP (Numbered 1-4) ================= */
+    
     function renderLollipop() {
       const container = document.getElementById('lollipopContainer');
       if (!container) return;
@@ -4945,7 +4910,7 @@
       });
     }
 
-    /* ================= CHART 5-A: FLOW DIAGRAM ================= */
+    
     const FLOW_TRACKS = [
       {
         originTitle: '۱. ایران‌اینترنشنال',
@@ -4978,7 +4943,7 @@
         arrow2: 'هم‌زمانی / پیوند؟', arrowDashed: true, arrowColor: '#b45309',
         outTitle: 'خط مرجعیت شورایی و اصلاح قانون اساسی',
         badge: 'قطعی / احتمالی', badgeBg: '#fef3c7', badgeFg: '#92400e',
-        note: 'هم‌زمانی موضوعی در دو جهت متقابل قطعی است؛ پیوند مستقیم با سفر جاناتان پاول در سطح تحلیل احتمالی باقی می‌ماند.'
+        note: 'هم‌زمانی موضوعی در دو جهت متقابل قطعی است؛ سنجش پیوند احتمالی این تحرکات با سفر جاناتان پاول خارج از دامنه منابع آشکار (اوسینت) بوده و در سطح «تحلیل احتمالی» ثبت شده است.'
       },
       {
         originTitle: '۴. مظاهری و داوری (داخل)',
@@ -5063,7 +5028,7 @@
       });
     }
 
-    /* ================= CHART 5-B: FLUID ZOOM-PROOF CLUSTER MAP ================= */
+    
     function renderClusterMap() {
       const container = document.getElementById('clusterContainer');
       if (!container) return;
@@ -5074,7 +5039,6 @@
           </div>
 
           <div class="cluster-main-grid">
-            <!-- Right Zone (RTL first column): Domestic -->
             <div class="cluster-zone domestic">
               <div class="cluster-zone-title"><span>●</span><span>جبهه داخلی و حوزوی</span></div>
 
@@ -5097,11 +5061,10 @@
                   <span class="cluster-title" style="color:#3730a3;">زمینه ۳: تفکیک کارکردی رهبری و افتاء</span>
                   <span class="status-pill" style="background:#e0e7ff; color:#3730a3;">دو مبنای مجزا</span>
                 </div>
-                <div class="cluster-body"><strong>مبنای درون‌حوزوی:</strong> نامه ۱۳۶۸ امام(ره)، فراغت استنباط و حفظ استقلال حوزه.<br/><strong>مرز انصاف:</strong> تفکیک این نگاه از برداشت‌های سکولار یا مصادره برون‌مرزی امواج‌مدیا.</div>
+                <div class="cluster-body"><strong>مبنای درون‌حوزوی:</strong> نامه ۱۳۶۸ امام(ره)، فراغت استنباط و حفظ استقلال حوزه.<br/><strong>تفکیک مبانی:</strong> تمایز این نگاه درون‌حوزوی با خوانش سکولار یا مصادره برون‌مرزی امواج‌مدیا.</div>
               </div>
             </div>
 
-            <!-- Center Hub Column -->
             <div class="cluster-hub-col">
               <div class="cluster-hub-circle">
                 <div class="hub-title-grp">
@@ -5112,13 +5075,11 @@
               </div>
             </div>
 
-            <!-- Mobile Mid-Connector Bridges (between Domestic & Foreign zones) -->
             <div class="cluster-mid-bridges" aria-label="پل‌های ارتباطی دو جبهه">
               <span class="cluster-bridge-pill rose">⇅ پل اثرگذاری ۱: جبهه داخلی ← بهره‌برداری معاند (موج وجوهات)</span>
               <span class="cluster-bridge-pill amber">⇅ پل اثرگذاری ۲: تعبیر الگوی سوم داخل ← بازتفسیر امواج‌مدیا</span>
             </div>
 
-            <!-- Left Zone (RTL third column): Foreign & Opposition -->
             <div class="cluster-zone foreign">
               <div class="cluster-zone-title"><span>●</span><span>جبهه انتقادی، برون‌مرزی و معاند</span></div>
 
@@ -5136,12 +5097,12 @@
               <div class="cluster-card" style="border:1.5px solid #d97706;"
                    data-tt-title="زمینه ۱: طرح الگوی شورایی و اصلاح قانون اساسی"
                    data-tt-metric="هم‌زمانی قطعی / پیوند بیرونی احتمالی"
-                   data-tt-body="سخنان خاتمی، برنامه لغوشده نشست حرم امام(ره) و نشست صدای فرهیختگان در بحث گذار از ساختار فردی وجه اشتراک دارند، اما نسبت دادن هماهنگی بیرونی صرفاً در سطح تحلیل احتمالی است.">
+                   data-tt-body="در پرونده هم‌زمانی طرح «مرجعیت شورایی» و «اصلاح قانون اساسی»، پایش منابع آشکار (اوسینت) صرفاً هم‌زمانی موضوعی و زمانی را ثبت می‌کند و سنجش پیوند ساختاری با تحرکات بیرونی خارج از دامنه منابع آشکار بوده و در سطح «تحلیل احتمالی» دسته‌بندی شده است.">
                 <div class="cluster-head">
                   <span class="cluster-title" style="color:#b45309;">زمینه ۱: طرح الگوی شورایی و اصلاح قانون اساسی</span>
                   <span class="status-pill" style="background:#fef3c7; color:#92400e;">قطعی / احتمالی</span>
                 </div>
-                <div class="cluster-body"><strong>محور مشترک:</strong> سخنان خاتمی، نشست لغوشده حرم امام و نشست صدای فرهیختگان.<br/><strong>احتیاط روشی:</strong> هم‌زمانی موضوعی قطعی است؛ پیوند با پروژه بیرونی در سطح احتمال.</div>
+                <div class="cluster-body"><strong>محور مشترک:</strong> سخنان خاتمی، نشست لغوشده حرم امام و نشست صدای فرهیختگان.<br/><strong>دامنه پایش (اوسینت):</strong> هم‌زمانی موضوعی و زمانی قطعی است؛ سنجش پیوند با تحرکات بیرونی در سطح تحلیل احتمالی.</div>
               </div>
             </div>
           </div>
@@ -5162,7 +5123,7 @@
       });
     }
 
-    /* ================= CHART 6: 100% PURE SVG QUADRANT MAP (ALL 4 QUADRANTS TITLED, ZERO CLIP, ZOOM-PROOF) ================= */
+    
     function renderQuadrant() {
       const svg = document.getElementById('quadSvg');
       if (!svg) return;
@@ -5181,7 +5142,7 @@
         {
           id: 'd4', name: 'داخلی ۴: سیاسی-امنیتی', count: 21, cx: 736, cy: 162, r: 17, color: '#4f46e5',
           lx: 855, ly: 160,
-          body: 'دفاع مبنایی از ولایت فقیه در برابر طرح مرجعیت شورایی و اصلاح قانون اساسی (۲۱ مورد؛ ۷.۰٪ کل).'
+          body: 'دفاع مبنایی از ولایت فقیه در برابر طرح مرجعیت شورایی و اصلاح قانون اساسی (۲۱ مورد؛ ۷٪ کل).'
         },
         {
           id: 'd2', name: 'داخلی ۲: ساختاری-نهادی', count: 44, cx: 966, cy: 252, r: 24, color: '#0d9488',
@@ -5191,7 +5152,7 @@
         {
           id: 'f3', name: 'خارجی ۳: جهانی و عربی', count: 18, cx: 544, cy: 258, r: 17, color: '#0f766e',
           lx: 516, ly: 295,
-          body: 'پوشش خبری-تحلیلی رویترز، العربیه، العربی الجدید و کامروا (۱۸ مورد؛ ۶.۰٪ کل).'
+          body: 'پوشش خبری-تحلیلی رویترز، العربیه، العربی الجدید و کامروا (۱۸ مورد؛ ۶٪ کل).'
         },
         {
           id: 'f2', name: 'خارجی ۲: اندیشکده و معاند', count: 25, cx: 360, cy: 246, r: 20, color: '#d97706',
@@ -5218,44 +5179,34 @@
           </radialGradient>
         </defs>
 
-        <!-- Four Quadrant Shading Boxes -->
         <rect x="76" y="18" width="520" height="174" fill="#f8fafc"/>
         <rect x="596" y="18" width="520" height="174" fill="#ecfdf5" fill-opacity="0.78"/>
         <rect x="76" y="192" width="520" height="174" fill="#fff1f2" fill-opacity="0.76"/>
         <rect x="596" y="192" width="520" height="174" fill="#fefce8" fill-opacity="0.82"/>
 
-        <!-- Outer Frame & Dashed Axes -->
         <rect x="76" y="18" width="1040" height="348" rx="8" fill="none" stroke="#94a3b8" stroke-width="1.4"/>
         <line x1="596" y1="18" x2="596" y2="366" stroke="#94a3b8" stroke-dasharray="6 5" stroke-width="1.4"/>
         <line x1="76" y1="192" x2="1116" y2="192" stroke="#94a3b8" stroke-dasharray="6 5" stroke-width="1.4"/>
 
-        <!-- ALL 4 QUADRANT CORNER BADGES (100% centered pills safely inside frame) -->
-        <!-- 1. Top-Right -->
         <rect x="850" y="28" width="252" height="27" rx="13.5" fill="#ffffff" fill-opacity="0.9" stroke="#a7f3d0"/>
         <text x="976" y="46" text-anchor="middle" fill="#0f766e" font-size="13" font-weight="800">ناحیه تثبیت ولایت فقیه و سنت حوزه</text>
 
-        <!-- 2. Top-Left -->
         <rect x="92" y="28" width="194" height="27" rx="13.5" fill="#ffffff" fill-opacity="0.9" stroke="#cbd5e1"/>
         <text x="189" y="46" text-anchor="middle" fill="#475569" font-size="13" font-weight="800">ناحیه میانی بدون تقابل</text>
 
-        <!-- 3. Bottom-Left -->
         <rect x="92" y="328" width="214" height="27" rx="13.5" fill="#ffffff" fill-opacity="0.92" stroke="#fecdd3"/>
         <text x="199" y="346" text-anchor="middle" fill="#be123c" font-size="13" font-weight="800">ناحیه انکار صلاحیت و تقابل</text>
 
-        <!-- 4. Bottom-Right -->
         <rect x="850" y="328" width="252" height="27" rx="13.5" fill="#ffffff" fill-opacity="0.92" stroke="#fde68a"/>
         <text x="976" y="346" text-anchor="middle" fill="#b45309" font-size="13" font-weight="800">ناحیه تفکیک کارکردی و استقلال حوزه</text>
 
-        <!-- Convergence Dashed Line & Pill -->
         <line x1="942" y1="252" x2="561" y2="258" stroke="#334155" stroke-width="2.2" stroke-dasharray="6 5" class="conv-dash"/>
         <rect x="652" y="206" width="206" height="28" rx="9" fill="#f1f5f9" stroke="#94a3b8"/>
         <text x="755" y="225" text-anchor="middle" fill="#1e293b" font-size="12.5" font-weight="800">همگرایی موضعی بر تفکیک کارکردی</text>
 
-        <!-- Axis Titles (Safely inside viewBox) -->
         <text x="596" y="405" text-anchor="middle" fill="#16325c" font-size="14" font-weight="800">محور افقی: نسبت با سنت و استقلال حوزه (چپ: انکار و تقابل ← راست: تکریم و پاسداشت)</text>
         <text x="36" y="192" text-anchor="middle" fill="#16325c" font-size="13.5" font-weight="800" transform="rotate(-90 36 192)">نسبت با ولایت فقیه (پایین: انکار ← بالا: تثبیت)</text>
 
-        <!-- 7 Interactive Bubbles + Locked SVG Labels -->
         ${bubbles.map((b) => `
           <g class="q-node" data-bid="${b.id}">
             <ellipse cx="${b.cx}" cy="${b.cy + b.r + 3}" rx="${Math.round(b.r * 0.72)}" ry="4.5" fill="#0f172a" fill-opacity="0.13" pointer-events="none"/>
@@ -5280,7 +5231,6 @@
         }));
       });
 
-      // Populate Mobile-Native 2x2 Quadrant Grid
       const qm = document.getElementById('quadMobileGrid');
       if (qm) {
         const makeMobBubble = (id, shortLbl, dotPx) => {
@@ -5338,7 +5288,6 @@
       }
     }
 
-    // Wire up mobile-native vs wide-SVG toggle buttons for Chart 2 & Chart 6
     document.querySelectorAll('[data-mview-bar]').forEach((bar) => {
       const wrapId = bar.getAttribute('data-mview-bar');
       const wrap = document.getElementById(wrapId);
@@ -5353,7 +5302,7 @@
       });
     });
 
-    /* ================= SECTION 6 & 8 TABS ================= */
+    
     document.querySelectorAll('[data-s6]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const target = btn.getAttribute('data-s6');
@@ -5376,7 +5325,7 @@
       });
     });
 
-    /* ================= GLOSSARY (ALL 84 FOOTNOTES) ================= */
+    
     const GLOSSARY_DATA = [{"id": 1, "name": "مجمع عمومی جامعه مدرسین حوزه علمیه قم", "cat": "مفهوم", "desc": "بدنه‌ای گسترده‌تر در ساختار جامعه مدرسین؛ بیانیه ۱۱ آذر به نام هیئت‌رئیسه این مجمع صادر شد و وزن حقوقی آن با بیانیه رسمی شورای عالی جامعه مدرسین متفاوت است."}, {"id": 2, "name": "شورای عالی جامعه مدرسین حوزه علمیه قم", "cat": "مفهوم", "desc": "بالاترین رکن رسمی جامعه مدرسین قم که از دهه‌ها پیش مسئولیت بررسی و معرفی مراجع واجد شرایط تقلید را بر عهده داشته‌است."}, {"id": 3, "name": "امور حسبیه", "cat": "مفهوم", "desc": "اموری در جامعه اسلامی که به هیچ وجه نباید بر زمین بماند (مانند حفظ نظم عمومی، سرپرستی ایتام و ساماندهی وجوهات شرعی) و سرپرستی آن‌ها بر عهده فقیه جامع‌الشرایط و ولی فقیه است."}, {"id": 4, "name": "مرجعیت شورایی", "cat": "مفهوم", "desc": "ایده‌ای که پیشنهاد می‌کند به‌جای تقلید از یک فقیه مشخص، شورایی از فقها تشکیل شده و نظر اکثریت آنان به‌عنوان حکم شرعی اعلام شود؛ این ایده در سنت رایج فقه شیعه پذیرفته نشده و از سوی برخی منتقدان زمینه‌ساز طرح «رهبری شورایی» تلقی می‌شود."}, {"id": 5, "name": "دکترین هسته‌ای", "cat": "مفهوم", "desc": "سیاست کلان رسمی کشور درباره ماهیت صلح‌آمیز یا نظامی برنامه هسته‌ای؛ در جمهوری اسلامی ایران این موضوع با فتوای حرمت سلاح هسته‌ای و تصمیمات کلان نظام پیوند خورده است."}, {"id": 6, "name": "اوسینت (OSINT - پایش منابع آشکار)", "cat": "مفهوم", "desc": "روش علمی گردآوری، راستی‌آزمایی و تحلیل اطلاعات صرفاً از منابع عمومی و در دسترس همگان (خبرگزاری‌ها، وب‌سایت‌ها، شبکه‌های اجتماعی و گزارش‌های منتشرشده)."}, {"id": 7, "name": "حجت‌الاسلام سیداصغر ناظم‌زاده قمی", "cat": "چهره", "desc": "پژوهشگر، نویسنده و روحانی مقیم قم و دارای مواضع انتقادی و اصلاح‌طلبانه در مسائل سیاسی-حوزوی."}, {"id": 8, "name": "آیت‌الله شیخ حسن جواهری", "cat": "چهره", "desc": "از اساتید برجسته درس خارج فقه در حوزه علمیه نجف اشرف (عراق) و از نوادگان صاحب جواهر."}, {"id": 9, "name": "جهاد ابتدایی", "cat": "مفهوم", "desc": "نبرد تهاجمی برای گسترش اسلام (در برابر جهاد دفاعی)؛ میان فقهای شیعه درباره جواز یا عدم جواز آن در عصر غیبت اختلاف نظر وجود دارد و موضوعی متفاوت از احکام دفاعی یا مرجعیت عبادی است."}, {"id": 10, "name": "خبرنامه گویا", "cat": "رسانه", "desc": "پایگاه قدیمی بازنشر اخبار و مقالات سیاسی اپوزیسیون در خارج از کشور."}, {"id": 11, "name": "طلوع تهران", "cat": "رسانه", "desc": "صفحه رسانه‌ای خبری در فضای اینستاگرام."}, {"id": 12, "name": "آیت‌الله شیخ حسین معتوق", "cat": "چهره", "desc": "از علمای برجسته شیعه در کشور کویت و خطیب سرشناس مسجد امام صادق(ع) کویت."}, {"id": 13, "name": "خبرگزاری رویترز (Reuters)", "cat": "رسانه", "desc": "از بزرگ‌ترین خبرگزاری‌های بین‌المللی مستقر در بریتانیا که گزارش‌های آن منبع اصلی بسیاری از رسانه‌های جهان است."}, {"id": 14, "name": "شبکه العربیه (Al Arabiya)", "cat": "رسانه", "desc": "شبکه خبری عربی‌زبان متعلق به عربستان سعودی مستقر در ریاض."}, {"id": 15, "name": "المانیتور (Al-Monitor)", "cat": "رسانه", "desc": "پایگاه خبری-تحلیلی آمریکایی متخصص در اخبار و تحلیل‌های خاورمیانه."}, {"id": 16, "name": "دکتر راز زیمت (Raz Zimmt)", "cat": "چهره", "desc": "تحلیلگر ارشد میز ایران در اندیشکده مطالعات امنیت ملی اسرائیل (INSS) و افسر اطلاعاتی پیشین ارتش رژیم صهیونیستی."}, {"id": 17, "name": "روزنامه اینترنتی فراز", "cat": "رسانه", "desc": "پایگاه خبری-تحلیلی داخلی با گرایش اصلاح‌طلب."}, {"id": 18, "name": "شورای ملی مقاومت ایران (NCRI)", "cat": "رسانه", "desc": "شاخه سیاسی-تبلیغاتی گروهک سازمان مجاهدین خلق (منافقین) در خارج از کشور."}, {"id": 19, "name": "امواج‌مدیا (Amwaj.media)", "cat": "رسانه", "desc": "رسانه تحلیلی دوزبانه (انگلیسی و فارسی) مستقر در خارج با تمرکز بر ایران، عراق و خلیج فارس."}, {"id": 20, "name": "اندیشکده رصانه (Rasanah - International Institute for Iranian Studies)", "cat": "رسانه", "desc": "مؤسسه بین‌المللی مطالعات ایران مستقر در ریاض، وابسته به محافل پژوهشی عربستان سعودی."}, {"id": 21, "name": "جاناتان پاول (Jonathan Powell)", "cat": "چهره", "desc": "مشاور امنیت ملی دولت بریتانیا و رئیس دفتر پیشین تونی بلر، شناخته‌شده به‌عنوان چهره مذاکرات پنهان لندن."}, {"id": 22, "name": "پایگاه اندیشه ما", "cat": "رسانه", "desc": "فکری-تحلیلی با گرایش دگراندیش و انتقادی در فضای فکری حوزه که به انتشار مقالات و یادداشت‌های مرتبط با مسائل حوزوی و اندیشه اسلامی می‌پردازد."}, {"id": 23, "name": "حجت‌الاسلام حبیب‌الله شعبانی موثقی", "cat": "چهره", "desc": "نماینده ولی فقیه در استان همدان و امام جمعه همدان."}, {"id": 24, "name": "عطا محامد", "cat": "چهره", "desc": "نویسنده و تحلیلگر مسائل سیاسی-مذهبی همسو با جریان معاند و همکار رسانه برون‌مرزی ایران‌وایر."}, {"id": 25, "name": "ایران‌وایر (IranWire)", "cat": "رسانه", "desc": "وب‌سایت خبری-تحلیلی فارسی‌زبان معاند جمهوری اسلامی مستقر در خارج از کشور."}, {"id": 26, "name": "جمشید برزگر", "cat": "چهره", "desc": "روزنامه‌نگار، تحلیلگر سیاسی و سردبیر پیشین بخش فارسی بی‌بی‌سی و دویچه‌وله، همکار شبکه ایران‌اینترنشنال."}, {"id": 27, "name": "اصل ۱۰۹ قانون اساسی جمهوری اسلامی ایران", "cat": "مفهوم", "desc": "پس از بازنگری سال ۱۳۶۸، شرط «مرجعیت بالفعل» از شرایط رهبری حذف شد و صلاحیت علمی لازم برای افتاء (اجتهاد)، عدالت و تقوا، و بینش صحیح سیاسی-اجتماعی و مدیریت کافی برای رهبری تعیین گردید."}, {"id": 28, "name": "حجت‌الاسلام محمدجواد مهری", "cat": "چهره", "desc": "استاد درس خارج فقه و پژوهشگر حوزه فقه سیاسی و فقه اطلاعات در قم."}, {"id": 29, "name": "تفرّغ برای استنباط", "cat": "مفهوم", "desc": "داشتن فراغت کامل فکری و زمانی برای تحقیق عمیق فقهی و استخراج احکام شرعی؛ برخی فقها معتقدند مشغله سنگین اداره کشور، فراغت لازم برای فتوادادن در همه جزئیات فقهی را باقی نمی‌گذارد."}, {"id": 30, "name": "توضیح دو شاهد تاریخی بیان‌شده در درس خارج آیت‌الله محمدی قایینی", "cat": "مفهوم", "desc": "امام خمینی(ره) به‌دلیل سنگینی مسئولیت اداره کشور و کمبود فرصت، بخشی از استفتائات و پرسش‌های فقهی جزئی را به دیگر فقها و علما ارجاع می‌دادند؛ همچنین نقل شده است که آیت‌الله‌العظمی بروجردی در دوران زعامت و مشغله فراوان مرجعیت در قم، از فراغت علمی و فرصت تحقیق عمیق فقهی در سال‌های پیش از آن (دوران اقامت در بروجرد) با حسرت یاد می‌کردند."}, {"id": 31, "name": "ترجیح کیفی (در تزاحم)", "cat": "مفهوم", "desc": "قاعده‌ای فقهی-اصولی که بر اساس آن اگر میان دو تکلیف مهم تعارض و تزاحم پیش آید، تکلیفی که مصلحت بالاتری دارد (مانند تقویت اصل اسلام و حفظ نظام اسلامی) مقدم می‌شود."}, {"id": 32, "name": "حجت‌الاسلام حسین محمدی", "cat": "چهره", "desc": "امام جمعه موقت اصفهان و از روحانیون فعال رسانه‌ای."}, {"id": 33, "name": "ایمنا", "cat": "رسانه", "desc": "خبرگزاری رسمی مدیریت شهری و کلان‌شهر اصفهان."}, {"id": 34, "name": "حجت‌الاسلام دکتر حسین متفکر", "cat": "چهره", "desc": "پژوهشگر حوزوی و یادداشت‌نویس رسانه‌ای در مسائل فرهنگی و اخلاقی."}, {"id": 35, "name": "حجت‌الاسلام سعیدرضا ربیعی", "cat": "چهره", "desc": "پژوهشگر حوزوی و کارشناس مسائل دینی."}, {"id": 36, "name": "حجت‌الاسلام محمدرضا دهدست", "cat": "چهره", "desc": "کارشناس حوزوی و پژوهشگر مسائل فرهنگی-دینی."}, {"id": 37, "name": "علامه سعیدالعلماء مازندرانی", "cat": "چهره", "desc": "فقیه برجسته قرن سیزدهم هجری و هم‌دوره شیخ انصاری که شیخ انصاری در نامه مشهور خود از او خواست مرجعیت را بپذیرد."}, {"id": 38, "name": "حجت‌الاسلام صفری", "cat": "چهره", "desc": "پژوهشگر و کارشناس حوزوی در حوزه فقه و معارف دینی."}, {"id": 39, "name": "بیانات ۲۳ آذر ۱۳۷۳ رهبر شهید انقلاب", "cat": "مفهوم", "desc": "پس از ارتحال آیت‌الله‌العظمی اراکی و معرفی رهبر انقلاب در فهرست هفت‌نفره مراجع از سوی جامعه مدرسین قم، ایشان در جمع مردم تصریح کردند که به‌دلیل سنگینی بار مسئولیت رهبری، پذیرش بار مرجعیت در داخل کشور را به صلاح نمی‌دانند و از قبول آن معذورند (درحالی‌که برای خارج از کشور حکم مسئله را متفاوت دانستند) و بر حضور مراجع برجسته و واجد شرایط در حوزه قم تاکید کردند."}, {"id": 40, "name": "رضا حمیدی", "cat": "چهره", "desc": "روزنامه‌نگار و یادداشت‌نویس در وب‌سایت خبرآنلاین."}, {"id": 41, "name": "حسین کنعانی‌مقدم", "cat": "چهره", "desc": "فعال سیاسی اصولگرا و تحلیلگر مسائل سیاسی-دفاعی."}, {"id": 42, "name": "مجتبی سلطانی احمدی", "cat": "چهره", "desc": "تحلیلگر و نویسنده در رسانه‌های داخلی."}, {"id": 43, "name": "مجتبی لطفی", "cat": "چهره", "desc": "روحانی روزنامه‌نگار و فعال رسانه‌ای نزدیک به طیف اصلاح‌طلب حوزه قم."}, {"id": 44, "name": "محمدرضا نادری گیسور", "cat": "چهره", "desc": "حقوقدان و یادداشت‌نویس در حوزه حقوق اساسی در روزنامه اطلاعات."}, {"id": 45, "name": "حجت‌الاسلام حسین‌زاده", "cat": "چهره", "desc": "نویسنده و تحلیلگر حوزوی در پایگاه خبری-تحلیلی صدای حوزه."}, {"id": 46, "name": "تعیّن تدریجی (مرجعیت تعیّنی)", "cat": "مفهوم", "desc": "سنت دیرینه حوزه‌های علمیه که بر پایه آن، مرجعیت یک فقیه به‌جای تبلیغات شتاب‌زده، به‌مرور زمان و با انتشار آثار علمی، تربیت شاگردان و اقبال طبیعی اهل علم و مردم تثبیت می‌شود."}, {"id": 47, "name": "مهدی پناهی", "cat": "چهره", "desc": "نویسنده و تحلیلگر مسائل سیاسی و فقهی در خبرگزاری مهر."}, {"id": 48, "name": "کانال پیشگامان", "cat": "رسانه", "desc": "کانال تلگرامی فعال در عرصه محتوای سیاسی-انقلابی."}, {"id": 49, "name": "آناژورنال", "cat": "رسانه", "desc": "صفحه تحلیلی-رسانه‌ای انقلابی در شبکه‌های اجتماعی."}, {"id": 50, "name": "دکتر مهران کامروا", "cat": "چهره", "desc": "استاد علوم سیاسی دانشگاه جورج‌تاون قطر و پژوهشگر شناخته‌شده مسائل ایران و خاورمیانه."}, {"id": 51, "name": "نیوزکورد (Newscord)", "cat": "رسانه", "desc": "سامانه تحلیلی انگلیسی‌زبان برای مقایسه قاب‌بندی رسانه‌های مختلف بین‌المللی روی یک خبر واحد."}, {"id": 52, "name": "مصطفی دانشگر", "cat": "چهره", "desc": "پژوهشگر دینی و تحلیلگر مسائل حوزوی مقیم خارج از کشور."}, {"id": 53, "name": "سیمای آزادی", "cat": "رسانه", "desc": "شبکه تلویزیونی و کانال رسمی گروهک سازمان مجاهدین خلق (منافقین)."}, {"id": 54, "name": "سهام‌نیوز", "cat": "رسانه", "desc": "رسانه اینترنتی و کانال تلگرامی برون‌مرزی با لحن تند و طنزآلود علیه ساختار حاکمیت."}, {"id": 55, "name": "ایران آزادی", "cat": "رسانه", "desc": "کانال تلگرامی وابسته به شبکه تبلیغاتی سازمان مجاهدین خلق."}, {"id": 56, "name": "رادیو لرستان", "cat": "رسانه", "desc": "کانال تلگرامی برانداز با تولید محتوای طنز و هجو سیاسی."}, {"id": 57, "name": "قروه‌نیوز", "cat": "رسانه", "desc": "کانال تلگرامی معاند با محتوای اعتراضی و هجو."}, {"id": 58, "name": "رسواگرام", "cat": "رسانه", "desc": "کانال تلگرامی برانداز با رویکرد طنز تلخ و تخریب سیاسی."}, {"id": 59, "name": "قهرمانان نمی‌میرند", "cat": "رسانه", "desc": "کانال تلگرامی برانداز فعال در فضای اپوزیسیون."}, {"id": 60, "name": "اتحاد ملی ایران", "cat": "رسانه", "desc": "کانال تلگرامی برانداز فعال در فضای اپوزیسیون."}, {"id": 61, "name": "شبکه کلمه", "cat": "رسانه", "desc": "شبکه ماهواره‌ای فارسی‌زبان وهابی-سلفی با رویکرد تقابلی علیه تشیع و جمهوری اسلامی."}, {"id": 62, "name": "امید دانا", "cat": "چهره", "desc": "فعال رسانه‌ای و یوتیوبر برون‌مرزی با گرایش ملی‌گرایی افراطی و مواضع تند ضدروحانیت."}, {"id": 63, "name": "رضا علیجانی", "cat": "چهره", "desc": "فعال سیاسی ملی-مذهبی و تحلیلگر مقیم خارج از کشور."}, {"id": 64, "name": "مریم سینایی", "cat": "چهره", "desc": "روزنامه‌نگار و گزارشگر بخش انگلیسی شبکه ایران‌اینترنشنال."}, {"id": 65, "name": "دکتر حسن شریعتمداری", "cat": "چهره", "desc": "فعال سیاسی اپوزیسیون مقیم خارج از کشور و فرزند آیت‌الله سیدکاظم شریعتمداری."}, {"id": 66, "name": "رادیو زمانه", "cat": "رسانه", "desc": "رسانه اینترنتی فارسی‌زبان اپوزیسیون و معاند مستقر در هلند."}, {"id": 67, "name": "جابر رجبی", "cat": "چهره", "desc": "تحلیلگر و پژوهشگر سیاسی منتقد مقیم خارج از کشور."}, {"id": 68, "name": "ملیون ایران", "cat": "رسانه", "desc": "پایگاه اینترنتی منتسب به طیف ملی-مذهبی و اپوزیسیون در خارج از کشور."}, {"id": 69, "name": "اندیشکده مطالعات امنیت ملی اسرائیل (INSS)", "cat": "رسانه", "desc": "مهم‌ترین مرکز پژوهشی راهبردی-امنیتی رژیم صهیونیستی در دانشگاه تل‌آویو."}, {"id": 70, "name": "گزارش تکمیلی الجزیره نت / اندیشکده رصانه (۲۹ آذر ۱۴۰۵)", "cat": "رسانه", "desc": "در پی انتشار برآورد اولیه اندیشکده رصانه، پایگاه «الجزیره نت» مقاله تحلیلی دکتر محمد السید الصیاد (مدیر واحد مطالعات فکری اندیشکده رصانه) را با عنوان «مجتبى خامنئي.. لماذا زهد في المرجعية الدينية؟» منتشر کرد که در آن سه سناریو برای آینده نسبت رهبری و مرجعیت (۱. تداوم تفکیک ولایت و مرجعیت، ۲. حفظ نفوذ در نهاد مرجعیت بدون تصدی مستقیم آن، و ۳. زمینه‌سازی تدریجی برای مرجعیت آینده) طرح و تقابل ایده «شورای فقهای مراجع» با ولایت فقیه بازخوانی شده است. از آنجا که این مطلب پس از پایان بازه هشت‌روزه پایش (۲۷ آذر) منتشر شد، در شمارش ۳۰۲ مورد لحاظ نگردیده و صرفاً برای تکمیل تصویر پیش از انتشار این گزارش ثبت شده است."}, {"id": 71, "name": "استریتس تایمز (The Straits Times)", "cat": "رسانه", "desc": "روزنامه انگلیسی‌زبان جریان اصلی و پرمخاطب سنگاپور."}, {"id": 72, "name": "تایمز آو اسرائیل (The Times of Israel)", "cat": "رسانه", "desc": "پایگاه خبری انگلیسی‌زبان پرمخاطب رژیم صهیونیستی."}, {"id": 73, "name": "اینترناتزیوناله (Internazionale)", "cat": "رسانه", "desc": "هفته‌نامه و پایگاه خبری معتبر ایتالیایی که گزیده اخبار جهان (از جمله رویترز) را منتشر می‌کند."}, {"id": 74, "name": "بی‌دی‌نیوز۲۴ (BDNews24)", "cat": "رسانه", "desc": "پایگاه خبری انگلیسی‌زبان مطرح در بنگلادش."}, {"id": 75, "name": "میدل‌ایست آی (Middle East Eye)", "cat": "رسانه", "desc": "پایگاه خبری-تحلیلی انگلیسی‌زبان مستقر در لندن با تمرکز بر خاورمیانه."}, {"id": 76, "name": "خبرگزاری ANI (Asian News International)", "cat": "رسانه", "desc": "بزرگ‌ترین خبرگزاری چندرسانه‌ای هند."}, {"id": 77, "name": "کشمیر آبزرور (Kashmir Observer)", "cat": "رسانه", "desc": "روزنامه و پایگاه خبری انگلیسی‌زبان در منطقه کشمیر هند (دارای مخاطب شیعی)."}, {"id": 78, "name": "العربی الجدید (The New Arab)", "cat": "رسانه", "desc": "رسانه عربی-انگلیسی مستقر در لندن با مالکیت قطری."}, {"id": 79, "name": "پیک نت", "cat": "رسانه", "desc": "پایگاه خبری-تحلیلی برون‌مرزی با گرایش چپ (نزدیک به طیف حزب توده)."}, {"id": 80, "name": "کانال نقدآگین", "cat": "رسانه", "desc": "کانال تلگرامی با گرایش چپ و انتقادی در خارج از کشور."}, {"id": 81, "name": "دکتر مجید تفرشی", "cat": "چهره", "desc": "تاریخ‌نگار و تحلیلگر مسائل معاصر ایران مقیم خارج از کشور."}, {"id": 82, "name": "تریبون زمانه", "cat": "رسانه", "desc": "بخش انتشار نامه‌ها و یادداشت‌های مخاطبان و فعالان سیاسی در وب‌سایت رادیو زمانه."}, {"id": 83, "name": "عبدالله علی هاشم الذارحی", "cat": "چهره", "desc": "نویسنده و تحلیلگر سیاسی یمنی همسو با جبهه مقاومت."}, {"id": 84, "name": "نامه ۹ اردیبهشت ۱۳۶۸ امام خمینی(ره) خطاب به آیت‌الله علی مشکینی (رئیس شورای بازنگری قانون اساسی)", "cat": "مفهوم", "desc": "امام خمینی(ره) در این نامه تصریح کردند که از ابتدا معتقد بوده‌اند شرط «مرجعیت» برای رهبری لازم نیست و «مجتهد عادل مورد تایید خبرگان محترم سراسر کشور کفایت می‌کند»؛ همین نامه مبنای بازنگری اصل ۱۰۹ قانون اساسی قرار گرفت."}];
     let glossCat = 'all';
     let glossQuery = '';
@@ -5423,7 +5372,7 @@
       });
     });
 
-    /* ================= SILENT BACKGROUND CLOUD SYNC FOR COMMENTS ================= */
+    
     let allComments = [];
     const rsStatus = document.getElementById('rsStatus');
     const rsTotalBadge = document.getElementById('rsTotalBadge');
@@ -5653,8 +5602,7 @@
       }
     });
 
-
-    /* ================= INIT ALL VISUALS ================= */
+    
     renderDonut();
     renderTimeline();
     renderBars();
