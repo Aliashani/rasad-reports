@@ -27,7 +27,7 @@
     }
 
     :root {
-      --font-main: 'XB Niloofar', 'Noto Naskh Arabic', 'Vazirmatn', 'Tahoma', system-ui, sans-serif;
+      --font-main: 'Vazirmatn', 'Tahoma', system-ui, sans-serif;
       --font-ui: 'Vazirmatn', 'XB Niloofar', 'Tahoma', system-ui, sans-serif;
       --navy: #16325c;
       --navy-2: #1e4278;
@@ -776,10 +776,10 @@
     .bars-container { display: flex; flex-direction: column; gap: 9px; }
     .bar-row {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(110px, 1.4fr) minmax(115px, auto);
+      grid-template-columns: minmax(0, 1.85fr) minmax(210px, 1fr);
       align-items: center;
-      gap: 13px;
-      padding: 9px 12px;
+      gap: 16px;
+      padding: 10px 13px;
       border-radius: 11px;
       background: var(--slate-50);
       border: 1px solid var(--slate-200);
@@ -788,10 +788,33 @@
       transition: background 0.15s ease, box-shadow 0.15s ease;
     }
     .bar-row:hover { background: #fff; box-shadow: 0 6px 18px -10px rgba(15, 23, 42, 0.15); }
+    .bar-info { min-width: 0; }
     .bar-title { font-size: 0.86rem; font-weight: 800; color: var(--slate-900); overflow-wrap: break-word; }
     .bar-sub { font-size: 0.75rem; color: var(--slate-500); margin-top: 2px; overflow-wrap: break-word; }
-    .bar-track { height: 21px; background: var(--slate-200); border-radius: 7px; overflow: hidden; min-width: 0; }
+    .bar-viz-col {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+    .bar-stat-top {
+      text-align: left;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--b-dot, var(--slate-900));
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .bar-track { height: 17px; background: var(--slate-200); border-radius: 7px; overflow: hidden; min-width: 0; width: 100%; }
     .bar-fill { height: 100%; border-radius: 7px; transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1); min-width: 8px; }
+    .bar-stat-bot {
+      text-align: left;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--slate-500);
+      line-height: 1.25;
+      white-space: nowrap;
+    }
     .bar-stat { text-align: left; font-size: 0.85rem; font-weight: 800; color: var(--slate-900); white-space: nowrap; }
     .bar-stat-sub { display: block; font-size: 0.73rem; font-weight: 500; color: var(--slate-500); }
 
@@ -4296,6 +4319,715 @@
       body.mobile-tabs-on .c7-foot { font-size: 0.7rem; gap: 6px; }
     }
 
+    /* کادر در یک نگاه و ۴ شکل هندسی بومی */
+    .exec-glance-box {
+      background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 100%);
+      border: 1.4px solid #93c5fd;
+      border-right: 5px solid var(--teal);
+      border-radius: 13px;
+      padding: 13px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .exec-glance-head {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed #bfdbfe;
+    }
+    .exec-glance-row {
+      font-size: 0.85rem;
+      color: var(--slate-800);
+      line-height: 1.78;
+      text-align: justify;
+    }
+    .exec-glance-row b { color: var(--teal-dark); }
+
+    /* شکل هندسی ۱: سه دایرهٔ مفهومی فقهی */
+    .geom-fiqh-wrap {
+      background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+      border: 2px solid var(--navy);
+      border-radius: 28px;
+      padding: 13px 16px 14px;
+      margin-bottom: 14px;
+    }
+    .geom-fiqh-top { text-align: center; margin-bottom: 10px; }
+    .geom-fiqh-pill {
+      display: inline-block;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 3px 14px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .geom-fiqh-sub { font-size: 0.78rem; font-weight: 700; color: #1e3a5f; }
+    .geom-fiqh-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 68px minmax(0, 1fr);
+      gap: 8px;
+      align-items: center;
+    }
+    .geom-oval {
+      border-radius: 22px;
+      padding: 11px 14px;
+      text-align: right;
+    }
+    .geom-oval.vali {
+      background: linear-gradient(180deg, #ecfdf5 0%, #ccfbf1 100%);
+      border: 2px solid #0f766e;
+    }
+    .geom-oval.ifta {
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px dashed #b45309;
+    }
+    .geom-oval-head { text-align: center; margin-bottom: 6px; }
+    .geom-oval-head span {
+      display: inline-block;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 12px;
+      border-radius: 999px;
+    }
+    .geom-oval.vali .geom-oval-head span { background: #0f766e; }
+    .geom-oval.ifta .geom-oval-head span { background: #b45309; }
+    .geom-oval-duty { text-align: center; font-size: 0.78rem; font-weight: 800; margin-bottom: 5px; }
+    .geom-oval.vali .geom-oval-duty { color: #0f172a; }
+    .geom-oval.ifta .geom-oval-duty { color: #78350f; }
+    .geom-oval ul { list-style: none; font-size: 0.76rem; line-height: 1.68; color: var(--slate-800); }
+    .geom-oval-badge { text-align: center; margin-top: 7px; }
+    .geom-oval-badge span {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 800;
+      padding: 2px 11px;
+      border-radius: 999px;
+    }
+    .geom-oval.vali .geom-oval-badge span { background: #ffffff; border: 1.2px solid #0d9488; color: #0f766e; }
+    .geom-oval.ifta .geom-oval-badge span { background: #fff1f2; border: 1.2px solid #be123c; color: #9f1239; }
+    .geom-fiqh-mid { text-align: center; }
+    .geom-fiqh-mid span {
+      display: inline-block;
+      background: #ffffff;
+      border: 1.4px solid #475569;
+      color: #0f172a;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+    .geom-fiqh-foot {
+      margin-top: 9px;
+      text-align: center;
+      font-size: 0.77rem;
+      color: var(--slate-700);
+      background: rgba(255,255,255,0.78);
+      border-radius: 9px;
+      padding: 5px 10px;
+    }
+
+    /* شکل هندسی ۲: دوشاخهٔ سطح تخصص فضای خارجی */
+    .foreign-exp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .foreign-exp-box {
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 0.79rem;
+      line-height: 1.62;
+      color: var(--slate-700);
+    }
+    .foreign-exp-box.fam { background: #f0fdf4; border: 1.4px solid #86efac; border-right: 4px solid #15803d; }
+    .foreign-exp-box.nonfam { background: #fff1f2; border: 1.4px solid #fda4af; border-right: 4px solid #be123c; }
+    .foreign-exp-box b { display: block; font-size: 0.83rem; margin-bottom: 2px; }
+    .foreign-exp-box.fam b { color: #166534; }
+    .foreign-exp-box.nonfam b { color: #9f1239; }
+
+    /* شکل هندسی ۳: هرم چهارطبقهٔ نهادهای حوزوی + چهار سکوت معنادار */
+    .geom-pyr-wrap {
+      margin-top: 16px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 15px;
+      padding: 14px 16px 15px;
+      box-shadow: 0 4px 14px -8px rgba(15, 23, 42, 0.1);
+    }
+    .geom-pyr-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      border-bottom: 1.5px dashed #cbd5e1;
+    }
+    .geom-pyr-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .geom-pyr-badge {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      padding: 2px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pyramid-silences-grid {
+      display: grid;
+      grid-template-columns: 1.14fr 0.86fr;
+      gap: 13px;
+      align-items: stretch;
+    }
+    .pyr-panel, .sil-panel {
+      background: var(--slate-50);
+      border: 1px solid #cbd5e1;
+      border-radius: 13px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+    }
+    .pyr-title { font-size: 0.84rem; font-weight: 800; color: var(--teal-dark); text-align: center; margin-bottom: 10px; }
+    .sil-panel .pyr-title { color: var(--navy); }
+    .pyr-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      margin: auto 0;
+      width: 100%;
+    }
+    .pyr-tier {
+      color: #ffffff;
+      text-align: center;
+      padding: 9px 18px;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: transform 0.16s ease, filter 0.16s ease;
+      filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.16));
+    }
+    .pyr-tier:hover {
+      transform: translateY(-2px);
+      filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.24));
+    }
+    .pyr-tier.t1 {
+      width: 58%;
+      background: linear-gradient(135deg, #1e4278, #16325c);
+      clip-path: polygon(16% 0%, 84% 0%, 100% 100%, 0% 100%);
+      padding: 10px 24px 8px;
+    }
+    .pyr-tier.t2 {
+      width: 74%;
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      clip-path: polygon(9% 0%, 91% 0%, 100% 100%, 0% 100%);
+      padding: 9px 26px;
+    }
+    .pyr-tier.t3 {
+      width: 88%;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      clip-path: polygon(6.5% 0%, 93.5% 0%, 100% 100%, 0% 100%);
+      padding: 9px 28px;
+    }
+    .pyr-tier.t4 {
+      width: 100%;
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      clip-path: polygon(4.5% 0%, 95.5% 0%, 100% 100%, 0% 100%);
+      padding: 9px 26px;
+    }
+    .pyr-tier b { display: block; font-size: 0.8rem; }
+    .pyr-tier span { display: block; font-size: 0.7rem; opacity: 0.93; margin-top: 2px; }
+    .sil-list { display: flex; flex-direction: column; gap: 7px; margin: auto 0; }
+    .sil-item {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-right: 4px solid var(--sl-c, var(--navy));
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 0.77rem;
+      line-height: 1.54;
+      color: var(--slate-600);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .sil-item:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px -8px rgba(15, 23, 42, 0.16);
+    }
+    .sil-item b { display: block; font-size: 0.8rem; color: var(--sl-c, var(--navy)); margin-bottom: 1px; }
+    .pyr-xref-strip {
+      margin-top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #f8fafc 0%, #f0fdfa 100%);
+      border: 1px solid #99f6e4;
+      border-right: 4px solid var(--teal);
+      border-radius: 11px;
+      padding: 9px 13px;
+      font-size: 0.8rem;
+      color: var(--slate-700);
+    }
+    @media (max-width: 900px) {
+      .pyr-tier.t1, .pyr-tier.t2, .pyr-tier.t3, .pyr-tier.t4 {
+        width: 100% !important;
+        clip-path: none !important;
+        border-radius: 10px;
+        padding: 8px 11px;
+      }
+    }
+    @media (max-width: 760px) {
+      body.mobile-tabs-on .geom-pyr-wrap { padding: 10px 10px; border-radius: 12px; margin-top: 11px; }
+      body.mobile-tabs-on .geom-pyr-title { font-size: 0.84rem; }
+      body.mobile-tabs-on .pyr-panel, body.mobile-tabs-on .sil-panel { padding: 9px 10px; }
+    }
+
+    @media (max-width: 900px) {
+      .geom-fiqh-pair { grid-template-columns: 1fr; }
+      .geom-fiqh-mid { padding: 2px 0; }
+      .foreign-exp-grid, .pyramid-silences-grid { grid-template-columns: 1fr; }
+      .pyr-tier { width: 100% !important; }
+    }
+    @media (max-width: 760px) {
+      body.mobile-tabs-on .exec-glance-box { padding: 9px 11px; gap: 5px; }
+      body.mobile-tabs-on .exec-glance-row { font-size: 0.77rem; line-height: 1.58; }
+      body.mobile-tabs-on .geom-fiqh-wrap { border-radius: 16px; padding: 9px 10px; }
+    }
+
+    /* شکل هندسی ۲: نقشهٔ چهارضلعی چهار جریان فضای داخلی (۱۹۷ موضع تحلیلی) */
+    .geom-dom-wrap {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 15px;
+      padding: 13px 15px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px -8px rgba(15, 23, 42, 0.1);
+    }
+    .geom-dom-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 8px;
+      margin-bottom: 11px;
+      border-bottom: 1.5px dashed #cbd5e1;
+    }
+    .geom-dom-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .geom-dom-note {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--slate-600);
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      padding: 2px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .geom-dom-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+    .geom-dom-card {
+      background: var(--gd-bg, #f8fafc);
+      border: 1.5px solid var(--gd-bd, #cbd5e1);
+      border-right: 5px solid var(--gd-c, #16325c);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      min-width: 0;
+    }
+    .geom-dom-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px -10px rgba(15, 23, 42, 0.18);
+    }
+    .geom-dom-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .geom-dom-name {
+      font-size: 0.89rem;
+      font-weight: 800;
+      color: var(--gd-tc, var(--gd-c, #16325c));
+      line-height: 1.4;
+    }
+    .geom-dom-badge {
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: var(--gd-c, #16325c);
+      color: #ffffff;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .geom-dom-main {
+      font-size: 0.81rem;
+      color: var(--slate-800);
+      line-height: 1.66;
+    }
+    .geom-dom-main strong { color: var(--slate-900); }
+    .geom-dom-levels {
+      margin-top: auto;
+      font-size: 0.75rem;
+      color: var(--slate-600);
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      border-radius: 8px;
+      padding: 6px 9px;
+      line-height: 1.56;
+    }
+    .geom-dom-levels strong { color: var(--gd-tc, var(--gd-c, #16325c)); }
+    .geo-detail-kicker {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--slate-600);
+      margin: 4px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    @media (max-width: 900px) {
+      .geom-dom-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      body.mobile-tabs-on .geom-dom-wrap { padding: 10px 10px; border-radius: 12px; margin-bottom: 10px; }
+      body.mobile-tabs-on .geom-dom-title { font-size: 0.84rem; }
+      body.mobile-tabs-on .geom-dom-card { padding: 9px 10px; gap: 5px; }
+      body.mobile-tabs-on .geom-dom-name { font-size: 0.82rem; }
+      body.mobile-tabs-on .geom-dom-main { font-size: 0.76rem; line-height: 1.56; }
+      body.mobile-tabs-on .geom-dom-levels { font-size: 0.71rem; padding: 5px 7px; }
+    }
+
+    /* شکل هندسی ۴: نقشهٔ هندسی فضای خارجی و معاند (دو سطح تخصص، ۴ رویکرد و ۳ خطای فقهی) */
+    .geom-for-wrap {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 15px;
+      padding: 14px 16px 15px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 14px -8px rgba(15, 23, 42, 0.1);
+    }
+    .geom-for-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      border-bottom: 1.5px dashed #fecdd3;
+    }
+    .geom-for-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #9f1239;
+    }
+    .geom-for-badge {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #9f1239;
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      padding: 2px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .geom-for-exp {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+    .geom-for-exp-card {
+      border-radius: 11px;
+      padding: 10px 13px;
+      font-size: 0.79rem;
+      line-height: 1.64;
+      color: var(--slate-800);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .geom-for-exp-card:hover {
+      transform: translateY(-1.5px);
+      box-shadow: 0 8px 18px -10px rgba(15, 23, 42, 0.18);
+    }
+    .geom-for-exp-card.fam {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-right: 4.5px solid #15803d;
+    }
+    .geom-for-exp-card.nonfam {
+      background: #fff1f2;
+      border: 1.5px solid #fda4af;
+      border-right: 4.5px solid #be123c;
+    }
+    .geom-for-exp-card b {
+      display: block;
+      font-size: 0.84rem;
+      margin-bottom: 3px;
+    }
+    .geom-for-exp-card.fam b { color: #166534; }
+    .geom-for-exp-card.nonfam b { color: #9f1239; }
+
+    .geom-for-quad {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+    .geom-for-qcard {
+      background: var(--gf-bg, #f8fafc);
+      border: 1.5px solid var(--gf-bd, #cbd5e1);
+      border-top: 4.5px solid var(--gf-c, #be123c);
+      border-radius: 11px;
+      padding: 10px 10px 11px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      min-width: 0;
+    }
+    .geom-for-qcard:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -10px rgba(15, 23, 42, 0.2);
+    }
+    .geom-for-qname {
+      font-size: 0.83rem;
+      font-weight: 800;
+      color: var(--gf-tc, var(--gf-c, #be123c));
+      line-height: 1.38;
+    }
+    .geom-for-qmetric {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 999px;
+      padding: 1px 10px;
+      margin: 2px 0;
+      white-space: nowrap;
+    }
+    .geom-for-qdesc {
+      font-size: 0.74rem;
+      color: var(--slate-600);
+      line-height: 1.55;
+    }
+
+    .geom-for-err-box {
+      background: #fff1f2;
+      border: 1.5px dashed #fb7185;
+      border-radius: 12px;
+      padding: 10px 12px 11px;
+    }
+    .geom-for-err-title {
+      font-size: 0.83rem;
+      font-weight: 800;
+      color: #be123c;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .geom-for-err-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .geom-for-err-item {
+      background: #ffffff;
+      border: 1px solid #fecdd3;
+      border-right: 4px solid #be123c;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.75rem;
+      color: var(--slate-700);
+      line-height: 1.58;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .geom-for-err-item:hover {
+      transform: translateY(-1.5px);
+      box-shadow: 0 7px 16px -8px rgba(190, 18, 60, 0.25);
+    }
+    .geom-for-err-item strong {
+      display: block;
+      font-size: 0.8rem;
+      color: #9f1239;
+      margin-bottom: 2px;
+    }
+    .ltr-inline {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    @media (max-width: 960px) {
+      .geom-for-quad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .geom-for-err-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .geom-for-exp { grid-template-columns: 1fr; }
+      body.mobile-tabs-on .geom-for-wrap { padding: 10px 10px; border-radius: 12px; margin-bottom: 10px; }
+      body.mobile-tabs-on .geom-for-title { font-size: 0.83rem; }
+      body.mobile-tabs-on .geom-for-exp-card { padding: 8px 10px; font-size: 0.75rem; line-height: 1.54; }
+      body.mobile-tabs-on .geom-for-quad { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 9px; }
+      body.mobile-tabs-on .geom-for-qcard { padding: 8px 7px; }
+      body.mobile-tabs-on .geom-for-qname { font-size: 0.76rem; }
+      body.mobile-tabs-on .geom-for-qmetric { font-size: 0.74rem; padding: 1px 7px; }
+      body.mobile-tabs-on .geom-for-qdesc { font-size: 0.69rem; line-height: 1.45; }
+      body.mobile-tabs-on .geom-for-err-box { padding: 8px 9px; }
+      body.mobile-tabs-on .geom-for-err-item { padding: 7px 9px; font-size: 0.73rem; }
+    }
+
+    /* تنظیم خوانای ستون آمار-میله-آمار در موبایل */
+    @media (max-width: 760px) {
+      .bar-viz-col { gap: 4px; }
+      .bar-stat-top, .bar-stat-bot { text-align: left; }
+      body.mobile-tabs-on .bar-viz-col { gap: 3px; }
+      body.mobile-tabs-on .bar-stat-top { font-size: 0.78rem; }
+      body.mobile-tabs-on .bar-stat-bot { font-size: 0.69rem; }
+    }
+
+    /* موج نوری نوبتیِ بسیار ملایم روی دکمه‌های تجمیع نمودار در بخش ۷ (#sec-donut) */
+    #sec-donut .switch-bar {
+      position: relative;
+    }
+    #sec-donut .switch-btn {
+      position: relative;
+      --sb-dur: 6.6s;
+      --sb-delay: 0s;
+      animation: statBtnSoftGlow var(--sb-dur) ease-in-out var(--sb-delay) infinite;
+    }
+    #sec-donut .switch-btn::after {
+      content: "";
+      position: absolute;
+      bottom: 1.5px;
+      left: 50%;
+      width: 54%;
+      height: 2px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, transparent, rgba(13, 148, 136, 0.72), rgba(22, 50, 92, 0.58), transparent);
+      transform: translateX(-50%) scaleX(0.35);
+      opacity: 0;
+      pointer-events: none;
+      animation: statBtnSoftLine var(--sb-dur) ease-in-out var(--sb-delay) infinite;
+    }
+    #sec-donut .switch-btn.active {
+      animation: statBtnActiveBreath var(--sb-dur) ease-in-out var(--sb-delay) infinite;
+    }
+    #sec-donut .switch-btn.active::after {
+      opacity: 0;
+      animation: none;
+    }
+    #sec-donut .switch-bar:hover .switch-btn,
+    #sec-donut .switch-bar:hover .switch-btn::after {
+      animation-play-state: paused;
+    }
+
+    /* نوبت‌دهی آرام و غیرهم‌فاز برای هر سه نوار دکمه‌های بخش ۷ */
+    #statTabBar .switch-btn { --sb-dur: 5.6s; }
+    #statTabBar .switch-btn:nth-child(1) { --sb-delay: 0s; }
+    #statTabBar .switch-btn:nth-child(2) { --sb-delay: 2.8s; }
+
+    #spaceSwitch .switch-btn { --sb-dur: 6.6s; }
+    #spaceSwitch .switch-btn:nth-child(1) { --sb-delay: 0s; }
+    #spaceSwitch .switch-btn:nth-child(2) { --sb-delay: 2.2s; }
+    #spaceSwitch .switch-btn:nth-child(3) { --sb-delay: 4.4s; }
+
+    #metricSwitch .switch-btn { --sb-dur: 6.6s; }
+    #metricSwitch .switch-btn:nth-child(1) { --sb-delay: 1.1s; }
+    #metricSwitch .switch-btn:nth-child(2) { --sb-delay: 3.3s; }
+    #metricSwitch .switch-btn:nth-child(3) { --sb-delay: 5.5s; }
+
+    @keyframes statBtnSoftGlow {
+      0%, 56%, 100% {
+        background-color: transparent;
+        box-shadow: inset 0 0 0 1px transparent;
+        color: var(--slate-600);
+      }
+      22% {
+        background-color: rgba(13, 148, 136, 0.085);
+        box-shadow: inset 0 0 0 1px rgba(13, 148, 136, 0.2), 0 2px 8px -5px rgba(22, 50, 92, 0.16);
+        color: var(--navy);
+      }
+      38% {
+        background-color: rgba(22, 50, 92, 0.055);
+        box-shadow: inset 0 0 0 1px rgba(22, 50, 92, 0.14);
+        color: var(--navy);
+      }
+    }
+    @keyframes statBtnSoftLine {
+      0%, 56%, 100% {
+        opacity: 0;
+        transform: translateX(-50%) scaleX(0.35);
+      }
+      22% {
+        opacity: 0.62;
+        transform: translateX(-50%) scaleX(1);
+      }
+      38% {
+        opacity: 0.42;
+        transform: translateX(-50%) scaleX(0.85);
+      }
+    }
+    @keyframes statBtnActiveBreath {
+      0%, 56%, 100% {
+        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+      }
+      24% {
+        box-shadow: 0 2px 9px -2px rgba(13, 148, 136, 0.28), inset 0 0 0 1px rgba(13, 148, 136, 0.24);
+      }
+      40% {
+        box-shadow: 0 2px 7px -2px rgba(22, 50, 92, 0.2), inset 0 0 0 1px rgba(22, 50, 92, 0.14);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #sec-donut .switch-btn,
+      #sec-donut .switch-btn::after {
+        animation: none !important;
+      }
+    }
+    @media print {
+      #sec-donut .switch-btn,
+      #sec-donut .switch-btn::after {
+        animation: none !important;
+      }
+    }
+
 </style>
 </head>
 <body>
@@ -4347,11 +5079,11 @@
                   <span>انتخاب قلم</span>
                   <button type="button" id="fontResetBtn" class="font-reset-mini" title="بازگشت به اندازه پیش‌فرض">اندازه پیش‌فرض</button>
                 </div>
-                <button type="button" class="font-opt active" data-font="niloofar" style="font-family:'XB Niloofar','Noto Naskh Arabic',serif;">
-                  <span>نیلوفر</span><span class="font-opt-sub">پیش‌فرض</span>
+                <button type="button" class="font-opt active" data-font="vazir" style="font-family:'Vazirmatn',sans-serif;">
+                  <span>وزیرمتن</span><span class="font-opt-sub">پیش‌فرض</span>
                 </button>
-                <button type="button" class="font-opt" data-font="vazir" style="font-family:'Vazirmatn',sans-serif;">
-                  <span>وزیر (وزیرمتن)</span><span class="font-opt-sub">آنلاین</span>
+                <button type="button" class="font-opt" data-font="niloofar" style="font-family:'XB Niloofar','Noto Naskh Arabic',serif;">
+                  <span>نیلوفر</span><span class="font-opt-sub">محلی / آنلاین</span>
                 </button>
                 <button type="button" class="font-opt" data-font="sahel" style="font-family:'Sahel','Vazirmatn',sans-serif;">
                   <span>ساحل</span><span class="font-opt-sub">آنلاین</span>
@@ -4385,17 +5117,24 @@
             <span class="cmt-count num" id="cnt-narrative">۰</span>
           </button>
         </div>
+        <div class="exec-glance-box" id="execGlanceBox">
+          <div class="exec-glance-head"><span>⚡</span><span>در یک نگاه: غایت و حرف آخر گزارش شماره ۵۰</span></div>
+          <div class="exec-glance-row"><b>۱. چه اتفاقی افتاد؟</b> پیام شامگاه ۲۱ آذر با تفکیک شأن رهبری از «مرجعیت در افتاء» و ارجاع بقاء بر میت به مراجع زنده، جلوی شکاف فوری در حوزه و ساختار سیاسی را گرفت؛ اما از ۲۳ تا ۲۷ آذر موج ثانویه به سمت حواشی یادداشت وجوهات، نشست «مرجعیت شورایی» و بحث «اصلاح قانون اساسی» رفت که با بیانیهٔ ۲۴ آذر شورای عالی جامعه مدرسین و خطبه‌های هماهنگ جمعه ۲۷ آذر مهار شد.</div>
+          <div class="exec-glance-row"><b>۲. آرایش واقعی صحنه چیست؟</b> در فضای داخلی (حدود سه‌چهارم کل مطالب پایش‌شده)، اکثریت قاطع بر تواضع حوزوی (سنت اِعراض) و تفکیک کارکردی هم‌صدا شدند؛ در فضای خارجی و معاند (حدود یک‌چهارم کل)، دو خط «هجو و انکار صلاحیت» و «عقب‌نشینی تاکتیکی» فعال شد و رسانه‌های غیرمتخصص دچار سه خطای فقهی مشخص (پیوند با جهاد ابتدایی، ادعای نقض اصل ۱۰۹ و خلط خمس ولایی با افتاء) شدند.</div>
+          <div class="exec-glance-row"><b>۳. غایت و نکتهٔ راهبردی گزارش چیست؟</b> سه خط «مرجعیت شورایی»، «اصلاح قانون اساسی» و «جمهوری اسلامی سوم» در یک کانون مشترک —تلاش برای بازتعریف حدود اقتدار ولایت فقیه در دورهٔ رهبری سوم— به هم پیوند می‌خورند. بر همین پایه، دو نیاز اصلی پیشِ روی راهبری روایت قرار دارد: در کوتاه‌مدت، هماهنگی تریبون‌های داخلی برای پاسخ روشن به پرسش‌های شرعی مقلدان (بقاء بر میت و وجوهات) همراه با پیمایش میدانی مستقل؛ و در میان‌مدت، پیشگامی علمی حوزه در بحث‌های نسلی مرجعیت و پرهیز از افتادن در فشار رسانه‌ای برای پیام‌های پیاپی.</div>
+        </div>
         <div class="narrative-body">
           <p class="nar-para" id="nar-p1">
-            ماجرای مرجعیت رهبر معظم انقلاب آیت‌الله‌العظمی سیدمجتبی حسینی خامنه‌ای در بازه یک‌ماهه (۲۰ آبان تا ۲۷ آذر ۱۴۰۵) از یک مطالبه حوزوی و مردمی آغاز شد، با پیام کوتاه شامگاه ۲۱ آذر به نقطه عطفی در نسبت میان نهاد رهبری و نهاد مرجعیت رسید و از بامداد ۲۳ تا ۲۷ آذر به واکنش هماهنگ چهره‌های حوزوی و خطبای جمعه در دفاع از اصل ولایت فقیه پیوند خورد <button type="button" class="chart-ref-pill" data-jump="sec-timeline">سیر زمانی و خط انتشار ↗</button>. پس از بیانیه <span class="term-hint" data-gloss="هیئت‌رئیسه مجمع عمومی جامعه مدرسین">هیئت‌رئیسه مجمع عمومی جامعه مدرسین</span> (۱۱ آذر)، نامه حدود ۸۰۰ روحانی و استاد حوزه (۱۶ آذر) و مصوبه ۲۰ آذر <span class="term-hint" data-gloss="شورای عالی جامعه مدرسین">شورای عالی جامعه مدرسین</span> مبنی بر احراز صلاحیت افتاء و مرجعیت ایشان، رهبر انقلاب در پیام ۲۱ آذر عنوان <span class="term-hint" data-gloss="مرجعیت در افتاء">«مرجعیت در افتاء»</span> را نپذیرفتند و مقلدان رهبر فقید را برای <span class="term-hint" data-gloss="بقاء بر میت">بقاء بر میت</span> به مراجع زنده واجد شرایط ارجاع دادند <button type="button" class="chart-ref-pill" data-jump="sec-fiqh">دو حیطه پیام و چارچوب فقهی ↗</button>.
+            ماجرای مرجعیت رهبر معظم انقلاب آیت‌الله‌العظمی سیدمجتبی حسینی خامنه‌ای دامت‌برکاته در بازه یک‌ماهه (۲۰ آبان تا ۲۷ آذر ۱۴۰۵) از یک مطالبه حوزوی و مردمی آغاز شد، با پیام کوتاه شامگاه ۲۱ آذر به نقطه عطفی در نسبت میان نهاد رهبری و نهاد مرجعیت رسید و از بامداد ۲۳ تا ۲۷ آذر به واکنش هماهنگ چهره‌های حوزوی و خطبای جمعه در دفاع از اصل ولایت فقیه پیوند خورد <button type="button" class="chart-ref-pill" data-jump="sec-timeline">سیر زمانی و خط انتشار ↗</button>. پس از بیانیه <span class="term-hint" data-gloss="هیئت‌رئیسه مجمع عمومی جامعه مدرسین">هیئت‌رئیسه مجمع عمومی جامعه مدرسین</span> (۱۱ آذر)، نامه حدود ۸۰۰ روحانی و استاد حوزه (۱۶ آذر) و مصوبه ۲۰ آذر <span class="term-hint" data-gloss="شورای عالی جامعه مدرسین">شورای عالی جامعه مدرسین</span> مبنی بر احراز صلاحیت افتاء و مرجعیت ایشان، رهبر انقلاب در پیام ۲۱ آذر عنوان <span class="term-hint" data-gloss="مرجعیت در افتاء">«مرجعیت در افتاء»</span> را نپذیرفتند و مقلدان قائد شهید را برای <span class="term-hint" data-gloss="بقاء بر میت">بقاء بر میت</span> به مراجع زنده واجد شرایط ارجاع دادند <button type="button" class="chart-ref-pill" data-jump="sec-fiqh">دو حیطه پیام و چارچوب فقهی ↗</button>.
           </p>
           <p class="nar-para" id="nar-p2">
-            بر پایه قواعد فقهی، نپذیرفتن مرجعیت در افتاء به‌معنای نداشتن اجتهاد یا کاهش اختیارات ولی فقیه در احکام حکومتی و مدیریت وجوهات شرعی نیست؛ زیرا میان داشتن صلاحیت مرجعیت و پذیرش عملی فتوادادن در احکام فردی، تفاوت روشنی وجود دارد. در فضای داخلی (۲۲۷ مورد؛ <strong>حدود سه‌چهارم کل مطالب پایش‌شده</strong>، شامل ۱۹۷ موضع تحلیلی و ۳۰ خبر مستقیم بدون موضع‌گیری)، چهار جریان تحلیلی با چهار مدعای متمایز شکل گرفت: <strong>بیش از نیمی</strong> از مواضع تحلیلی به خوانش اخلاقی-سنتی (مدعای «تواضع و پاسداشت سنت اِعراض»)، <strong>بیش از یک‌پنجم</strong> به خوانش ساختاری-نهادی (مدعای «تفکیک کارکردی و استقلال حوزه»)، <strong>حدود یک‌هفتم</strong> به خوانش ولایی-فقهی (مدعای «فراگیری ولایت فقیه در احکام حکومتی و وجوهات») و <strong>حدود یک‌دهم</strong> به خوانش سیاسی-امنیتی (مدعای «خنثی‌سازی دوقطبی‌سازی و صیانت از ولایت فقیه») اختصاص یافت <button type="button" class="chart-ref-pill" data-jump="sec-geometry">جریان‌شناسی مدعا–شواهد ↗</button>. در سوی مقابل، در فضای خارجی و معاند (۷۵ مورد؛ <strong>حدود یک‌چهارم کل</strong>)، دو رویکرد براندازانه-هجویانه (مدعای «شکست پروژه و نفی صلاحیت») و «عقب‌نشینی تاکتیکی» (مدعای «انصراف اجباری در برابر قم و نجف») هر یک <strong>حدود یک‌سوم</strong> مطالب، پوشش خبری-توصیفی بین‌المللی و عربی <strong>نزدیک به یک‌چهارم</strong> و جریان‌های حاشیه‌ای <strong>اقلیتی کمتر از یک‌دهم</strong> را تشکیل دادند؛ نسبت‌های دقیق درصدی هر جریان به‌عنوان پشتیبان آماری در بخش چهارم درج شده است <button type="button" class="chart-ref-pill" data-jump="sec-donut">پشتیبان آماری ↗</button>.
+            بر پایه قواعد فقهی، نپذیرفتن مرجعیت در افتاء به‌معنای نداشتن اجتهاد یا کاهش اختیارات ولی فقیه در احکام حکومتی و مدیریت وجوهات شرعی نیست؛ زیرا میان داشتن صلاحیت مرجعیت و پذیرش عملی فتوادادن در احکام فردی، تفاوت روشنی وجود دارد. در فضای داخلی (۲۲۷ مورد؛ <strong>حدود سه‌چهارم کل مطالب پایش‌شده</strong>، شامل ۱۹۷ موضع تحلیلی و ۳۰ خبر مستقیم بدون موضع‌گیری)، چهار جریان تحلیلی با چهار مدعای متمایز شکل گرفت: <strong>بیش از نیمی</strong> از مواضع تحلیلی به خوانش اخلاقی-سنتی (مدعای «تواضع و پاسداشت سنت اِعراض»)، <strong>بیش از یک‌پنجم</strong> به خوانش ساختاری-نهادی (مدعای «تفکیک کارکردی و استقلال حوزه»)، <strong>حدود یک‌هفتم</strong> به خوانش ولایی-فقهی (مدعای «فراگیری ولایت فقیه در احکام حکومتی و وجوهات») و <strong>حدود یک‌دهم</strong> به خوانش سیاسی-امنیتی (مدعای «خنثی‌سازی دوقطبی‌سازی و صیانت از ولایت فقیه») اختصاص یافت <button type="button" class="chart-ref-pill" data-jump="sec-geometry">جریان‌شناسی مدعا–شواهد ↗</button>.</p>
+          <p class="nar-para" id="nar-p2b">متقابلاً در فضای خارجی و معاند (۷۵ مورد؛ <strong>حدود یک‌چهارم کل</strong>)، دو رویکرد براندازانه-هجویانه (مدعای «شکست پروژه و نفی صلاحیت») و «عقب‌نشینی تاکتیکی» (مدعای «انصراف اجباری در برابر قم و نجف») هر یک <strong>حدود یک‌سوم</strong> مطالب، پوشش خبری-توصیفی بین‌المللی و عربی <strong>نزدیک به یک‌چهارم</strong> و جریان‌های حاشیه‌ای <strong>اقلیتی کمتر از یک‌دهم</strong> را تشکیل دادند؛ نسبت‌های دقیق درصدی هر جریان به‌عنوان پشتیبان آماری در بخش چهارم درج شده است <button type="button" class="chart-ref-pill" data-jump="sec-donut">پشتیبان آماری ↗</button>.
           </p>
           <p class="nar-para" id="nar-p3"><strong>ساختار چهارلایهٔ گزارش:</strong> برای تسهیل مطالعه در سطوح مختلف مدیریتی، یافته‌های گزارش در چهار لایهٔ پیوسته تنظیم شده است؛ از نقشهٔ زیر می‌توانید مستقیم به هر لایه بروید.</p>
         </div>
         <div class="stages-grid">
-          <div class="stage-box" style="--s-color:#16325c;"><strong>مرحله ۱: ناکامی محاسبه خلأ قدرت</strong>انتخاب رهبر سوم پس از شهادت رهبر فقید در حملات اسفند ۱۴۰۴ و پایداری ساختار رهبری.</div>
+          <div class="stage-box" style="--s-color:#16325c;"><strong>مرحله ۱: ناکامی محاسبه خلأ قدرت</strong>انتخاب رهبر سوم پس از شهادت قائد شهید در حملات اسفند ۱۴۰۴ و پایداری ساختار رهبری.</div>
           <div class="stage-box" style="--s-color:#4f46e5;"><strong>مرحله ۲: گذار به فشار اطلاعاتی-رسانه‌ای</strong>انتقال تمرکز آمریکا، انگلیس و رژیم صهیونیستی از درگیری نظامی مستقیم به فشار امنیتی و رسانه‌ای.</div>
           <div class="stage-box" style="--s-color:#d97706;"><strong>مرحله ۳: طرح مباحث نهادی و غیبت عمومی</strong>تلاش برای طرح <span class="term-hint" data-gloss="مرجعیت شورایی">مرجعیت شورایی</span>، اصلاح قانون اساسی و تمرکز رسانه‌ای بر غیبت عمومی رهبری.</div>
           <div class="stage-box" style="--s-color:#0d9488;"><strong>مرحله ۴: تثبیت حوزوی و دفاع از ولایت</strong>بیانیه ۲۴ آذر شورای عالی جامعه مدرسین هم‌زمان با موضع هماهنگ خطبای نماز جمعه ۲۷ آذر.</div>
@@ -4506,6 +5245,37 @@
           <div>در رصد روزهای ۲۲ و ۲۳ آذر آشکار شد که بخشی از تریبون‌های داخلی، پیام را صرفاً در حیطه اول (تواضع اخلاقی فردی) خوانش کردند و از حیطه دوم غفلت ورزیدند؛ تداوم حاشیه‌سازی‌ها (کارزار بازنگری، بحث تقلید بدون رضایت مجتهد و <span class="term-hint" data-gloss="حواشی یادداشت ۲۳ آذر (وجوهات شرعی)">یادداشت ۲۳ آذر درباره وجوهات</span>) عملاً بستر رسانه‌ای را برای تشدید مناقشات ثانویه و ورود جریان‌های منتقد به مباحثی چون اصلاح قانون اساسی (سخنان ۲۳ آذر سیدمحمد خاتمی) و مرجعیت شورایی فراهم‌تر کرد.</div>
         </div>
 
+        <div class="geom-fiqh-wrap" aria-label="شکل هندسی ۱: سه مفهوم پایه فقهی">
+          <div class="geom-fiqh-top">
+            <span class="geom-fiqh-pill">۱. دایرهٔ پایه: اجتهاد (شرط علمی اصل ۱۰۹ قانون اساسی)</span>
+            <div class="geom-fiqh-sub">توانایی علمی استنباط احکام شرعی — محرز بر پایهٔ تدریس خارج و مصوبهٔ ۲۰ آذر شورای عالی جامعه مدرسین</div>
+          </div>
+          <div class="geom-fiqh-pair">
+            <div class="geom-oval vali">
+              <div class="geom-oval-head"><span>۲. ولایت فقیه (شأن حکمرانی)</span></div>
+              <div class="geom-oval-duty">تکلیف: واجب عینی و بی‌جایگزین در شرایط جنگ</div>
+              <ul>
+                <li>• صدور احکام حکومتی و تصمیمات کلان دفاعی</li>
+                <li>• مدیریت وجوهات شرعی (خمس) به فتوای قائد شهید</li>
+                <li>• سیاست‌های کلان کشور (بی‌نیاز از رسالهٔ عملیه)</li>
+              </ul>
+              <div class="geom-oval-badge"><span>✓ برقرار و کامل بدون هیچ کاستی</span></div>
+            </div>
+            <div class="geom-fiqh-mid"><span>متمایز</span><div style="font-size:1.1rem; color:#64748b; margin-top:2px;">⇄</div></div>
+            <div class="geom-oval ifta">
+              <div class="geom-oval-head"><span>۳. مرجعیت در افتاء (احکام فردی)</span></div>
+              <div class="geom-oval-duty">تکلیف: واجب کفایی (با حضور مراجع کهن‌سال)</div>
+              <ul>
+                <li>• پاسخ به استفتائات عبادی و انتشار رسالهٔ عملیه</li>
+                <li>• نیازمند فراغت فکری (تفرّغ) برای فروع فقهی</li>
+                <li>• حکم بقاء بر میت ← ارجاع به مراجع زنده</li>
+              </ul>
+              <div class="geom-oval-badge"><span>× نپذیرفته‌شده با انتخاب در ۲۱ آذر</span></div>
+            </div>
+          </div>
+          <div class="geom-fiqh-foot"><strong>نتیجهٔ یک‌نگاه:</strong> نپذیرفتن دایرهٔ مرجعیت افتائی نه به‌معنای نبودِ اجتهاد است و نه کاستی در اختیارات ولایت فقیه و مدیریت وجوهات.</div>
+        </div>
+
         <div class="fiqh-grid">
           <div class="fiqh-card" style="--f-col:#16325c;">
             <div class="fiqh-title">۱. تفاوت داشتن صلاحیت با پذیرش عملی افتاء</div>
@@ -4514,7 +5284,7 @@
           </div>
           <div class="fiqh-card" style="--f-col:#0d9488;">
             <div class="fiqh-title">۲. تکلیف عینی رهبری و شأن ولایی مدیریت وجوهات (خمس)</div>
-            <div class="fiqh-text">پذیرش رهبری در شرایط جنگ <span class="term-hint" data-gloss="واجب عینی">واجب عینی</span> و بی‌جایگزین است، اما پاسخ به احکام عبادی با حضور مراجع کهن‌سال واجب کفایی است. طبق فتوای رهبر فقید که مدیریت خمس را از شئون ولی فقیه می‌دانست، تفکیک مرجعیت عبادی از رهبری خلأ مالی ایجاد نمی‌کند.</div>
+            <div class="fiqh-text">پذیرش رهبری در شرایط جنگ <span class="term-hint" data-gloss="واجب عینی">واجب عینی</span> و بی‌جایگزین است، اما پاسخ به احکام عبادی با حضور مراجع کهن‌سال واجب کفایی است. طبق فتوای قائد شهید که مدیریت خمس را از شئون ولی فقیه می‌دانست، تفکیک مرجعیت عبادی از رهبری خلأ مالی ایجاد نمی‌کند.</div>
             <div class="fiqh-links">منبع: <a href="https://rasanews.ir/003VPQ" target="_blank" rel="noopener">خبرگزاری رسا (مهری)</a> | <a href="https://andishehma.com/marjayat-rahbari/" target="_blank" rel="noopener">اندیشه ما (مسائلی)</a></div>
           </div>
           <div class="fiqh-card" style="--f-col:#4f46e5;">
@@ -4534,7 +5304,7 @@
           <div class="section-head-top">
             <div class="section-title-box">
               <span class="section-num num">۳</span>
-              <h2 class="section-title">نمودار ۳-ب: هندسهٔ تحلیلی چهار جریان فضای داخلی (مدعا ← شواهد ← مقصد معنایی)</h2>
+              <h2 class="section-title">اشکال هندسی ۲ و ۳: چهار جریان فضای داخلی، وزن نهادهای حوزوی و سکوت‌های معنادار</h2>
             </div>
             <button class="cmt-trigger" data-cmt-sec="bars" type="button">
               <span>تحلیل</span>
@@ -4544,7 +5314,147 @@
           <p class="section-sub">نمای یکپارچهٔ نقطهٔ عزیمت، شواهد پشتیبان و دلالت عملی چهار جریان داخلی بر مبنای ۱۹۷ موضع تحلیلی</p>
         </div>
         <div class="narrative-bridge"><div class="nb-content"><div class="nb-kicker"><span>🔗 پیوند با روایت: هر جریان داخلی دقیقاً چه مدعایی داشت و به چه مقصد عملی رسید؟</span><span class="nb-chap">فصل ۴ گزارش ۵۰</span></div><div>این هندسهٔ تحلیلی پاسخ می‌دهد که هر یک از چهار جریان داخلی (اخلاقی، کارکردی، فقهی و سیاسی) پیام ۲۱ آذر را پایان مطالبه دانست یا مشوق استمرار، تقریر وضعیت کرد یا خوانش تفکیک دین از قدرت پیش برد.</div></div><button type="button" class="nb-back-btn" data-jump="nar-p2">↩ بازگشت به روایت</button></div>
+        <div class="geom-dom-wrap" id="geomDomQuad" aria-label="شکل هندسی ۲: نقشهٔ چهارضلعی چهار جریان فضای داخلی">
+          <div class="geom-dom-head">
+            <div class="geom-dom-title">شکل هندسی ۲: نقشهٔ چهارضلعی چهار جریان فضای داخلی (۱۹۷ موضع تحلیلی)</div>
+            <span class="geom-dom-note">جدا از ۳۰ خبر مستقیم بدون موضع‌گیری</span>
+          </div>
+          <div class="geom-dom-grid">
+            <div class="geom-dom-card" style="--gd-c:#16325c; --gd-tc:#16325c; --gd-bg:#f0f4fa; --gd-bd:#bfcde0;"
+                 data-tt-title="۱. خوانش اخلاقی-سنتی (۱۰۶ مورد)"
+                 data-tt-metric="بیش از نیمی از مواضع تحلیلی داخل (۵۳.۸٪) | ۳۵.۱٪ کل"
+                 data-tt-body="هستهٔ سخن این طیف آن است که نپذیرفتن مرجعیت، جلوهٔ تقوا، پاسداشت «سنّت اِعراض» علمای سلف (۱۳۴۰ و ۱۳۷۳) و احترام به روند تدریجی حوزه است."
+                 data-tt-meta="سطح رسمی حوزه: شورای عالی جامعه مدرسین، آیات شب‌زنده‌دار، اراکی، مروی، فقیهی و قنبریان">
+              <div class="geom-dom-top">
+                <div class="geom-dom-name">۱. خوانش اخلاقی-سنتی</div>
+                <span class="geom-dom-badge num">بیش از نیم | ۱۰۶ (۵۳.۸٪)</span>
+              </div>
+              <div class="geom-dom-main"><strong>حرف اصلی:</strong> جلوهٔ تقوا، پاسداشت «سنّت اِعراض» (۱۳۴۰ و ۱۳۷۳) و احترام به مراجع.</div>
+              <div class="geom-dom-levels"><strong>دو سطح:</strong> شورای عالی جامعه مدرسین و دروس خارج ← مطبوعات رسمی (صبح نو، اطلاعات، وطن امروز)</div>
+            </div>
+
+            <div class="geom-dom-card" style="--gd-c:#0d9488; --gd-tc:#0f766e; --gd-bg:#effbf8; --gd-bd:#a7e3d6;"
+                 data-tt-title="۲. خوانش ساختاری-نهادی (۴۴ مورد)"
+                 data-tt-metric="بیش از یک‌پنجم مواضع تحلیلی داخل (۲۲.۳٪) | ۱۴.۶٪ کل"
+                 data-tt-body="این جریان تفکیک رهبری سیاسی از مرجعیت افتائی را بر پایهٔ بازنگری ۱۳۶۸ و نیاز به فراغت استنباط، شرط حفظ استقلال حوزه می‌داند، اما به دو شاخهٔ حوزوی و غیرحوزوی منشعب شد."
+                 data-tt-meta="آیت‌الله قایینی، مهری، مسائلی، آیت پیمان، ناظم‌زاده، صادق‌نیا، مظاهری، داوری و مطهری">
+              <div class="geom-dom-top">
+                <div class="geom-dom-name">۲. خوانش ساختاری-نهادی</div>
+                <span class="geom-dom-badge num">بیش از یک‌پنجم | ۴۴ (۲۲.۳٪)</span>
+              </div>
+              <div class="geom-dom-main"><strong>حرف اصلی:</strong> تفکیک کارکرد رهبری از افتاء (اصل ۱۰۹)، فراغت استنباط و استقلال حوزه.</div>
+              <div class="geom-dom-levels"><strong>دو شاخه:</strong> حوزوی (تحکیم رهبری و استقلال حوزه) در برابر غیرحوزوی (طرح «جمهوری سوم» و نقد قدرت)</div>
+            </div>
+
+            <div class="geom-dom-card" style="--gd-c:#0369a1; --gd-tc:#0369a1; --gd-bg:#f0f9ff; --gd-bd:#bae6fd;"
+                 data-tt-title="۳. خوانش ولایی-فقهی و وجوهات (۲۶ مورد)"
+                 data-tt-metric="حدود یک‌هفتم مواضع تحلیلی داخل (۱۳.۲٪) | ۸.۶٪ کل"
+                 data-tt-body="این طیف بر این باور است که ولایت فقیه گستره‌ای فراگیرتر از مرجعیت افتائی دارد و امور کلان کشور (احکام حکومتی و سامان‌دهی وجوهات شرعی) با همین عنوان به‌طور کامل قابل پیشبرد است."
+                 data-tt-meta="آیات رجبی و اشکوری، نامه ۳۵۸ امام جماعت خراسان رضوی، تسنیم، مهر، روزنامه جوان و بدنهٔ مطالبه‌گر">
+              <div class="geom-dom-top">
+                <div class="geom-dom-name">۳. خوانش ولایی-فقهی و وجوهات</div>
+                <span class="geom-dom-badge num">حدود یک‌هفتم | ۲۶ (۱۳.۲٪)</span>
+              </div>
+              <div class="geom-dom-main"><strong>حرف اصلی:</strong> فراگیری ولایت فقیه در احکام حکومتی و مدیریت وجوهات بدون خلأ فقهی-مالی.</div>
+              <div class="geom-dom-levels"><strong>دو سطح:</strong> آیات رجبی، اشکوری و ۳۵۸ امام جماعت ← تسنیم، مهر، روزنامه جوان و بدنهٔ مطالبه‌گر</div>
+            </div>
+
+            <div class="geom-dom-card" style="--gd-c:#4f46e5; --gd-tc:#4338ca; --gd-bg:#eef2ff; --gd-bd:#c7d2fe;"
+                 data-tt-title="۴. خوانش سیاسی-امنیتی (۲۱ مورد)"
+                 data-tt-metric="حدود یک‌دهم مواضع تحلیلی داخل (۱۰.۷٪) | ۷٪ کل"
+                 data-tt-body="از منظر این طیف، پیام ۲۱ آذر اقدامی هوشمندانه برای خنثی‌کردن عملیات روانی دشمن، پیشگیری از فتنه‌های داخلی و خارجی و ایستادگی در برابر «مرجعیت شورایی» و «اصلاح قانون اساسی» بود."
+                 data-tt-meta="آیات رمضانی، میرباقری، خطبای جمعه ۲۷ آذر (تهران، قم، مشهد، همدان)، فارس، مشرق‌نیوز و همشهری">
+              <div class="geom-dom-top">
+                <div class="geom-dom-name">۴. خوانش سیاسی-امنیتی</div>
+                <span class="geom-dom-badge num">حدود یک‌دهم | ۲۱ (۱۰.۷٪)</span>
+              </div>
+              <div class="geom-dom-main"><strong>حرف اصلی:</strong> هوشمندی پیام در مهار عملیات روانی و ایستادگی برابر «مرجعیت شورایی» و اصلاح قانون اساسی.</div>
+              <div class="geom-dom-levels"><strong>دو سطح:</strong> آیات رمضانی، میرباقری و خطبای جمعه ۲۷ آذر ← فارس، مشرق‌نیوز، همشهری و رجانیوز</div>
+            </div>
+          </div>
+        </div>
+        <div class="geo-detail-kicker"><span>▾</span><span>تفصیل جدول هندسهٔ تحلیلی چهار جریان داخلی (نقطه عزیمت ← شواهد ← جهت‌گیری و نتیجهٔ عملی):</span></div>
         <div id="geometryContainer" class="geo-grid"></div>
+
+        <div class="geom-pyr-wrap" id="geomPyramidSilences" aria-label="شکل هندسی ۳: هرم چهارطبقهٔ وزن نهادهای حوزوی در کنار چهار سکوت معنادار">
+          <div class="geom-pyr-head">
+            <div class="geom-pyr-title">شکل هندسی ۳: هرم چهارطبقهٔ وزن نهادهای حوزوی در کنار چهار سکوت معنادار</div>
+            <span class="geom-pyr-badge">پیوست تکمیلی فصل ۴</span>
+          </div>
+          <div class="pyramid-silences-grid">
+            <div class="pyr-panel">
+              <div class="pyr-title">هرم وزن حقوقی و علمیِ مواضع درون حوزه</div>
+              <div class="pyr-stack">
+                <div class="pyr-tier t1"
+                     data-tt-title="طبقهٔ ۱ (رأس هرم): شورای عالی جامعه مدرسین"
+                     data-tt-metric="بالاترین رکن رسمی معرفی مراجع در قم"
+                     data-tt-body="مصوبهٔ ۲۰ آذر (احراز صلاحیت افتاء و مرجعیت) و بیانیهٔ رسمی ۲۴ آذر مبنی بر انصراف از انتشار مصوبه به احترام پیام ۲۱ آذر."
+                     data-tt-meta="پیوست تکمیلی فصل ۴ گزارش ۵۰">
+                  <b>شورای عالی جامعه مدرسین</b>
+                  <span>بالاترین رکن رسمی (۲۰ و ۲۴ آذر)</span>
+                </div>
+                <div class="pyr-tier t2"
+                     data-tt-title="طبقهٔ ۲: اساتید باسابقهٔ درس خارج و اعضای مجلس خبرگان"
+                     data-tt-metric="وزن علمی-اجتهادی تراز اول حوزه"
+                     data-tt-body="آیات شب‌زنده‌دار، اراکی، مروی، فقیهی، رمضانی، رجبی، میرباقری و محمدی قایینی که هم‌زمان بر احراز اجتهاد و ادب حوزوی در پرهیز از فتوادادن تأکید کردند."
+                     data-tt-meta="پیوست تکمیلی فصل ۴ گزارش ۵۰">
+                  <b>اساتید باسابقهٔ درس خارج و اعضای خبرگان</b>
+                  <span>آیات شب‌زنده‌دار، اراکی، مروی، فقیهی، رمضانی، رجبی، میرباقری و قایینی</span>
+                </div>
+                <div class="pyr-tier t3"
+                     data-tt-title="طبقهٔ ۳: هیئت‌رئیسهٔ مجمع عمومی جامعه مدرسین"
+                     data-tt-metric="بیانیهٔ ۱۱ آذر ۱۴۰۵"
+                     data-tt-body="بدنه‌ای گسترده‌تر در ساختار جامعه مدرسین؛ بیانیهٔ ۱۱ آذر با وزن حقوقی کمتر از شورای عالی صادر شد و به یکی از نقاط تمرکز رسانه‌های خارجی تبدیل گردید."
+                     data-tt-meta="پیوست تکمیلی فصل ۴ گزارش ۵۰">
+                  <b>هیئت‌رئیسهٔ مجمع عمومی جامعه مدرسین</b>
+                  <span>بیانیهٔ ۱۱ آذر (وزن حقوقی کمتر از شورای عالی؛ محل نقد رسانه‌های خارجی)</span>
+                </div>
+                <div class="pyr-tier t4"
+                     data-tt-title="طبقهٔ ۴ (قاعدهٔ هرم): نامه‌های بدنهٔ روحانیت و ائمه جماعت"
+                     data-tt-metric="نامهٔ ~۸۰۰ روحانی (۱۶ آذر) + ۳۵۸ امام جماعت خراسان رضوی"
+                     data-tt-body="نمایندهٔ بدنهٔ متدین و ائمهٔ جماعت انقلابی با وزن اجتماعی بالا و وزن اجتهادی متوسط در بیان مطالبهٔ مرجعیت و قدردانی از مصوبهٔ ۲۰ آذر."
+                     data-tt-meta="پیوست تکمیلی فصل ۴ گزارش ۵۰">
+                  <b>نامهٔ ~۸۰۰ روحانی (۱۶ آذر) و ۳۵۸ امام جماعت خراسان رضوی</b>
+                  <span>نمایندهٔ بدنهٔ متدین و انقلابی (وزن اجتماعی بالا و وزن اجتهادی متوسط)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sil-panel">
+              <div class="pyr-title">چهار طیفِ دارای «سکوت معنادار»</div>
+              <div class="sil-list">
+                <div class="sil-item" style="--sl-c:#16325c;"
+                     data-tt-title="سکوت معنادار ۱: دفتر آیت‌الله‌العظمی سیستانی (نجف)"
+                     data-tt-metric="التزام به سنت دیرینهٔ نجف"
+                     data-tt-body="مطابق سنت دیرینهٔ خود در پرهیز از ورود رسمی به مسائل سیاسی ایران و التزام به روند تدریجی مرجعیت، هیچ موضعی صادر نکرد.">
+                  <b>۱. دفتر آیت‌الله‌العظمی سیستانی (نجف)</b>
+                  سنت پرهیز از ورود رسمی به سیاست ایران و التزام به روند تدریجی مرجعیت.
+                </div>
+                <div class="sil-item" style="--sl-c:#0f766e;"
+                     data-tt-title="سکوت معنادار ۲: بیوت مراجع کهن‌سال قم"
+                     data-tt-metric="وقار و سلسله‌مراتب سنتی حوزه"
+                     data-tt-body="سکوت بیوت مراجع کهن‌سال قم در راستای حفظ وقار حوزوی و رعایت سلسله‌مراتب سنتی مرجعیت ارزیابی می‌شود.">
+                  <b>۲. بیوت مراجع کهن‌سال قم</b>
+                  حفظ وقار حوزوی و رعایت سلسله‌مراتب سنتی مرجعیت.
+                </div>
+                <div class="sil-item" style="--sl-c:#b45309;"
+                     data-tt-title="سکوت معنادار ۳: بخشی از حلقه‌های منتقد و دگراندیش داخلی"
+                     data-tt-metric="اثر مهارکنندهٔ صراحت پیام ۲۱ آذر"
+                     data-tt-body="خودداری بخشی از چهره‌ها و محافل منتقد داخلی بیانگر آن است که صراحت پیام ۲۱ آذر زمینه و انگیزهٔ طرح مناقشهٔ فقهی را برای آنان کاهش داد.">
+                  <b>۳. بخشی از حلقه‌های منتقد و دگراندیش داخلی</b>
+                  کاهش زمینهٔ طرح مناقشهٔ فقهی پس از صراحت پیام ۲۱ آذر.
+                </div>
+                <div class="sil-item" style="--sl-c:#475569;"
+                     data-tt-title="سکوت معنادار ۴: بخشی از نواندیشان دینی منتقد خارج از کشور"
+                     data-tt-metric="کاهش انگیزهٔ ورود مستقیم"
+                     data-tt-body="بخشی از نواندیشان دینی منتقد برون‌مرزی نیز در نبود بهانهٔ مناقشهٔ فقهی، از ورود مستقیم به این ماجرا خودداری کردند.">
+                  <b>۴. بخشی از نواندیشان دینی منتقد خارج از کشور</b>
+                  خودداری از ورود مستقیم در نبود بهانهٔ مناقشهٔ فقهی.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
         <div class="cmt-panel" id="panel-bars"></div>
       </section>
 
@@ -4553,28 +5463,118 @@
           <div class="section-head-top">
             <div class="section-title-box">
               <span class="section-num num">۴</span>
-              <h2 class="section-title">جریان‌شناسی فضای خارجی و معاند (۴ رویکرد اصلی، تکنیک غالب و ۳ خطای مفهومی)</h2>
+              <h2 class="section-title">شکل هندسی ۴ و جریان‌شناسی فضای خارجی و معاند (۷۵ مورد)</h2>
             </div>
             <button class="cmt-trigger" data-cmt-sec="foreign" type="button">
               <span>تحلیل</span>
               <span class="cmt-count num" id="cnt-foreign">۰</span>
             </button>
           </div>
-          <p class="section-sub">مدعای محوری، شواهد، مقصد معنایی و تکنیک رسانه‌ای غالب چهار رویکرد فضای خارجی (۷۵ مورد) بدون هم‌پوشانی با بخش داخلی</p>
+          <p class="section-sub">مدعای محوری، شواهد، مقصد معنایی و شگرد رسانه‌ای چهار رویکرد فضای خارجی (۷۵ مورد) بدون هم‌پوشانی با بخش داخلی</p>
         </div>
-        <div class="narrative-bridge"><div class="nb-content"><div class="nb-kicker"><span>🔗 پیوند با روایت: فضای خارجی و معاند چگونه مسئله را قاب‌بندی کرد و دچار چه خطاهای فقهی شد؟</span><span class="nb-chap">فصل ۵ گزارش ۵۰</span></div><div>این بخش منحصراً چهار رویکرد فضای خارجی (۷۵ مورد؛ حدود یک‌چهارم کل) را همراه با تکنیک رسانه‌ای غالب، مرز تفکیک بدون تداخل و سه خطای مفهومی فقهی بررسی می‌کند.</div></div><button type="button" class="nb-back-btn" data-jump="nar-p2">↩ بازگشت به روایت</button></div>
+        <div class="narrative-bridge"><div class="nb-content"><div class="nb-kicker"><span>🔗 پیوند با روایت: فضای خارجی و معاند چگونه مسئله را قاب‌بندی کرد و دچار چه خطاهای فقهی شد؟</span><span class="nb-chap">فصل ۵ گزارش ۵۰</span></div><div>این بخش منحصراً چهار رویکرد فضای خارجی (۷۵ مورد؛ حدود یک‌چهارم کل) را همراه با شگرد رسانه‌ای، مرز تفکیک بدون تداخل و سه خطای مفهومی فقهی بررسی می‌کند.</div></div><button type="button" class="nb-back-btn" data-jump="nar-p2">↩ بازگشت به روایت</button></div>
 
+        <div class="geom-for-wrap" id="geomForeignMap" aria-label="شکل هندسی ۴: نقشهٔ هندسی فضای خارجی و معاند">
+          <div class="geom-for-head">
+            <div class="geom-for-title">شکل هندسی ۴: نقشهٔ هندسی فضای خارجی و معاند (۷۵ مورد): دو سطح تخصص، ۴ رویکرد و ۳ خطای فقهی</div>
+            <span class="geom-for-badge">فصل ۵ گزارش</span>
+          </div>
+
+          <div class="geom-for-exp">
+            <div class="geom-for-exp-card fam"
+                 data-tt-title="شاخهٔ الف: آشنایان به سنت حوزه و اسلام‌شناسی"
+                 data-tt-metric="تفکیک دقیق اجتهاد از رسالهٔ عملیه"
+                 data-tt-body="پژوهشگران و تحلیلگرانی مانند مهران کامروا، بخش فقهی العربیه، بخشی از امواج‌مدیا و چهره‌های دارای پیشینهٔ حوزوی (اکبرین، دانشگر، فتحی) که تفاوت میان اجتهاد، نبود رسالهٔ عملیه و بازنگری ۱۳۶۸ را می‌شناسند."
+                 data-tt-meta="معیار مقدماتی فصل ۵ گزارش ۵۰">
+              <b>شاخهٔ الف: آشنایان به سنت حوزه و اسلام‌شناسی</b>
+              مهران کامروا، بخش فقهی العربیه، بخشی از امواج‌مدیا و چهره‌های دارای پیشینهٔ حوزوی (اکبرین، دانشگر، فتحی) ← تفاوت اجتهاد، نبود رساله و اصل ۱۰۹ را می‌شناسند.
+            </div>
+            <div class="geom-for-exp-card nonfam"
+                 data-tt-title="شاخهٔ ب: غیرمتخصصان سیاسی-امنیتی و رسانه‌های هجو"
+                 data-tt-metric="منشأ ۳ خطای مفهومی فقهی"
+                 data-tt-body="شورای ملی مقاومت (NCRI)، سیمای آزادی، سهام‌نیوز و برخی گزارشگران رسانه‌های فارسی برون‌مرزی که به‌دلیل ناآشنایی با قواعد فقهی دچار سه خطای مشخص زیر شده‌اند."
+                 data-tt-meta="معیار مقدماتی فصل ۵ گزارش ۵۰">
+              <b>شاخهٔ ب: غیرمتخصصان سیاسی-امنیتی و رسانه‌های هجو</b>
+              شورای ملی مقاومت (<span class="ltr-inline">NCRI</span>)، سیمای آزادی، سهام‌نیوز و بخشی از رسانه‌های فارسی برون‌مرزی ← به‌دلیل ناآشنایی با قواعد فقهی دچار ۳ خطای مفهومی زیر شده‌اند.
+            </div>
+          </div>
+
+          <div class="geom-for-quad">
+            <div class="geom-for-qcard" style="--gf-c:#be123c; --gf-tc:#be123c; --gf-bg:#fff1f2; --gf-bd:#fecdd3;"
+                 data-tt-title="رویکرد ۱: گفتمان براندازانه و هجو"
+                 data-tt-metric="۲۵ مورد | ۳۳.۳٪ فضای خارجی | ۸.۳٪ کل"
+                 data-tt-body="انکار کامل صلاحیت فقهی، طنز تخریبی و ادعای شکست پروژهٔ مرجع‌سازی حکومتی (سیمای آزادی، NCRI، سهام‌نیوز، شبکه کلمه، امید دانا)."
+                 data-tt-meta="شگرد رسانه‌ای: هجو، کلیشه‌سازی و تقابل‌سازی مشروعیت‌زدا">
+              <div class="geom-for-qname">۱. برانداز و هجو</div>
+              <div class="geom-for-qmetric num">۲۵ مورد (۳۳.۳٪)</div>
+              <div class="geom-for-qdesc">انکار صلاحیت، طنز تخریبی و ادعای شکست پروژه</div>
+            </div>
+
+            <div class="geom-for-qcard" style="--gf-c:#d97706; --gf-tc:#b45309; --gf-bg:#fffbeb; --gf-bd:#fde68a;"
+                 data-tt-title="رویکرد ۲: تحلیل اندیشکده‌ای و عقب‌نشینی تاکتیکی"
+                 data-tt-metric="۲۵ مورد | ۳۳.۳٪ فضای خارجی | ۸.۳٪ کل"
+                 data-tt-body="تقلیل تصمیم ۲۱ آذر به انصراف اجباری و تاکتیکی در برابر مقاومت قم و نجف (رسانه‌های فارسی معاند + اندیشکده‌های INSS، رصانه و امواج‌مدیا)."
+                 data-tt-meta="شگرد رسانه‌ای: شبهه‌افکنی، ابهام‌سازی غیبت عمومی و تقابل‌سازی قم و نجف">
+              <div class="geom-for-qname">۲. عقب‌نشینی تاکتیکی</div>
+              <div class="geom-for-qmetric num">۲۵ مورد (۳۳.۳٪)</div>
+              <div class="geom-for-qdesc">انصراف اجباری برابر قم/نجف (رسانه‌ها + <span class="ltr-inline">INSS</span>، رصانه، امواج)</div>
+            </div>
+
+            <div class="geom-for-qcard" style="--gf-c:#65a30d; --gf-tc:#4d7c0f; --gf-bg:#f7fee7; --gf-bd:#bef264;"
+                 data-tt-title="رویکرد ۳: رسانه‌های جریان اصلی جهانی و عربی"
+                 data-tt-metric="۱۸ مورد | ۲۴٪ فضای خارجی | ۶٪ کل"
+                 data-tt-body="پوشش خبری-توصیفی، توضیح حقوقی اصل ۱۰۹ (بازنگری ۱۳۶۸) و برجسته‌کردن خبری غیبت عمومی (رویترز، المانیتور، العربیه، العربی الجدید، کامروا)."
+                 data-tt-meta="شگرد رسانه‌ای: بازنمایی گزینشی غیبت عمومی در کنار قاب حقوقی ۱۳۶۸">
+              <div class="geom-for-qname">۳. جهانی و عربی</div>
+              <div class="geom-for-qmetric num">۱۸ مورد (۲۴٪)</div>
+              <div class="geom-for-qdesc">توضیح اصل ۱۳۶۸ و پوشش خبری «غیبت عمومی»</div>
+            </div>
+
+            <div class="geom-for-qcard" style="--gf-c:#7c2d12; --gf-tc:#7c2d12; --gf-bg:#fff7ed; --gf-bd:#fed7aa;"
+                 data-tt-title="رویکرد ۴: جریان‌های حاشیه‌ای"
+                 data-tt-metric="۷ مورد | ۹.۳٪ فضای خارجی | ۲.۳٪ کل"
+                 data-tt-body="دو طیف حاشیه‌ای متمایز: چپ و جامعه مدنی برون‌مرزی (پیک نت، نقدآگین، صدای فرهیختگان، تریبون زمانه) و ناظران منطقه‌ای همسو (الذارحی و دست‌خط شیخ معتوق)."
+                 data-tt-meta="شگرد رسانه‌ای: نقد ساختاری-مالی مرجعیت در برون‌مرز / الگوسازی مصلحت‌محور در منطقه">
+              <div class="geom-for-qname">۴. جریان‌های حاشیه‌ای</div>
+              <div class="geom-for-qmetric num">۷ مورد (۹.۳٪)</div>
+              <div class="geom-for-qdesc">چپ/مدنی (نقد مالی و شورایی) + ناظران منطقه‌ای همسو</div>
+            </div>
+          </div>
+
+          <div class="geom-for-err-box" id="sec-foreign-notes">
+            <div class="geom-for-err-title">سه خطای مفهومی آشکار در پوشش غیرمتخصصان خارجی:</div>
+            <div class="geom-for-err-grid">
+              <div class="geom-for-err-item"
+                   data-tt-title="خطای مفهومی ۱: پیونددادن به جهاد ابتدایی"
+                   data-tt-metric="گزارش پیش‌ازپیام ۱۲ آذر بی‌بی‌سی فارسی"
+                   data-tt-body="گزارش ۱۲ آذر بی‌بی‌سی فارسی میان «مرجعیت در احکام فردی و عبادی» با اختیارات کلان ولی فقیه در امور دفاعی و حکومتی خلط کرده است.">
+                <strong>خطای ۱: پیوند با جهاد ابتدایی</strong>
+                بی‌بی‌سی فارسی (۱۲ آذر): خلط افتای فردی با احکام دفاعی ولی فقیه
+              </div>
+              <div class="geom-for-err-item"
+                   data-tt-title="خطای مفهومی ۲: ادعای نقض اصل ۱۰۹"
+                   data-tt-metric="بیانیه‌های NCRI و مسعود رجوی"
+                   data-tt-body="در بازنگری ۱۳۶۸ شرط مرجعیت بالفعل حذف و «اجتهاد» شرط رهبری شد؛ ادعای تناقض میان اصل ۱۰۹ با نپذیرفتن فتوادادن فردی ناشی از ناآشنایی با این تفکیک است.">
+                <strong>خطای ۲: ادعای نقض اصل ۱۰۹</strong>
+                بیانیه‌های <span class="ltr-inline">NCRI</span> و رجوی: نادیده‌گرفتن حذف شرط مرجعیت بالفعل در ۱۳۶۸
+              </div>
+              <div class="geom-for-err-item"
+                   data-tt-title="خطای مفهومی ۳: خلط خمس ولایی با افتاء"
+                   data-tt-metric="سهام‌نیوز و بخشی از ایران‌اینترنشنال"
+                   data-tt-body="سهام‌نیوز و بخشی از ایران‌اینترنشنال، شأن ولی فقیه در مدیریت وجوهات شرعی و خمس (بر پایهٔ فتوای قائد شهید) را با وجوهات مرجعیت افتائی یکی گرفته‌اند.">
+                <strong>خطای ۳: خلط خمس با افتاء</strong>
+                سهام‌نیوز و اینترنشنال: یکی‌گرفتن شأن ولی فقیه با وجوهات افتاء
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="geo-detail-kicker"><span>▾</span><span>تفصیل چهار رویکرد فضای خارجی (مدعای محوری، شواهد، جهت‌گیری و شگرد رسانه‌ای):</span></div>
         <div id="claimCardsContainer" class="claim-cards-grid"></div>
 
         <div class="boundary-callout" id="sec-foreign-boundary">
           <strong>مرز تفکیک بدون تداخل میان چهار رویکرد فضای خارجی (فصل ۵ گزارش):</strong>
           ملاک دسته‌بندی ۷۵ مطلب خارجی «مدعای محوری هر مطلب» (و نه صرفاً نام رسانه) است: (۱) براندازانه و هجو برای انکار صلاحیت و لحن تخریبی؛ (۲) عقب‌نشینی تاکتیکی برای تقلیل تصمیم ۲۱ آذر به اجبار سیاسی در برابر قم/نجف (با تفکیک زیرلایه رسانه‌های فارسی‌زبان معاند از زیرلایه اندیشکده‌های منطقه‌ای و غربی: INSS، رصانه و امواج‌مدیا)؛ (۳) جریان اصلی جهانی و عربی برای پوشش خبری-توصیفی و توضیح حقوقی اصل ۱۰۹؛ و (۴) جریان‌های حاشیه‌ای برای چپ، نامه‌های سرگشاده مخاطبان جامعه مدنی برون‌مرزی و ناظران منطقه‌ای همسو. در بسترهایی که دو نوع محتوای کاملاً مجزا منتشر کرده‌اند (مانند مصاحبه تحلیلی در رادیو زمانه/ملیون در برابر نامه سرگشاده مخاطبان در تریبون زمانه/ملیون)، هر مطلب تنها یک‌بار و ذیل مدعای خود شمارش شده است.
-        </div>
-
-        <div class="err-strip" id="sec-foreign-notes">
-          <div class="err-card"><strong>خطای مفهومی ۱: ربط‌دادن به جهاد ابتدایی</strong>گزارش پیش‌ازپیام ۱۲ آذر بی‌بی‌سی فارسی میان مرجعیت احکام فردی با اختیارات کلان ولی فقیه در امور دفاعی و حکومتی خلط کرده است.</div>
-          <div class="err-card"><strong>خطای مفهومی ۲: ادعای تناقض با اصل ۱۰۹</strong>بیانیه‌های NCRI و مسعود رجوی تفاوت «اجتهاد لازم برای رهبری» را با «پذیرش عملی فتوادادن» نادیده گرفته‌اند.</div>
-          <div class="err-card"><strong>خطای مفهومی ۳: خلط خمس ولایی با افتاء</strong>سهام‌نیوز و بخشی از ایران‌اینترنشنال، شأن ولی فقیه در مدیریت وجوهات و خمس را با دریافت وجوهات مرجعیت عبادی یکی گرفته‌اند.</div>
         </div>
 
         <div class="post-window-note">
@@ -4648,7 +5648,7 @@
             <div class="flow-resizer" data-flow-resize="1" title="کشیدن به چپ یا راست: تنظیم عرض ستون‌ها (دوبار کلیک: بازگشت به پیش‌فرض)" aria-label="تنظیم عرض ستون اول و دوم"></div>
             <div class="flow-col-h" style="background:#334155;">۲. گسترش‌دهنده‌ها و بازنشرها</div>
             <div class="flow-resizer" data-flow-resize="2" title="کشیدن به چپ یا راست: تنظیم عرض ستون‌ها (دوبار کلیک: بازگشت به پیش‌فرض)" aria-label="تنظیم عرض ستون دوم و سوم"></div>
-            <div class="flow-col-h" style="background:#0f766e;">۳. خروجی، تکنیک غالب، مرز تمایز و واکنش تأیید/نقض</div>
+            <div class="flow-col-h" style="background:#0f766e;">۳. خروجی، شگرد رسانه‌ای، مرز تمایز و واکنش تأیید/نقض</div>
           </div>
           <div class="flow-mobile-filter" id="flowMobileFilter" aria-label="فیلتر خطوط روایتی در موبایل">
             <button type="button" class="fmf-btn active" data-flow-idx="all">همه ۵ خط</button>
@@ -4791,7 +5791,7 @@
           </div>
         </div>
         <div style="margin-top:10px; font-size:0.84rem; color:var(--slate-700); background:var(--slate-50); border:1px solid var(--slate-200); border-right:3.5px solid var(--teal); border-radius:10px; padding:10px 14px;">
-          <strong>راهنمای خوانش فصل ۷:</strong> نمودار ۶ و جدول تطبیقی همان جریان‌های اصلی فصول ۴ و ۵ را در یک صفحه کنار هم قرار می‌دهد؛ ارزش افزوده مستقل این بخش، نمایش «خط همگرایی ظاهری» میان نگاه ساختاری-نهادی داخلی (۴۴ مورد) و بخشی از تحلیلگران خارجی و عربی (با دو مبنای متفاوت) و افزودن ردیف‌های «مقصد معنایی و دلالت عملی» و «ارزیابی بر پایه مبانی رهبران انقلاب اسلامی» است.
+          <strong>نکتهٔ خوانش فصل ۷:</strong> نمودار ۶ و جدول زیر، هفت جریان اصلی فصول ۴ و ۵ را کنار هم می‌گذارند تا «خط همگرایی موضعی» میان نگاه ساختاری داخلی (۴۴ مورد) و برخی رسانه‌های خارجی (با دو مبنای متفاوت) و نیز ارزیابی هر جریان بر پایهٔ مبانی انقلاب اسلامی در یک نگاه روشن شود.
         </div>
         <div class="cmt-panel" id="panel-quadrant"></div>
       </section>
@@ -4808,7 +5808,7 @@
               <span class="cmt-count num" id="cnt-matrix">۰</span>
             </button>
           </div>
-          <p class="section-sub">شامل ردیف جدید «مقصد معنایی و دلالت عملی»، ارزیابی بر پایه <span class="term-hint" data-gloss="نامه ۹ اردیبهشت ۱۳۶۸ امام خمینی(ره)">نامه ۹ اردیبهشت ۱۳۶۸ امام خمینی</span> و <span class="term-hint" data-gloss="بیانات ۲۳ آذر ۱۳۷۳ رهبر شهید انقلاب">بیانات ۲۳ آذر ۱۳۷۳ رهبر شهید</span>، و ۴ حوزهٔ پیامدها</p>
+          <p class="section-sub">شامل ردیف «جهت‌گیری و نتیجهٔ عملی»، ارزیابی بر پایه <span class="term-hint" data-gloss="نامه ۹ اردیبهشت ۱۳۶۸ امام خمینی(ره)">نامه ۹ اردیبهشت ۱۳۶۸ امام خمینی</span> و <span class="term-hint" data-gloss="بیانات ۲۳ آذر ۱۳۷۳ قائد شهید انقلاب">بیانات ۲۳ آذر ۱۳۷۳ قائد شهید</span>، و ۴ حوزهٔ پیامدها</p>
           <div class="section-tabs-row">
             <div class="switch-bar" id="s8TabBar">
               <button class="switch-btn active" data-s8="s8-table" type="button">جدول تطبیقی ۷ جریان</button>
@@ -4866,11 +5866,11 @@
                   <td>انکار کامل صلاحیت فقهی و خلط با اصل ۱۰۹</td>
                 </tr>
                 <tr class="dest-row">
-                  <td>مقصد معنایی و دلالت عملی</td>
+                  <td>جهت‌گیری و نتیجهٔ عملی</td>
                   <td>تأیید پیام به‌عنوان پایان مطالبه و پاسداشت «سنت اعراض» و تعیّن تدریجی (با حاشیه انتظار اصرار در بخشی از بدنه).</td>
                   <td>شاخه حوزوی: تحکیم رهبری و استقلال حوزه؛ شاخه دگراندیش: خوانش تفکیک دین از قدرت و گشایش به شورایی/جمهوری سوم.</td>
-                  <td>تقریر فراگیری ولایت فقیه در احکام حکومتی و وجوهات (و مسیر تعیّن تدریجی)؛ اصطکاک حاشیه‌ای با دلالت دوم پیام.</td>
-                  <td>تقریر هوشمندی پیام در خنثی‌سازی عملیات روانی، برداشتن ولایت از مقابل مرجعیت و مهار دوقطبی‌سازی‌ها.</td>
+                  <td>تأکید بر فراگیری ولایت فقیه در احکام حکومتی و وجوهات (و مسیر تعیّن تدریجی)؛ اصطکاک حاشیه‌ای با دلالت دوم پیام.</td>
+                  <td>تأکید بر هوشمندی پیام در خنثی‌سازی عملیات روانی، برداشتن ولایت از مقابل مرجعیت و جلوگیری از دوقطبی‌شدن فضا.</td>
                   <td>تقلیل تصمیم به اجبار تاکتیکی و گشودن سناریوهای شکاف قم/نجف و فشار رسانه‌ای بر غیبت عمومی.</td>
                   <td>تثبیت قاب تفکیک اقتدار سیاسی از مرجعیت دینی برای مخاطب جهانی و عربی در کنار خبررسانی غیبت عمومی.</td>
                   <td>فرسایش مشروعیت رهبری و تخطئه جایگاه علمی با بهره‌گیری از طنز تخریبی و خلط اصل ۱۰۹.</td>
@@ -4915,9 +5915,9 @@
             </div>
           </div>
 
-          <div style="margin-top:13px; background:var(--slate-50); border:1px solid var(--slate-200); border-right:4px solid var(--indigo); border-radius:12px; padding:12px 15px; font-size:0.82rem; color:var(--slate-700); line-height:1.8;">
-            <strong style="color:var(--navy); display:block; margin-bottom:4px;">بررسی سکوت‌های معنادار (پیوست تکمیلی فصل ۴ گزارش):</strong>
-            در کنار مواضع ابرازشده، سکوت یا خودداری چهار طیف از ورود مستقیم به این ماجرا قابل توجه است؛ نخست، <strong>دفتر آیت‌الله‌العظمی سیستانی در نجف</strong> که مطابق سنت دیرینه خود در پرهیز از ورود رسمی به مسائل سیاسی ایران و التزام به روند تدریجی مرجعیت، موضعی صادر نکرد؛ دوم، <strong>بیوت مراجع کهن‌سال قم</strong> که سکوت آنان را می‌توان در راستای حفظ وقار و رعایت سلسله‌مراتب سنتی حوزه ارزیابی کرد؛ سوم، <strong>بخشی از چهره‌ها، حلقه‌ها و محافل دگراندیش و منتقد داخلی</strong>؛ و چهارم، <strong>بخشی از نواندیشان دینی منتقد در خارج از کشور</strong>. به‌نظر می‌رسد خودداری این دو طیف اخیر از ورود به بحث، تا حد زیادی بیانگر آن باشد که پیام صریح ۲۱ آذر زمینه و انگیزه طرح مناقشه فقهی را برای آنان کاهش داده است.
+          <div class="pyr-xref-strip">
+            <div><strong>پیوست تکمیلی فصل ۴:</strong> هرم چهارطبقهٔ وزن نهادهای حوزوی و بررسی چهار سکوت معنادار (شکل هندسی ۳) در بخش جریان‌شناسی داخلی درج شده است.</div>
+            <button type="button" class="nb-back-btn" data-jump="geomPyramidSilences">مشاهدهٔ شکل هندسی ۳ ↗</button>
           </div>
         </div>
 
@@ -4972,7 +5972,7 @@
 
       <footer class="dash-footer" id="dashFooter" data-tab="stats">
         <div class="footer-right">
-          <strong>منبع داده و بازه زمانی:</strong> مدیریت رصد و مطالعات راهبردی قرارگاه مقابله با جنگ ترکیبی بلاغ مبین — پژوهشکده مطالعات راهبردی حوزه و روحانیت | گروه رصد و آینده‌پژوهی. پایش منابع آشکار (اوسینت) از ۸۳۰ مطلب اولیه و راستی‌آزمایی ۳۰۲ مورد مرتبط در بازه <strong>۲۰ تا ۲۷ آذر ۱۴۰۵</strong> | آغاز رصد و پایش: <strong>۲۳/۰۹/۱۴۰۵</strong> | تاریخ انتشار: <strong>۰۳/۱۰/۱۴۰۵</strong>.
+          <strong>منبع داده و بازه زمانی:</strong> مدیریت رصد و مطالعات راهبردی قرارگاه مقابله با جنگ ترکیبی بلاغ مبین — پژوهشکده مطالعات راهبردی حوزه و روحانیت | گروه رصد و آینده‌پژوهی. پایش منابع آشکار (اوسینت) از ۸۳۰ مطلب اولیه و راستی‌آزمایی ۳۰۲ مورد مرتبط در بازه <strong>۲۰ تا ۲۷ آذر ۱۴۰۵</strong> | آغاز رصد و پایش: <strong>۲۳/۰۹/۱۴۰۵</strong> | تاریخ انتشار: <strong>۰۴/۱۰/۱۴۰۵</strong>.
         </div>
         <div class="footer-left">
           <div><strong>یادداشت روش‌شناختی:</strong> به‌دلیل محدودیت دسترسی فنی یکپارچه به کل کانال‌های پیام‌رسان‌ها، آمار بیانگر ترکیب دیدگاه‌ها در جامعه پایش‌شده است و سنجش وزن اجتماعی پرسش‌ها در عموم مردم نیازمند پیمایش میدانی مستقل خواهد بود. <span class="cmt-only-text">تحلیل‌ها و نقدهای ثبت‌شده به‌طور خودکار ذخیره و قابل خروجی‌گیری است.</span></div>
@@ -5020,9 +6020,10 @@
           <span class="dd-chevron">▾</span>
         </button>
         <div class="dd-sublist">
-          <button type="button" class="dd-sub-item" data-jump="sec-geometry"><span>نمودار ۳-ب: ۴ جریان داخلی (۱۹۷)</span><span class="dd-sub-tag">داخلی</span></button>
-          <button type="button" class="dd-sub-item" data-jump="sec-claims"><span>فصل ۵: ۴ رویکرد خارجی (۷۵)</span><span class="dd-sub-tag">خارجی</span></button>
-          <button type="button" class="dd-sub-item" data-jump="sec-foreign-boundary"><span>مرز بخش خارجی و ۳ خطای فقهی</span><span class="dd-sub-tag">راستی‌آزمایی</span></button>
+          <button type="button" class="dd-sub-item" data-jump="sec-geometry"><span>شکل هندسی ۲: ۴ جریان داخلی (۱۹۷)</span><span class="dd-sub-tag">داخلی</span></button>
+          <button type="button" class="dd-sub-item" data-jump="geomPyramidSilences"><span>شکل هندسی ۳: هرم نهادها و سکوت‌ها</span><span class="dd-sub-tag">پیوست ۴</span></button>
+          <button type="button" class="dd-sub-item" data-jump="sec-claims"><span>شکل هندسی ۴: فضای خارجی و ۳ خطا</span><span class="dd-sub-tag">خارجی</span></button>
+          <button type="button" class="dd-sub-item" data-jump="sec-foreign-boundary"><span>مرز تفکیک و پی‌نوشت رصانه</span><span class="dd-sub-tag">راستی‌آزمایی</span></button>
         </div>
       </div>
 
@@ -5033,7 +6034,7 @@
         </button>
         <div class="dd-sublist">
           <button type="button" class="dd-sub-item" data-jump="sec-timeline"><span>نمودار ۲ و ۲-ب: سیر و ۵ مرحله</span><span class="dd-sub-tag">زمانی</span></button>
-          <button type="button" class="dd-sub-item" data-jump="sec-lineage" data-subtab="s6-flow"><span>نمودار ۵-الف: ۵ خط + تکنیک غالب</span><span class="dd-sub-tag">جریانی</span></button>
+          <button type="button" class="dd-sub-item" data-jump="sec-lineage" data-subtab="s6-flow"><span>نمودار ۵-الف: ۵ خط + شگرد رسانه‌ای</span><span class="dd-sub-tag">جریانی</span></button>
           <button type="button" class="dd-sub-item" data-jump="sec-lineage" data-subtab="s6-cluster"><span>نمودار ۵-ب: ۴ زمینه و ۲ کارکرد</span><span class="dd-sub-tag">خوشه‌ای</span></button>
         </div>
       </div>
@@ -5078,11 +6079,11 @@
         <span>انتخاب قلم</span>
         <button type="button" id="ffdResetBtn" class="font-reset-mini" title="بازگشت به اندازه پیش‌فرض">اندازه پیش‌فرض</button>
       </div>
-      <button type="button" class="font-opt active" data-font="niloofar" style="font-family:'XB Niloofar','Noto Naskh Arabic',serif;">
-        <span>نیلوفر</span><span class="font-opt-sub">پیش‌فرض</span>
+      <button type="button" class="font-opt active" data-font="vazir" style="font-family:'Vazirmatn',sans-serif;">
+        <span>وزیرمتن</span><span class="font-opt-sub">پیش‌فرض</span>
       </button>
-      <button type="button" class="font-opt" data-font="vazir" style="font-family:'Vazirmatn',sans-serif;">
-        <span>وزیر (وزیرمتن)</span><span class="font-opt-sub">آنلاین</span>
+      <button type="button" class="font-opt" data-font="niloofar" style="font-family:'XB Niloofar','Noto Naskh Arabic',serif;">
+        <span>نیلوفر</span><span class="font-opt-sub">محلی / آنلاین</span>
       </button>
       <button type="button" class="font-opt" data-font="sahel" style="font-family:'Sahel','Vazirmatn',sans-serif;">
         <span>ساحل</span><span class="font-opt-sub">آنلاین</span>
@@ -5137,7 +6138,7 @@
     const LOCAL_CACHE_KEY = 'rasad_report50_comments_v3';
     const USER_PREF_KEY = 'rasad_report50_user_v3';
     const FONT_PREF_KEY = 'rasad_report50_fontsize';
-    const FONT_FAMILY_KEY = 'rasad_report50_fontfamily';
+    const FONT_FAMILY_KEY = 'rasad_report50_fontfamily_v2';
 
     const faDigits = (val) => String(val ?? '').replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (m) => ({
@@ -5165,7 +6166,7 @@
     };
 
     let currentFS = DEFAULT_FS;
-    let currentFontKey = 'niloofar';
+    let currentFontKey = 'vazir';
     try {
       const savedFS = parseInt(localStorage.getItem(FONT_PREF_KEY), 10);
       if (savedFS >= MIN_FS && savedFS <= MAX_FS) currentFS = savedFS;
@@ -5361,7 +6362,7 @@
       });
     }
 
-    const INLINE_GLOSSARY = {"اوسینت": "روش علمی گردآوری، راستی‌آزمایی و تحلیل اطلاعات صرفاً از منابع عمومی و در دسترس همگان (خبرگزاری‌ها، وب‌سایت‌ها، شبکه‌های اجتماعی و گزارش‌های منتشرشده).", "هیئت‌رئیسه مجمع عمومی جامعه مدرسین": "بدنه‌ای گسترده‌تر در ساختار جامعه مدرسین؛ بیانیه ۱۱ آذر به نام هیئت‌رئیسه این مجمع صادر شد و وزن حقوقی آن با بیانیه رسمی شورای عالی جامعه مدرسین متفاوت است.", "شورای عالی جامعه مدرسین": "بالاترین رکن رسمی جامعه مدرسین قم که از دهه‌ها پیش مسئولیت بررسی و معرفی مراجع واجد شرایط تقلید را بر عهده داشته‌است.", "مرجعیت در افتاء": "پاسخ‌گویی به استفتائات و بیان احکام فردی و عبادی مردم در قالب رساله عملیه؛ این شأن از مسئولیت «ولایت فقیه» در احکام حکومتی و اداره کلان کشور متمایز است.", "بقاء بر میت": "ادامه تقلید مقلدان یک مرجع تقلید پس از درگذشت او، که طبق فقه شیعه منوط به اجازه و فتوای یک مجتهد زنده واجد شرایط است.", "مرجعیت شورایی": "ایده‌ای که پیشنهاد می‌کند به‌جای تقلید از یک فقیه مشخص، شورایی از فقها تشکیل شده و نظر اکثریت آنان به‌عنوان حکم شرعی اعلام شود؛ این ایده در سنت رایج فقه شیعه پذیرفته نشده و از سوی برخی منتقدان زمینه‌ساز طرح «رهبری شورایی» تلقی می‌شود.", "اصل ۱۰۹": "پس از بازنگری سال ۱۳۶۸، شرط «مرجعیت بالفعل» از شرایط رهبری حذف شد و صلاحیت علمی لازم برای افتاء (اجتهاد)، عدالت و تقوا، و بینش صحیح سیاسی-اجتماعی و مدیریت کافی برای رهبری تعیین گردید.", "واجب عینی": "تکلیفی که مستقیماً بر عهده فرد معینی قرار دارد و با اقدام دیگران از او ساقط نمی‌شود (برخلاف واجب کفایی که با قیام عده‌ای به اندازه کفایت از دیگران ساقط می‌گردد).", "دو شاهد تاریخی (امام خمینی و آیت‌الله بروجردی)": "امام خمینی(ره) به‌دلیل سنگینی مسئولیت اداره کشور و کمبود فرصت، بخشی از استفتائات و پرسش‌های فقهی جزئی را به دیگر فقها و علما ارجاع می‌دادند؛ همچنین نقل شده است که آیت‌الله‌العظمی بروجردی در دوران زعامت و مشغله فراوان مرجعیت در قم، از فراغت علمی و فرصت تحقیق عمیق فقهی در سال‌های پیش از آن (دوران اقامت در بروجرد) با حسرت یاد می‌کردند.", "نامه ۹ اردیبهشت ۱۳۶۸ امام خمینی(ره)": "امام خمینی(ره) در این نامه تصریح کردند که از ابتدا معتقد بوده‌اند شرط «مرجعیت» برای رهبری لازم نیست و «مجتهد عادل مورد تایید خبرگان محترم سراسر کشور کفایت می‌کند»؛ همین نامه مبنای بازنگری اصل ۱۰۹ قانون اساسی قرار گرفت.", "بیانات ۲۳ آذر ۱۳۷۳ رهبر شهید انقلاب": "پس از ارتحال آیت‌الله‌العظمی اراکی و معرفی رهبر انقلاب در فهرست هفت‌نفره مراجع از سوی جامعه مدرسین قم، ایشان در جمع مردم تصریح کردند که به‌دلیل سنگینی بار مسئولیت رهبری، پذیرش بار مرجعیت در داخل کشور را به صلاح نمی‌دانند و از قبول آن معذورند (درحالی‌که برای خارج از کشور حکم مسئله را متفاوت دانستند) و بر حضور مراجع برجسته و واجد شرایط در حوزه قم تاکید کردند.", "تعیّن تدریجی": "سنت دیرینه حوزه‌های علمیه که بر پایه آن، مرجعیت یک فقیه به‌جای تبلیغات شتاب‌زده، به‌مرور زمان و با انتشار آثار علمی، تربیت شاگردان و اقبال طبیعی اهل علم و مردم تثبیت می‌شود.", "حواشی یادداشت ۲۳ آذر (وجوهات شرعی)": "در ۲۳ آذر ۱۴۰۵ یادداشتی به قلم تقی دژاکام در روزنامه جوان (با تیتر «چنین کنند بزرگان») بدون ارائهٔ تبیین فقهی پیشینی و روشن، موضوع پرداخت وجوهات شرعی (خمس) به دفتر رهبری را مطرح کرد. اگرچه انگیزهٔ داخلی این یادداشت تبیین شأن ولایی ولی فقیه در مدیریت وجوهات (بر پایهٔ فتوای رهبر فقید) بود، اما نبود توضیح شفاف باعث شد رسانه‌های معاند (ازجمله سهام‌نیوز، سایت ملیون و ایران‌اینترنشنال) با خلط میان «شأن ولایی مدیریت خمس» و «مرجعیت افتائی»، از آن بهره‌برداری طنزآمیز و تخریبی برای القای تناقض با پیام ۲۱ آذر کنند."};
+    const INLINE_GLOSSARY = {"اوسینت": "روش علمی گردآوری، راستی‌آزمایی و تحلیل اطلاعات صرفاً از منابع عمومی و در دسترس همگان (خبرگزاری‌ها، وب‌سایت‌ها، شبکه‌های اجتماعی و گزارش‌های منتشرشده).", "هیئت‌رئیسه مجمع عمومی جامعه مدرسین": "بدنه‌ای گسترده‌تر در ساختار جامعه مدرسین؛ بیانیه ۱۱ آذر به نام هیئت‌رئیسه این مجمع صادر شد و وزن حقوقی آن با بیانیه رسمی شورای عالی جامعه مدرسین متفاوت است.", "شورای عالی جامعه مدرسین": "بالاترین رکن رسمی جامعه مدرسین قم که از دهه‌ها پیش مسئولیت بررسی و معرفی مراجع واجد شرایط تقلید را بر عهده داشته‌است.", "مرجعیت در افتاء": "پاسخ‌گویی به استفتائات و بیان احکام فردی و عبادی مردم در قالب رساله عملیه؛ این شأن از مسئولیت «ولایت فقیه» در احکام حکومتی و اداره کلان کشور متمایز است.", "بقاء بر میت": "ادامه تقلید مقلدان یک مرجع تقلید پس از درگذشت او، که طبق فقه شیعه منوط به اجازه و فتوای یک مجتهد زنده واجد شرایط است.", "مرجعیت شورایی": "ایده‌ای که پیشنهاد می‌کند به‌جای تقلید از یک فقیه مشخص، شورایی از فقها تشکیل شده و نظر اکثریت آنان به‌عنوان حکم شرعی اعلام شود؛ این ایده در سنت رایج فقه شیعه پذیرفته نشده و از سوی برخی منتقدان زمینه‌ساز طرح «رهبری شورایی» تلقی می‌شود.", "اصل ۱۰۹": "پس از بازنگری سال ۱۳۶۸، شرط «مرجعیت بالفعل» از شرایط رهبری حذف شد و صلاحیت علمی لازم برای افتاء (اجتهاد)، عدالت و تقوا، و بینش صحیح سیاسی-اجتماعی و مدیریت کافی برای رهبری تعیین گردید.", "واجب عینی": "تکلیفی که مستقیماً بر عهده فرد معینی قرار دارد و با اقدام دیگران از او ساقط نمی‌شود (برخلاف واجب کفایی که با قیام عده‌ای به اندازه کفایت از دیگران ساقط می‌گردد).", "دو شاهد تاریخی (امام خمینی و آیت‌الله بروجردی)": "امام خمینی(ره) به‌دلیل سنگینی مسئولیت اداره کشور و کمبود فرصت، بخشی از استفتائات و پرسش‌های فقهی جزئی را به دیگر فقها و علما ارجاع می‌دادند؛ همچنین نقل شده است که آیت‌الله‌العظمی بروجردی در دوران زعامت و مشغله فراوان مرجعیت در قم، از فراغت علمی و فرصت تحقیق عمیق فقهی در سال‌های پیش از آن (دوران اقامت در بروجرد) با حسرت یاد می‌کردند.", "نامه ۹ اردیبهشت ۱۳۶۸ امام خمینی(ره)": "امام خمینی(ره) در این نامه تصریح کردند که از ابتدا معتقد بوده‌اند شرط «مرجعیت» برای رهبری لازم نیست و «مجتهد عادل مورد تایید خبرگان محترم سراسر کشور کفایت می‌کند»؛ همین نامه مبنای بازنگری اصل ۱۰۹ قانون اساسی قرار گرفت.", "بیانات ۲۳ آذر ۱۳۷۳ قائد شهید انقلاب": "پس از ارتحال آیت‌الله‌العظمی اراکی و معرفی رهبر انقلاب در فهرست هفت‌نفره مراجع از سوی جامعه مدرسین قم، ایشان در جمع مردم تصریح کردند که به‌دلیل سنگینی بار مسئولیت رهبری، پذیرش بار مرجعیت در داخل کشور را به صلاح نمی‌دانند و از قبول آن معذورند (درحالی‌که برای خارج از کشور حکم مسئله را متفاوت دانستند) و بر حضور مراجع برجسته و واجد شرایط در حوزه قم تاکید کردند.", "تعیّن تدریجی": "سنت دیرینه حوزه‌های علمیه که بر پایه آن، مرجعیت یک فقیه به‌جای تبلیغات شتاب‌زده، به‌مرور زمان و با انتشار آثار علمی، تربیت شاگردان و اقبال طبیعی اهل علم و مردم تثبیت می‌شود.", "حواشی یادداشت ۲۳ آذر (وجوهات شرعی)": "در ۲۳ آذر ۱۴۰۵ یادداشتی به قلم تقی دژاکام در روزنامه جوان (با تیتر «چنین کنند بزرگان») بدون ارائهٔ تبیین فقهی پیشینی و روشن، موضوع پرداخت وجوهات شرعی (خمس) به دفتر رهبری را مطرح کرد. اگرچه انگیزهٔ داخلی این یادداشت تبیین شأن ولایی ولی فقیه در مدیریت وجوهات (بر پایهٔ فتوای قائد شهید) بود، اما نبود توضیح شفاف باعث شد رسانه‌های معاند (ازجمله سهام‌نیوز، سایت ملیون و ایران‌اینترنشنال) با خلط میان «شأن ولایی مدیریت خمس» و «مرجعیت افتائی»، از آن بهره‌برداری طنزآمیز و تخریبی برای القای تناقض با پیام ۲۱ آذر کنند."};
 
     document.querySelectorAll('[data-tt-title]').forEach((el) => {
       bindTooltipEl(el, () => ({
@@ -5552,7 +6553,7 @@
 
     const spyOrder = [
       'sec-narrative', 'sec-kpi', 'sec-fiqh',
-      'sec-geometry', 'sec-claims', 'sec-foreign-boundary',
+      'sec-geometry', 'geomPyramidSilences', 'sec-claims', 'sec-foreign-boundary',
       'sec-timeline', 'sec-lineage',
       'sec-donut', 'sec-quadrant', 'sec-matrix', 'rasad-notes-panel'
     ];
@@ -5621,7 +6622,7 @@
         count: 26, totalPct: 8.6, spacePct: 13.2, color: '#0369a1',
         grad: 'linear-gradient(90deg, #38bdf8, #0369a1)',
         claim: 'ولایت فقیه گستره جدی‌تر و فراگیرتری از مرجعیت افتائی دارد و امور حکومتی و ساماندهی وجوهات شرعی را پوشش می‌دهد.',
-        evidence: 'فتوای خمس ولایی رهبر فقید، آیات محمود رجبی و اشکوری، نامه ۳۵۸ امام جماعت خراسان رضوی، یادداشت تسنیم و تابناک و روزنامه جوان.',
+        evidence: 'فتوای خمس ولایی قائد شهید، آیات محمود رجبی و اشکوری، نامه ۳۵۸ امام جماعت خراسان رضوی، یادداشت تسنیم و تابناک و روزنامه جوان.',
         meaning: 'تقریر وضعیت موجود: نفی هرگونه خلأ فقهی یا مالی و تأکید بر مسیر تعیّن تدریجی. حاشیه: کارزار بازنگری و طرح ناهماهنگ وجوهات در ۲۳ آذر با دلالت دوم پیام ۲۱ آذر اصطکاک رسانه‌ای ایجاد کرد.'
       },
       {
@@ -5631,7 +6632,7 @@
         sub: 'گویندگان غالب: خطبای جمعه ۲۷ آذر، اساتید شاخص و تحلیلگران امنیتی',
         count: 21, totalPct: 7.0, spacePct: 10.7, color: '#4f46e5',
         grad: 'linear-gradient(90deg, #818cf8, #4f46e5)',
-        claim: 'پیام ۲۱ آذر اقدامی هوشمندانه برای خنثی‌سازی عملیات روانی، مراقبت از فتنه‌های داخلی و خارجی و مهار دوقطبی‌سازی‌ها بود.',
+        claim: 'پیام ۲۱ آذر اقدامی هوشمندانه برای خنثی‌سازی عملیات روانی، مراقبت از فتنه‌های داخلی و خارجی و جلوگیری از دوقطبی‌شدن فضا بود.',
         evidence: 'بیانات آیات رمضانی و میرباقری، خطبه‌های جمعه ۲۷ آذر (تهران، قم، مشهد، همدان)، هشدار فارس و صدای حوزه درباره مرجعیت شورایی و گزارش مشرق‌نیوز.',
         meaning: 'تقریر و صیانت: برداشتن جایگاه ولایت از مقابل مرجعیت، حفظ شأن هر دو نهاد و ایستادگی در برابر گره‌زدن مسئله به پروژه مرجعیت شورایی و اصلاح قانون اساسی.'
       },
@@ -5679,7 +6680,7 @@
         grad: 'linear-gradient(90deg, #84cc16, #4d7c0f)',
         claim: 'پرهیز منطقی از اصطکاک با مراجع کهن‌سال در چارچوب قانون اساسی ۱۳۶۸، در کنار برجسته‌سازی خبری «غیبت عمومی».',
         evidence: 'رویترز (المانیتور، استریتس تایمز، تایمز آو اسرائیل، اینترناتزیوناله، BDNews24)، میدل‌ایست آی، ANI، کشمیر آبزرور، العربی الجدید، العربیه و نیوزکورد.',
-        technique: 'بازنمایی گزینشی (برجسته‌سازی «غیاب به‌مثابه نشانه» در کنار قاب حقوقی بازنگری ۱۳۶۸)',
+        technique: 'بازنمایی گزینشی (برجسته‌کردن غیبت عمومی به‌عنوان نشانهٔ بحران در کنار قاب حقوقی ۱۳۶۸)',
         meaning: 'صورت‌بندی خبری-توصیفی تمایز اقتدار سیاسی از مرجعیت دینی برای مخاطب بین‌المللی و عربی در کنار خبررسانی غیبت عمومی.'
       },
       {
@@ -5711,7 +6712,7 @@
           <div>جریان و وزن کیفی</div>
           <div>نقطه عزیمت (مدعای محوری)</div>
           <div>شواهد و پشتیبان‌های اصلی</div>
-          <div>مقصد معنایی و دلالت عملی (تأیید/استمرار)</div>
+          <div>جهت‌گیری و نتیجهٔ عملی (تأیید/استمرار)</div>
         </div>
       `;
       el.innerHTML = headerHtml + doms.map((s) => `
@@ -5730,7 +6731,7 @@
             ${esc(s.evidence)}
           </div>
           <div class="geo-dest">
-            <span class="geo-col-lbl">مقصد معنایی و دلالت عملی</span>
+            <span class="geo-col-lbl">جهت‌گیری و نتیجهٔ عملی</span>
             ${formattedMeaning[s.id]}
           </div>
         </div>
@@ -5765,8 +6766,8 @@
           </div>
           <div class="claim-row"><b>مدعای محوری:</b> ${esc(s.claim)}</div>
           <div class="claim-row"><b>شواهد و گویندگان:</b> ${esc(s.evidence)}</div>
-          <div class="claim-meaning"><b>مقصد معنایی و دلالت عملی:</b> ${esc(s.meaning)}</div>
-          ${s.technique ? `<div><span class="tech-badge" style="--tb-col:${s.color};"><b>تکنیک رسانه‌ای غالب:</b> ${esc(s.technique)}</span></div>` : ''}
+          <div class="claim-meaning"><b>جهت‌گیری و نتیجهٔ عملی:</b> ${esc(s.meaning)}</div>
+          ${s.technique ? `<div><span class="tech-badge" style="--tb-col:${s.color};"><b>شگرد رسانه‌ای:</b> ${esc(s.technique)}</span></div>` : ''}
         </div>
       `).join('');
       el.querySelectorAll('.claim-card').forEach((card) => {
@@ -6027,9 +7028,12 @@
           : `${faDigits(s.count)} مورد | ${currentMetric === 'spacePct' ? faDigits(s.totalPct) + '٪ کل' : faDigits(s.spacePct) + '٪ ' + s.spaceLabel}`;
         return `
           <div class="bar-row" data-sid="${s.id}" style="--b-dot:${s.color};">
-            <div><div class="bar-title">${esc(s.title)}</div><div class="bar-sub">${esc(s.sub)}</div>${s.technique ? `<span class="tech-badge" style="--tb-col:${s.color};">تکنیک غالب: ${esc(s.technique)}</span>` : ''}</div>
-            <div class="bar-track"><div class="bar-fill" style="width:${pctWidth.toFixed(1)}%; background:${s.grad};"></div></div>
-            <div class="bar-stat num">${statMain}<span class="bar-stat-sub">${statSub}</span></div>
+            <div class="bar-info"><div class="bar-title">${esc(s.title)}</div><div class="bar-sub">${esc(s.sub)}</div>${s.technique ? `<span class="tech-badge" style="--tb-col:${s.color};">شگرد رسانه‌ای: ${esc(s.technique)}</span>` : ''}</div>
+            <div class="bar-viz-col">
+              <div class="bar-stat-top num">${statMain}</div>
+              <div class="bar-track"><div class="bar-fill" style="width:${pctWidth.toFixed(1)}%; background:${s.grad};"></div></div>
+              <div class="bar-stat-bot num">${statSub}</div>
+            </div>
           </div>
         `;
       }).join('');
@@ -6086,7 +7090,7 @@
         outTitle: 'تردید در سلامت و تله پیام‌رسانی',
         badge: 'قطعی / احتمالی', badgeBg: '#fef3c7', badgeFg: '#92400e',
         note: 'بازنشر خبری رویترز قطعی است؛ هدف‌گذاری برای کشف الگوی پیام‌رسانی در سطح تحلیل احتمالی است.',
-        technique: 'بازنمایی گزینشی («غیاب به‌مثابه نشانه») و ابهام‌سازی مستمر',
+        technique: 'بازنمایی گزینشی (برجسته‌کردن غیبت عمومی به‌عنوان نشانهٔ بحران) و ابهام‌سازی مستمر',
         refute: 'بازنشر گسترده خبری در رسانه‌های بین‌المللی و تبدیل به فشار توسط INSS؛ در داخل بدون واکنش رسمی مستقیم.'
       },
       {
@@ -6112,7 +7116,7 @@
         outTitle: 'تعمیم به «تغییر الگوی نظام»',
         badge: 'قطعی / احتمالی', badgeBg: '#fef3c7', badgeFg: '#92400e',
         note: 'مبدأ داخلی واژگان قطعی است؛ تفاوت انگیزه جامعه‌شناختی داخل با خوانش برون‌مرزی محفوظ است.',
-        technique: 'بازقاب‌بندی و مصادرهٔ معنایی کلیدواژه‌های تحلیلی داخلی',
+        technique: 'مصادره و جهت‌دهی دوباره به کلیدواژه‌های تحلیلی داخلی',
         refute: 'بازتفسیر و تعمیم برون‌مرزی در امواج‌مدیا؛ نقض مبنای عقب‌نشینی از فقه حکومتی در تحلیل‌های حوزوی مبتنی بر بازنگری ۱۳۶۸.'
       },
       {
@@ -6160,7 +7164,7 @@
               <span class="flow-out-title">${esc(tr.outTitle)}</span>
               <span class="status-pill" style="background:${tr.badgeBg}; color:${tr.badgeFg};">${esc(tr.badge)}</span>
             </div>
-            ${tr.technique ? `<div class="flow-tech"><b>تکنیک رسانه‌ای غالب:</b> ${esc(tr.technique)}</div>` : ''}
+            ${tr.technique ? `<div class="flow-tech"><b>شگرد رسانه‌ای:</b> ${esc(tr.technique)}</div>` : ''}
             <div class="flow-out-note">${esc(tr.note)}</div>
             <div class="flow-refute"><strong>واکنش تأیید/نقض:</strong> ${esc(tr.refute)}</div>
           </div>
@@ -6326,9 +7330,9 @@
         { id: 'd1', name: 'داخلی ۱: اخلاقی-سنتی', count: 106, cx: 1012, cy: 118, r: 32, color: '#16325c', lx: 892, ly: 114,
           body: 'بیشترین فراوانی (۱۰۶ مورد؛ بیش از نیمی از مواضع تحلیلی داخل). هم‌زمان در ناحیه تثبیت ولایت فقیه و تکریم سنت حوزه.' },
         { id: 'd3', name: 'داخلی ۳: ولایی-فقهی', count: 26, cx: 706, cy: 100, r: 20, color: '#0369a1', lx: 706, ly: 56,
-          body: 'تقریر فراگیری ولایت فقیه در احکام حکومتی و وجوهات (۲۶ مورد؛ حدود یک‌هفتم مواضع داخل).' },
+          body: 'تأکید بر فراگیری ولایت فقیه در احکام حکومتی و وجوهات (۲۶ مورد؛ حدود یک‌هفتم مواضع داخل).' },
         { id: 'd4', name: 'داخلی ۴: سیاسی-امنیتی', count: 21, cx: 736, cy: 162, r: 17, color: '#4f46e5', lx: 855, ly: 160,
-          body: 'تقریر هوشمندی پیام در خنثی‌سازی عملیات روانی و دفاع از ولایت فقیه (۲۱ مورد؛ حدود یک‌دهم مواضع داخل).' },
+          body: 'تأکید بر هوشمندی پیام در خنثی‌سازی عملیات روانی و دفاع از ولایت فقیه (۲۱ مورد؛ حدود یک‌دهم مواضع داخل).' },
         { id: 'd2', name: 'داخلی ۲: ساختاری-نهادی', count: 44, cx: 966, cy: 252, r: 24, color: '#0d9488', lx: 966, ly: 295,
           body: 'دومین جریان داخلی (۴۴ مورد؛ بیش از یک‌پنجم). دو شاخه متمایز: درون‌حوزوی و دگراندیش.' },
         { id: 'f3', name: 'خارجی ۳: جهانی و عربی', count: 18, cx: 544, cy: 258, r: 17, color: '#65a30d', lx: 516, ly: 295,
@@ -6466,7 +7470,7 @@
       });
     });
 
-    const GLOSSARY_DATA = [{"id": 1, "name": "مجمع عمومی جامعه مدرسین حوزه علمیه قم", "cat": "مفهوم", "desc": "بدنه‌ای گسترده‌تر در ساختار جامعه مدرسین؛ بیانیه ۱۱ آذر به نام هیئت‌رئیسه این مجمع صادر شد و وزن حقوقی آن با بیانیه رسمی شورای عالی جامعه مدرسین متفاوت است."}, {"id": 2, "name": "شورای عالی جامعه مدرسین حوزه علمیه قم", "cat": "مفهوم", "desc": "بالاترین رکن رسمی جامعه مدرسین قم که از دهه‌ها پیش مسئولیت بررسی و معرفی مراجع واجد شرایط تقلید را بر عهده داشته‌است."}, {"id": 3, "name": "مرجعیت شورایی", "cat": "مفهوم", "desc": "ایده‌ای که پیشنهاد می‌کند به‌جای تقلید از یک فقیه مشخص، شورایی از فقها تشکیل شده و نظر اکثریت آنان به‌عنوان حکم شرعی اعلام شود؛ این ایده در سنت رایج فقه شیعه پذیرفته نشده و از سوی برخی منتقدان زمینه‌ساز طرح «رهبری شورایی» تلقی می‌شود."}, {"id": 4, "name": "توضیح حواشی یادداشت ۲۳ آذر (وجوهات شرعی)", "cat": "مفهوم", "desc": "در ۲۳ آذر ۱۴۰۵ یادداشتی به قلم تقی دژاکام در روزنامه جوان (با تیتر «چنین کنند بزرگان») بدون ارائهٔ تبیین فقهی پیشینی و روشن، موضوع پرداخت وجوهات شرعی (خمس) به دفتر رهبری را مطرح کرد. اگرچه انگیزهٔ داخلی این یادداشت تبیین شأن ولایی ولی فقیه در مدیریت وجوهات (بر پایهٔ فتوای رهبر فقید) بود، اما نبود توضیح شفاف باعث شد رسانه‌های معاند (ازجمله سهام‌نیوز، سایت ملیون و ایران‌اینترنشنال) با خلط میان «شأن ولایی مدیریت خمس» و «مرجعیت افتائی»، از آن بهره‌برداری طنزآمیز و تخریبی برای القای تناقض با پیام ۲۱ آذر کنند."}, {"id": 5, "name": "دکترین هسته‌ای", "cat": "مفهوم", "desc": "سیاست کلان رسمی کشور درباره ماهیت صلح‌آمیز یا نظامی برنامه هسته‌ای؛ در جمهوری اسلامی ایران این موضوع با فتوای حرمت سلاح هسته‌ای و تصمیمات کلان نظام پیوند خورده است."}, {"id": 6, "name": "اوسینت (OSINT - پایش منابع آشکار)", "cat": "مفهوم", "desc": "روش علمی گردآوری، راستی‌آزمایی و تحلیل اطلاعات صرفاً از منابع عمومی و در دسترس همگان (خبرگزاری‌ها، وب‌سایت‌ها، شبکه‌های اجتماعی و گزارش‌های منتشرشده)."}, {"id": 7, "name": "حجت‌الاسلام سیداصغر ناظم‌زاده قمی", "cat": "چهره", "desc": "پژوهشگر، نویسنده و روحانی مقیم قم و دارای مواضع انتقادی و اصلاح‌طلبانه در مسائل سیاسی-حوزوی."}, {"id": 8, "name": "آیت‌الله شیخ حسن جواهری", "cat": "چهره", "desc": "از اساتید برجسته درس خارج فقه در حوزه علمیه نجف اشرف (عراق) و از نوادگان صاحب جواهر."}, {"id": 9, "name": "جهاد ابتدایی", "cat": "مفهوم", "desc": "نبرد تهاجمی برای گسترش اسلام (در برابر جهاد دفاعی)؛ میان فقهای شیعه درباره جواز یا عدم جواز آن در عصر غیبت اختلاف نظر وجود دارد و موضوعی متفاوت از احکام دفاعی یا مرجعیت عبادی است."}, {"id": 10, "name": "خبرنامه گویا", "cat": "رسانه", "desc": "پایگاه قدیمی بازنشر اخبار و مقالات سیاسی اپوزیسیون در خارج از کشور."}, {"id": 11, "name": "طلوع تهران", "cat": "رسانه", "desc": "صفحه رسانه‌ای خبری در فضای اینستاگرام."}, {"id": 12, "name": "آیت‌الله شیخ حسین معتوق", "cat": "چهره", "desc": "از علمای برجسته شیعه در کشور کویت و خطیب سرشناس مسجد امام صادق(ع) کویت."}, {"id": 13, "name": "خبرگزاری رویترز (Reuters)", "cat": "رسانه", "desc": "از بزرگ‌ترین خبرگزاری‌های بین‌المللی مستقر در بریتانیا که گزارش‌های آن منبع اصلی بسیاری از رسانه‌های جهان است."}, {"id": 14, "name": "شبکه العربیه (Al Arabiya)", "cat": "رسانه", "desc": "شبکه خبری عربی‌زبان متعلق به عربستان سعودی مستقر در ریاض."}, {"id": 15, "name": "المانیتور (Al-Monitor)", "cat": "رسانه", "desc": "پایگاه خبری-تحلیلی آمریکایی متخصص در اخبار و تحلیل‌های خاورمیانه."}, {"id": 16, "name": "دکتر راز زیمت (Raz Zimmt)", "cat": "چهره", "desc": "تحلیلگر ارشد میز ایران در اندیشکده مطالعات امنیت ملی اسرائیل (INSS) و افسر اطلاعاتی پیشین ارتش رژیم صهیونیستی."}, {"id": 17, "name": "روزنامه اینترنتی فراز", "cat": "رسانه", "desc": "پایگاه خبری-تحلیلی داخلی با گرایش اصلاح‌طلب."}, {"id": 18, "name": "شورای ملی مقاومت ایران (NCRI)", "cat": "رسانه", "desc": "شاخه سیاسی-تبلیغاتی گروهک سازمان مجاهدین خلق (منافقین) در خارج از کشور."}, {"id": 19, "name": "امواج‌مدیا (Amwaj.media)", "cat": "رسانه", "desc": "رسانه تحلیلی دوزبانه (انگلیسی و فارسی) مستقر در خارج با تمرکز بر ایران، عراق و خلیج فارس."}, {"id": 20, "name": "اندیشکده رصانه (Rasanah - International Institute for Iranian Studies)", "cat": "رسانه", "desc": "مؤسسه بین‌المللی مطالعات ایران مستقر در ریاض، وابسته به محافل پژوهشی عربستان سعودی."}, {"id": 21, "name": "جاناتان پاول (Jonathan Powell)", "cat": "چهره", "desc": "مشاور امنیت ملی دولت بریتانیا و رئیس دفتر پیشین تونی بلر، شناخته‌شده به‌عنوان چهره مذاکرات پنهان لندن."}, {"id": 22, "name": "پایگاه اندیشه ما", "cat": "رسانه", "desc": "فکری-تحلیلی با گرایش دگراندیش و انتقادی در فضای فکری حوزه که به انتشار مقالات و یادداشت‌های مرتبط با مسائل حوزوی و اندیشه اسلامی می‌پردازد."}, {"id": 23, "name": "حجت‌الاسلام حبیب‌الله شعبانی موثقی", "cat": "چهره", "desc": "نماینده ولی فقیه در استان همدان و امام جمعه همدان."}, {"id": 24, "name": "عطا محامد", "cat": "چهره", "desc": "نویسنده و تحلیلگر مسائل سیاسی-مذهبی همسو با جریان معاند و همکار رسانه برون‌مرزی ایران‌وایر."}, {"id": 25, "name": "ایران‌وایر (IranWire)", "cat": "رسانه", "desc": "وب‌سایت خبری-تحلیلی فارسی‌زبان معاند جمهوری اسلامی مستقر در خارج از کشور."}, {"id": 26, "name": "جمشید برزگر", "cat": "چهره", "desc": "روزنامه‌نگار، تحلیلگر سیاسی و سردبیر پیشین بخش فارسی بی‌بی‌سی و دویچه‌وله، همکار شبکه ایران‌اینترنشنال."}, {"id": 27, "name": "اصل ۱۰۹ قانون اساسی جمهوری اسلامی ایران", "cat": "مفهوم", "desc": "پس از بازنگری سال ۱۳۶۸، شرط «مرجعیت بالفعل» از شرایط رهبری حذف شد و صلاحیت علمی لازم برای افتاء (اجتهاد)، عدالت و تقوا، و بینش صحیح سیاسی-اجتماعی و مدیریت کافی برای رهبری تعیین گردید."}, {"id": 28, "name": "حجت‌الاسلام محمدجواد مهری", "cat": "چهره", "desc": "استاد درس خارج فقه و پژوهشگر حوزه فقه سیاسی و فقه اطلاعات در قم."}, {"id": 29, "name": "توضیح دو شاهد تاریخی بیان‌شده در درس خارج آیت‌الله محمدی قایینی", "cat": "مفهوم", "desc": "امام خمینی(ره) به‌دلیل سنگینی مسئولیت اداره کشور و کمبود فرصت، بخشی از استفتائات و پرسش‌های فقهی جزئی را به دیگر فقها و علما ارجاع می‌دادند؛ همچنین نقل شده است که آیت‌الله‌العظمی بروجردی در دوران زعامت و مشغله فراوان مرجعیت در قم، از فراغت علمی و فرصت تحقیق عمیق فقهی در سال‌های پیش از آن (دوران اقامت در بروجرد) با حسرت یاد می‌کردند."}, {"id": 30, "name": "حجت‌الاسلام حسین محمدی", "cat": "چهره", "desc": "امام جمعه موقت اصفهان و از روحانیون فعال رسانه‌ای."}, {"id": 31, "name": "ایمنا", "cat": "رسانه", "desc": "خبرگزاری رسمی مدیریت شهری و کلان‌شهر اصفهان."}, {"id": 32, "name": "حجت‌الاسلام دکتر حسین متفکر", "cat": "چهره", "desc": "پژوهشگر حوزوی و یادداشت‌نویس رسانه‌ای در مسائل فرهنگی و اخلاقی."}, {"id": 33, "name": "حجت‌الاسلام سعیدرضا ربیعی", "cat": "چهره", "desc": "پژوهشگر حوزوی و کارشناس مسائل دینی."}, {"id": 34, "name": "حجت‌الاسلام محمدرضا دهدست", "cat": "چهره", "desc": "کارشناس حوزوی و پژوهشگر مسائل فرهنگی-دینی."}, {"id": 35, "name": "علامه سعیدالعلماء مازندرانی", "cat": "چهره", "desc": "فقیه برجسته قرن سیزدهم هجری و هم‌دوره شیخ انصاری که شیخ انصاری در نامه مشهور خود از او خواست مرجعیت را بپذیرد."}, {"id": 36, "name": "حجت‌الاسلام صفری", "cat": "چهره", "desc": "پژوهشگر و کارشناس حوزوی در حوزه فقه و معارف دینی."}, {"id": 37, "name": "بیانات ۲۳ آذر ۱۳۷۳ رهبر شهید انقلاب", "cat": "مفهوم", "desc": "پس از ارتحال آیت‌الله‌العظمی اراکی و معرفی رهبر انقلاب در فهرست هفت‌نفره مراجع از سوی جامعه مدرسین قم، ایشان در جمع مردم تصریح کردند که به‌دلیل سنگینی بار مسئولیت رهبری، پذیرش بار مرجعیت در داخل کشور را به صلاح نمی‌دانند و از قبول آن معذورند (درحالی‌که برای خارج از کشور حکم مسئله را متفاوت دانستند) و بر حضور مراجع برجسته و واجد شرایط در حوزه قم تاکید کردند."}, {"id": 38, "name": "رضا حمیدی", "cat": "چهره", "desc": "روزنامه‌نگار و یادداشت‌نویس در وب‌سایت خبرآنلاین."}, {"id": 39, "name": "حسین کنعانی‌مقدم", "cat": "چهره", "desc": "فعال سیاسی اصولگرا و تحلیلگر مسائل سیاسی-دفاعی."}, {"id": 40, "name": "مجتبی سلطانی احمدی", "cat": "چهره", "desc": "تحلیلگر و نویسنده در رسانه‌های داخلی."}, {"id": 41, "name": "مجتبی لطفی", "cat": "چهره", "desc": "روحانی روزنامه‌نگار و فعال رسانه‌ای نزدیک به طیف اصلاح‌طلب حوزه قم."}, {"id": 42, "name": "محمدرضا نادری گیسور", "cat": "چهره", "desc": "حقوقدان و یادداشت‌نویس در حوزه حقوق اساسی در روزنامه اطلاعات."}, {"id": 43, "name": "حجت‌الاسلام حسین‌زاده", "cat": "چهره", "desc": "نویسنده و تحلیلگر حوزوی در پایگاه خبری-تحلیلی صدای حوزه."}, {"id": 44, "name": "تعیّن تدریجی (مرجعیت تعیّنی)", "cat": "مفهوم", "desc": "سنت دیرینه حوزه‌های علمیه که بر پایه آن، مرجعیت یک فقیه به‌جای تبلیغات شتاب‌زده، به‌مرور زمان و با انتشار آثار علمی، تربیت شاگردان و اقبال طبیعی اهل علم و مردم تثبیت می‌شود."}, {"id": 45, "name": "مهدی پناهی", "cat": "چهره", "desc": "نویسنده و تحلیلگر مسائل سیاسی و فقهی در خبرگزاری مهر."}, {"id": 46, "name": "کانال پیشگامان", "cat": "رسانه", "desc": "کانال تلگرامی فعال در عرصه محتوای سیاسی-انقلابی."}, {"id": 47, "name": "آناژورنال", "cat": "رسانه", "desc": "صفحه تحلیلی-رسانه‌ای انقلابی در شبکه‌های اجتماعی."}, {"id": 48, "name": "دکتر مهران کامروا", "cat": "چهره", "desc": "استاد علوم سیاسی دانشگاه جورج‌تاون قطر و پژوهشگر شناخته‌شده مسائل ایران و خاورمیانه."}, {"id": 49, "name": "نیوزکورد (Newscord)", "cat": "رسانه", "desc": "سامانه تحلیلی انگلیسی‌زبان برای مقایسه قاب‌بندی رسانه‌های مختلف بین‌المللی روی یک خبر واحد."}, {"id": 50, "name": "مصطفی دانشگر", "cat": "چهره", "desc": "پژوهشگر دینی و تحلیلگر مسائل حوزوی مقیم خارج از کشور."}, {"id": 51, "name": "سیمای آزادی", "cat": "رسانه", "desc": "شبکه تلویزیونی و کانال رسمی گروهک سازمان مجاهدین خلق (منافقین)."}, {"id": 52, "name": "سهام‌نیوز", "cat": "رسانه", "desc": "رسانه اینترنتی و کانال تلگرامی برون‌مرزی با لحن تند و طنزآلود علیه ساختار حاکمیت."}, {"id": 53, "name": "ایران آزادی", "cat": "رسانه", "desc": "کانال تلگرامی وابسته به شبکه تبلیغاتی سازمان مجاهدین خلق."}, {"id": 54, "name": "رادیو لرستان", "cat": "رسانه", "desc": "کانال تلگرامی برانداز با تولید محتوای طنز و هجو سیاسی."}, {"id": 55, "name": "قروه‌نیوز", "cat": "رسانه", "desc": "کانال تلگرامی معاند با محتوای اعتراضی و هجو."}, {"id": 56, "name": "رسواگرام", "cat": "رسانه", "desc": "کانال تلگرامی برانداز با رویکرد طنز تلخ و تخریب سیاسی."}, {"id": 57, "name": "قهرمانان نمی‌میرند", "cat": "رسانه", "desc": "کانال تلگرامی برانداز فعال در فضای اپوزیسیون."}, {"id": 58, "name": "اتحاد ملی ایران", "cat": "رسانه", "desc": "کانال تلگرامی برانداز فعال در فضای اپوزیسیون."}, {"id": 59, "name": "شبکه کلمه", "cat": "رسانه", "desc": "شبکه ماهواره‌ای فارسی‌زبان وهابی-سلفی با رویکرد تقابلی علیه تشیع و جمهوری اسلامی."}, {"id": 60, "name": "امید دانا", "cat": "چهره", "desc": "فعال رسانه‌ای و یوتیوبر برون‌مرزی با گرایش ملی‌گرایی افراطی و مواضع تند ضدروحانیت."}, {"id": 61, "name": "رضا علیجانی", "cat": "چهره", "desc": "فعال سیاسی ملی-مذهبی و تحلیلگر مقیم خارج از کشور."}, {"id": 62, "name": "مریم سینایی", "cat": "چهره", "desc": "روزنامه‌نگار و گزارشگر بخش انگلیسی شبکه ایران‌اینترنشنال."}, {"id": 63, "name": "دکتر حسن شریعتمداری", "cat": "چهره", "desc": "فعال سیاسی اپوزیسیون مقیم خارج از کشور و فرزند آیت‌الله سیدکاظم شریعتمداری."}, {"id": 64, "name": "رادیو زمانه", "cat": "رسانه", "desc": "رسانه اینترنتی فارسی‌زبان اپوزیسیون و معاند مستقر در هلند."}, {"id": 65, "name": "جابر رجبی", "cat": "چهره", "desc": "تحلیلگر و پژوهشگر سیاسی منتقد مقیم خارج از کشور."}, {"id": 66, "name": "ملیون ایران", "cat": "رسانه", "desc": "پایگاه اینترنتی منتسب به طیف ملی-مذهبی و اپوزیسیون در خارج از کشور."}, {"id": 67, "name": "اندیشکده مطالعات امنیت ملی اسرائیل (INSS)", "cat": "رسانه", "desc": "مهم‌ترین مرکز پژوهشی راهبردی-امنیتی رژیم صهیونیستی در دانشگاه تل‌آویو."}, {"id": 68, "name": "گزارش تکمیلی الجزیره نت / اندیشکده رصانه (۲۹ آذر ۱۴۰۵)", "cat": "رسانه", "desc": "در پی انتشار برآورد اولیه اندیشکده رصانه، پایگاه «الجزیره نت» مقاله تحلیلی دکتر محمد السید الصیاد (مدیر واحد مطالعات فکری اندیشکده رصانه) را با عنوان «مجتبى خامنئي.. لماذا زهد في المرجعية الدينية؟» منتشر کرد که در آن سه سناریو برای آینده نسبت رهبری و مرجعیت (۱. تداوم تفکیک ولایت و مرجعیت، ۲. حفظ نفوذ در نهاد مرجعیت بدون تصدی مستقیم آن، و ۳. زمینه‌سازی تدریجی برای مرجعیت آینده) طرح و تقابل ایده «شورای فقهای مراجع» با ولایت فقیه بازخوانی شده است. از آنجا که این مطلب پس از پایان بازه هشت‌روزه پایش (۲۷ آذر) منتشر شد، در شمارش ۳۰۲ مورد لحاظ نگردیده و صرفاً برای تکمیل تصویر پیش از انتشار این گزارش ثبت شده است."}, {"id": 69, "name": "استریتس تایمز (The Straits Times)", "cat": "رسانه", "desc": "روزنامه انگلیسی‌زبان جریان اصلی و پرمخاطب سنگاپور."}, {"id": 70, "name": "تایمز آو اسرائیل (The Times of Israel)", "cat": "رسانه", "desc": "پایگاه خبری انگلیسی‌زبان پرمخاطب رژیم صهیونیستی."}, {"id": 71, "name": "اینترناتزیوناله (Internazionale)", "cat": "رسانه", "desc": "هفته‌نامه و پایگاه خبری معتبر ایتالیایی که گزیده اخبار جهان (از جمله رویترز) را منتشر می‌کند."}, {"id": 72, "name": "بی‌دی‌نیوز۲۴ (BDNews24)", "cat": "رسانه", "desc": "پایگاه خبری انگلیسی‌زبان مطرح در بنگلادش."}, {"id": 73, "name": "میدل‌ایست آی (Middle East Eye)", "cat": "رسانه", "desc": "پایگاه خبری-تحلیلی انگلیسی‌زبان مستقر در لندن با تمرکز بر خاورمیانه."}, {"id": 74, "name": "خبرگزاری ANI (Asian News International)", "cat": "رسانه", "desc": "بزرگ‌ترین خبرگزاری چندرسانه‌ای هند."}, {"id": 75, "name": "کشمیر آبزرور (Kashmir Observer)", "cat": "رسانه", "desc": "روزنامه و پایگاه خبری انگلیسی‌زبان در منطقه کشمیر هند (دارای مخاطب شیعی)."}, {"id": 76, "name": "العربی الجدید (The New Arab)", "cat": "رسانه", "desc": "رسانه عربی-انگلیسی مستقر در لندن با مالکیت قطری."}, {"id": 77, "name": "پیک نت", "cat": "رسانه", "desc": "پایگاه خبری-تحلیلی برون‌مرزی با گرایش چپ (نزدیک به طیف حزب توده)."}, {"id": 78, "name": "کانال نقدآگین", "cat": "رسانه", "desc": "کانال تلگرامی با گرایش چپ و انتقادی در خارج از کشور."}, {"id": 79, "name": "دکتر مجید تفرشی", "cat": "چهره", "desc": "تاریخ‌نگار و تحلیلگر مسائل معاصر ایران مقیم خارج از کشور."}, {"id": 80, "name": "تریبون زمانه", "cat": "رسانه", "desc": "بخش انتشار نامه‌ها و یادداشت‌های مخاطبان و فعالان سیاسی در وب‌سایت رادیو زمانه."}, {"id": 81, "name": "عبدالله علی هاشم الذارحی", "cat": "چهره", "desc": "نویسنده و تحلیلگر سیاسی یمنی همسو با جبهه مقاومت."}, {"id": 82, "name": "نامه ۹ اردیبهشت ۱۳۶۸ امام خمینی(ره) خطاب به آیت‌الله علی مشکینی (رئیس شورای بازنگری قانون اساسی)", "cat": "مفهوم", "desc": "امام خمینی(ره) در این نامه تصریح کردند که از ابتدا معتقد بوده‌اند شرط «مرجعیت» برای رهبری لازم نیست و «مجتهد عادل مورد تایید خبرگان محترم سراسر کشور کفایت می‌کند»؛ همین نامه مبنای بازنگری اصل ۱۰۹ قانون اساسی قرار گرفت."}];
+    const GLOSSARY_DATA = [{"id": 1, "name": "مجمع عمومی جامعه مدرسین حوزه علمیه قم", "cat": "مفهوم", "desc": "بدنه‌ای گسترده‌تر در ساختار جامعه مدرسین؛ بیانیه ۱۱ آذر به نام هیئت‌رئیسه این مجمع صادر شد و وزن حقوقی آن با بیانیه رسمی شورای عالی جامعه مدرسین متفاوت است."}, {"id": 2, "name": "شورای عالی جامعه مدرسین حوزه علمیه قم", "cat": "مفهوم", "desc": "بالاترین رکن رسمی جامعه مدرسین قم که از دهه‌ها پیش مسئولیت بررسی و معرفی مراجع واجد شرایط تقلید را بر عهده داشته‌است."}, {"id": 3, "name": "مرجعیت شورایی", "cat": "مفهوم", "desc": "ایده‌ای که پیشنهاد می‌کند به‌جای تقلید از یک فقیه مشخص، شورایی از فقها تشکیل شده و نظر اکثریت آنان به‌عنوان حکم شرعی اعلام شود؛ این ایده در سنت رایج فقه شیعه پذیرفته نشده و از سوی برخی منتقدان زمینه‌ساز طرح «رهبری شورایی» تلقی می‌شود."}, {"id": 4, "name": "توضیح حواشی یادداشت ۲۳ آذر (وجوهات شرعی)", "cat": "مفهوم", "desc": "در ۲۳ آذر ۱۴۰۵ یادداشتی به قلم تقی دژاکام در روزنامه جوان (با تیتر «چنین کنند بزرگان») بدون ارائهٔ تبیین فقهی پیشینی و روشن، موضوع پرداخت وجوهات شرعی (خمس) به دفتر رهبری را مطرح کرد. اگرچه انگیزهٔ داخلی این یادداشت تبیین شأن ولایی ولی فقیه در مدیریت وجوهات (بر پایهٔ فتوای قائد شهید) بود، اما نبود توضیح شفاف باعث شد رسانه‌های معاند (ازجمله سهام‌نیوز، سایت ملیون و ایران‌اینترنشنال) با خلط میان «شأن ولایی مدیریت خمس» و «مرجعیت افتائی»، از آن بهره‌برداری طنزآمیز و تخریبی برای القای تناقض با پیام ۲۱ آذر کنند."}, {"id": 5, "name": "دکترین هسته‌ای", "cat": "مفهوم", "desc": "سیاست کلان رسمی کشور درباره ماهیت صلح‌آمیز یا نظامی برنامه هسته‌ای؛ در جمهوری اسلامی ایران این موضوع با فتوای حرمت سلاح هسته‌ای و تصمیمات کلان نظام پیوند خورده است."}, {"id": 6, "name": "اوسینت (OSINT - پایش منابع آشکار)", "cat": "مفهوم", "desc": "روش علمی گردآوری، راستی‌آزمایی و تحلیل اطلاعات صرفاً از منابع عمومی و در دسترس همگان (خبرگزاری‌ها، وب‌سایت‌ها، شبکه‌های اجتماعی و گزارش‌های منتشرشده)."}, {"id": 7, "name": "حجت‌الاسلام سیداصغر ناظم‌زاده قمی", "cat": "چهره", "desc": "پژوهشگر، نویسنده و روحانی مقیم قم و دارای مواضع انتقادی و اصلاح‌طلبانه در مسائل سیاسی-حوزوی."}, {"id": 8, "name": "آیت‌الله شیخ حسن جواهری", "cat": "چهره", "desc": "از اساتید برجسته درس خارج فقه در حوزه علمیه نجف اشرف (عراق) و از نوادگان صاحب جواهر."}, {"id": 9, "name": "جهاد ابتدایی", "cat": "مفهوم", "desc": "نبرد تهاجمی برای گسترش اسلام (در برابر جهاد دفاعی)؛ میان فقهای شیعه درباره جواز یا عدم جواز آن در عصر غیبت اختلاف نظر وجود دارد و موضوعی متفاوت از احکام دفاعی یا مرجعیت عبادی است."}, {"id": 10, "name": "خبرنامه گویا", "cat": "رسانه", "desc": "پایگاه قدیمی بازنشر اخبار و مقالات سیاسی اپوزیسیون در خارج از کشور."}, {"id": 11, "name": "طلوع تهران", "cat": "رسانه", "desc": "صفحه رسانه‌ای خبری در فضای اینستاگرام."}, {"id": 12, "name": "آیت‌الله شیخ حسین معتوق", "cat": "چهره", "desc": "از علمای برجسته شیعه در کشور کویت و خطیب سرشناس مسجد امام صادق(ع) کویت."}, {"id": 13, "name": "خبرگزاری رویترز (Reuters)", "cat": "رسانه", "desc": "از بزرگ‌ترین خبرگزاری‌های بین‌المللی مستقر در بریتانیا که گزارش‌های آن منبع اصلی بسیاری از رسانه‌های جهان است."}, {"id": 14, "name": "شبکه العربیه (Al Arabiya)", "cat": "رسانه", "desc": "شبکه خبری عربی‌زبان متعلق به عربستان سعودی مستقر در ریاض."}, {"id": 15, "name": "المانیتور (Al-Monitor)", "cat": "رسانه", "desc": "پایگاه خبری-تحلیلی آمریکایی متخصص در اخبار و تحلیل‌های خاورمیانه."}, {"id": 16, "name": "دکتر راز زیمت (Raz Zimmt)", "cat": "چهره", "desc": "تحلیلگر ارشد میز ایران در اندیشکده مطالعات امنیت ملی اسرائیل (INSS) و افسر اطلاعاتی پیشین ارتش رژیم صهیونیستی."}, {"id": 17, "name": "روزنامه اینترنتی فراز", "cat": "رسانه", "desc": "پایگاه خبری-تحلیلی داخلی با گرایش اصلاح‌طلب."}, {"id": 18, "name": "شورای ملی مقاومت ایران (NCRI)", "cat": "رسانه", "desc": "شاخه سیاسی-تبلیغاتی گروهک سازمان مجاهدین خلق (منافقین) در خارج از کشور."}, {"id": 19, "name": "امواج‌مدیا (Amwaj.media)", "cat": "رسانه", "desc": "رسانه تحلیلی دوزبانه (انگلیسی و فارسی) مستقر در خارج با تمرکز بر ایران، عراق و خلیج فارس."}, {"id": 20, "name": "اندیشکده رصانه (Rasanah - International Institute for Iranian Studies)", "cat": "رسانه", "desc": "مؤسسه بین‌المللی مطالعات ایران مستقر در ریاض، وابسته به محافل پژوهشی عربستان سعودی."}, {"id": 21, "name": "جاناتان پاول (Jonathan Powell)", "cat": "چهره", "desc": "مشاور امنیت ملی دولت بریتانیا و رئیس دفتر پیشین تونی بلر، شناخته‌شده به‌عنوان چهره مذاکرات پنهان لندن."}, {"id": 22, "name": "پایگاه اندیشه ما", "cat": "رسانه", "desc": "فکری-تحلیلی با گرایش دگراندیش و انتقادی در فضای فکری حوزه که به انتشار مقالات و یادداشت‌های مرتبط با مسائل حوزوی و اندیشه اسلامی می‌پردازد."}, {"id": 23, "name": "حجت‌الاسلام حبیب‌الله شعبانی موثقی", "cat": "چهره", "desc": "نماینده ولی فقیه در استان همدان و امام جمعه همدان."}, {"id": 24, "name": "عطا محامد", "cat": "چهره", "desc": "نویسنده و تحلیلگر مسائل سیاسی-مذهبی همسو با جریان معاند و همکار رسانه برون‌مرزی ایران‌وایر."}, {"id": 25, "name": "ایران‌وایر (IranWire)", "cat": "رسانه", "desc": "وب‌سایت خبری-تحلیلی فارسی‌زبان معاند جمهوری اسلامی مستقر در خارج از کشور."}, {"id": 26, "name": "جمشید برزگر", "cat": "چهره", "desc": "روزنامه‌نگار، تحلیلگر سیاسی و سردبیر پیشین بخش فارسی بی‌بی‌سی و دویچه‌وله، همکار شبکه ایران‌اینترنشنال."}, {"id": 27, "name": "اصل ۱۰۹ قانون اساسی جمهوری اسلامی ایران", "cat": "مفهوم", "desc": "پس از بازنگری سال ۱۳۶۸، شرط «مرجعیت بالفعل» از شرایط رهبری حذف شد و صلاحیت علمی لازم برای افتاء (اجتهاد)، عدالت و تقوا، و بینش صحیح سیاسی-اجتماعی و مدیریت کافی برای رهبری تعیین گردید."}, {"id": 28, "name": "حجت‌الاسلام محمدجواد مهری", "cat": "چهره", "desc": "استاد درس خارج فقه و پژوهشگر حوزه فقه سیاسی و فقه اطلاعات در قم."}, {"id": 29, "name": "توضیح دو شاهد تاریخی بیان‌شده در درس خارج آیت‌الله محمدی قایینی", "cat": "مفهوم", "desc": "امام خمینی(ره) به‌دلیل سنگینی مسئولیت اداره کشور و کمبود فرصت، بخشی از استفتائات و پرسش‌های فقهی جزئی را به دیگر فقها و علما ارجاع می‌دادند؛ همچنین نقل شده است که آیت‌الله‌العظمی بروجردی در دوران زعامت و مشغله فراوان مرجعیت در قم، از فراغت علمی و فرصت تحقیق عمیق فقهی در سال‌های پیش از آن (دوران اقامت در بروجرد) با حسرت یاد می‌کردند."}, {"id": 30, "name": "حجت‌الاسلام حسین محمدی", "cat": "چهره", "desc": "امام جمعه موقت اصفهان و از روحانیون فعال رسانه‌ای."}, {"id": 31, "name": "ایمنا", "cat": "رسانه", "desc": "خبرگزاری رسمی مدیریت شهری و کلان‌شهر اصفهان."}, {"id": 32, "name": "حجت‌الاسلام دکتر حسین متفکر", "cat": "چهره", "desc": "پژوهشگر حوزوی و یادداشت‌نویس رسانه‌ای در مسائل فرهنگی و اخلاقی."}, {"id": 33, "name": "حجت‌الاسلام سعیدرضا ربیعی", "cat": "چهره", "desc": "پژوهشگر حوزوی و کارشناس مسائل دینی."}, {"id": 34, "name": "حجت‌الاسلام محمدرضا دهدست", "cat": "چهره", "desc": "کارشناس حوزوی و پژوهشگر مسائل فرهنگی-دینی."}, {"id": 35, "name": "علامه سعیدالعلماء مازندرانی", "cat": "چهره", "desc": "فقیه برجسته قرن سیزدهم هجری و هم‌دوره شیخ انصاری که شیخ انصاری در نامه مشهور خود از او خواست مرجعیت را بپذیرد."}, {"id": 36, "name": "حجت‌الاسلام صفری", "cat": "چهره", "desc": "پژوهشگر و کارشناس حوزوی در حوزه فقه و معارف دینی."}, {"id": 37, "name": "بیانات ۲۳ آذر ۱۳۷۳ قائد شهید انقلاب", "cat": "مفهوم", "desc": "پس از ارتحال آیت‌الله‌العظمی اراکی و معرفی رهبر انقلاب در فهرست هفت‌نفره مراجع از سوی جامعه مدرسین قم، ایشان در جمع مردم تصریح کردند که به‌دلیل سنگینی بار مسئولیت رهبری، پذیرش بار مرجعیت در داخل کشور را به صلاح نمی‌دانند و از قبول آن معذورند (درحالی‌که برای خارج از کشور حکم مسئله را متفاوت دانستند) و بر حضور مراجع برجسته و واجد شرایط در حوزه قم تاکید کردند."}, {"id": 38, "name": "رضا حمیدی", "cat": "چهره", "desc": "روزنامه‌نگار و یادداشت‌نویس در وب‌سایت خبرآنلاین."}, {"id": 39, "name": "حسین کنعانی‌مقدم", "cat": "چهره", "desc": "فعال سیاسی اصولگرا و تحلیلگر مسائل سیاسی-دفاعی."}, {"id": 40, "name": "مجتبی سلطانی احمدی", "cat": "چهره", "desc": "تحلیلگر و نویسنده در رسانه‌های داخلی."}, {"id": 41, "name": "مجتبی لطفی", "cat": "چهره", "desc": "روحانی روزنامه‌نگار و فعال رسانه‌ای نزدیک به طیف اصلاح‌طلب حوزه قم."}, {"id": 42, "name": "محمدرضا نادری گیسور", "cat": "چهره", "desc": "حقوقدان و یادداشت‌نویس در حوزه حقوق اساسی در روزنامه اطلاعات."}, {"id": 43, "name": "حجت‌الاسلام حسین‌زاده", "cat": "چهره", "desc": "نویسنده و تحلیلگر حوزوی در پایگاه خبری-تحلیلی صدای حوزه."}, {"id": 44, "name": "تعیّن تدریجی (مرجعیت تعیّنی)", "cat": "مفهوم", "desc": "سنت دیرینه حوزه‌های علمیه که بر پایه آن، مرجعیت یک فقیه به‌جای تبلیغات شتاب‌زده، به‌مرور زمان و با انتشار آثار علمی، تربیت شاگردان و اقبال طبیعی اهل علم و مردم تثبیت می‌شود."}, {"id": 45, "name": "مهدی پناهی", "cat": "چهره", "desc": "نویسنده و تحلیلگر مسائل سیاسی و فقهی در خبرگزاری مهر."}, {"id": 46, "name": "کانال پیشگامان", "cat": "رسانه", "desc": "کانال تلگرامی فعال در عرصه محتوای سیاسی-انقلابی."}, {"id": 47, "name": "آناژورنال", "cat": "رسانه", "desc": "صفحه تحلیلی-رسانه‌ای انقلابی در شبکه‌های اجتماعی."}, {"id": 48, "name": "دکتر مهران کامروا", "cat": "چهره", "desc": "استاد علوم سیاسی دانشگاه جورج‌تاون قطر و پژوهشگر شناخته‌شده مسائل ایران و خاورمیانه."}, {"id": 49, "name": "نیوزکورد (Newscord)", "cat": "رسانه", "desc": "سامانه تحلیلی انگلیسی‌زبان برای مقایسه قاب‌بندی رسانه‌های مختلف بین‌المللی روی یک خبر واحد."}, {"id": 50, "name": "مصطفی دانشگر", "cat": "چهره", "desc": "پژوهشگر دینی و تحلیلگر مسائل حوزوی مقیم خارج از کشور."}, {"id": 51, "name": "سیمای آزادی", "cat": "رسانه", "desc": "شبکه تلویزیونی و کانال رسمی گروهک سازمان مجاهدین خلق (منافقین)."}, {"id": 52, "name": "سهام‌نیوز", "cat": "رسانه", "desc": "رسانه اینترنتی و کانال تلگرامی برون‌مرزی با لحن تند و طنزآلود علیه ساختار حاکمیت."}, {"id": 53, "name": "ایران آزادی", "cat": "رسانه", "desc": "کانال تلگرامی وابسته به شبکه تبلیغاتی سازمان مجاهدین خلق."}, {"id": 54, "name": "رادیو لرستان", "cat": "رسانه", "desc": "کانال تلگرامی برانداز با تولید محتوای طنز و هجو سیاسی."}, {"id": 55, "name": "قروه‌نیوز", "cat": "رسانه", "desc": "کانال تلگرامی معاند با محتوای اعتراضی و هجو."}, {"id": 56, "name": "رسواگرام", "cat": "رسانه", "desc": "کانال تلگرامی برانداز با رویکرد طنز تلخ و تخریب سیاسی."}, {"id": 57, "name": "قهرمانان نمی‌میرند", "cat": "رسانه", "desc": "کانال تلگرامی برانداز فعال در فضای اپوزیسیون."}, {"id": 58, "name": "اتحاد ملی ایران", "cat": "رسانه", "desc": "کانال تلگرامی برانداز فعال در فضای اپوزیسیون."}, {"id": 59, "name": "شبکه کلمه", "cat": "رسانه", "desc": "شبکه ماهواره‌ای فارسی‌زبان وهابی-سلفی با رویکرد تقابلی علیه تشیع و جمهوری اسلامی."}, {"id": 60, "name": "امید دانا", "cat": "چهره", "desc": "فعال رسانه‌ای و یوتیوبر برون‌مرزی با گرایش ملی‌گرایی افراطی و مواضع تند ضدروحانیت."}, {"id": 61, "name": "رضا علیجانی", "cat": "چهره", "desc": "فعال سیاسی ملی-مذهبی و تحلیلگر مقیم خارج از کشور."}, {"id": 62, "name": "مریم سینایی", "cat": "چهره", "desc": "روزنامه‌نگار و گزارشگر بخش انگلیسی شبکه ایران‌اینترنشنال."}, {"id": 63, "name": "دکتر حسن شریعتمداری", "cat": "چهره", "desc": "فعال سیاسی اپوزیسیون مقیم خارج از کشور و فرزند آیت‌الله سیدکاظم شریعتمداری."}, {"id": 64, "name": "رادیو زمانه", "cat": "رسانه", "desc": "رسانه اینترنتی فارسی‌زبان اپوزیسیون و معاند مستقر در هلند."}, {"id": 65, "name": "جابر رجبی", "cat": "چهره", "desc": "تحلیلگر و پژوهشگر سیاسی منتقد مقیم خارج از کشور."}, {"id": 66, "name": "ملیون ایران", "cat": "رسانه", "desc": "پایگاه اینترنتی منتسب به طیف ملی-مذهبی و اپوزیسیون در خارج از کشور."}, {"id": 67, "name": "اندیشکده مطالعات امنیت ملی اسرائیل (INSS)", "cat": "رسانه", "desc": "مهم‌ترین مرکز پژوهشی راهبردی-امنیتی رژیم صهیونیستی در دانشگاه تل‌آویو."}, {"id": 68, "name": "گزارش تکمیلی الجزیره نت / اندیشکده رصانه (۲۹ آذر ۱۴۰۵)", "cat": "رسانه", "desc": "در پی انتشار برآورد اولیه اندیشکده رصانه، پایگاه «الجزیره نت» مقاله تحلیلی دکتر محمد السید الصیاد (مدیر واحد مطالعات فکری اندیشکده رصانه) را با عنوان «مجتبى خامنئي.. لماذا زهد في المرجعية الدينية؟» منتشر کرد که در آن سه سناریو برای آینده نسبت رهبری و مرجعیت (۱. تداوم تفکیک ولایت و مرجعیت، ۲. حفظ نفوذ در نهاد مرجعیت بدون تصدی مستقیم آن، و ۳. زمینه‌سازی تدریجی برای مرجعیت آینده) طرح و تقابل ایده «شورای فقهای مراجع» با ولایت فقیه بازخوانی شده است. از آنجا که این مطلب پس از پایان بازه هشت‌روزه پایش (۲۷ آذر) منتشر شد، در شمارش ۳۰۲ مورد لحاظ نگردیده و صرفاً برای تکمیل تصویر پیش از انتشار این گزارش ثبت شده است."}, {"id": 69, "name": "استریتس تایمز (The Straits Times)", "cat": "رسانه", "desc": "روزنامه انگلیسی‌زبان جریان اصلی و پرمخاطب سنگاپور."}, {"id": 70, "name": "تایمز آو اسرائیل (The Times of Israel)", "cat": "رسانه", "desc": "پایگاه خبری انگلیسی‌زبان پرمخاطب رژیم صهیونیستی."}, {"id": 71, "name": "اینترناتزیوناله (Internazionale)", "cat": "رسانه", "desc": "هفته‌نامه و پایگاه خبری معتبر ایتالیایی که گزیده اخبار جهان (از جمله رویترز) را منتشر می‌کند."}, {"id": 72, "name": "بی‌دی‌نیوز۲۴ (BDNews24)", "cat": "رسانه", "desc": "پایگاه خبری انگلیسی‌زبان مطرح در بنگلادش."}, {"id": 73, "name": "میدل‌ایست آی (Middle East Eye)", "cat": "رسانه", "desc": "پایگاه خبری-تحلیلی انگلیسی‌زبان مستقر در لندن با تمرکز بر خاورمیانه."}, {"id": 74, "name": "خبرگزاری ANI (Asian News International)", "cat": "رسانه", "desc": "بزرگ‌ترین خبرگزاری چندرسانه‌ای هند."}, {"id": 75, "name": "کشمیر آبزرور (Kashmir Observer)", "cat": "رسانه", "desc": "روزنامه و پایگاه خبری انگلیسی‌زبان در منطقه کشمیر هند (دارای مخاطب شیعی)."}, {"id": 76, "name": "العربی الجدید (The New Arab)", "cat": "رسانه", "desc": "رسانه عربی-انگلیسی مستقر در لندن با مالکیت قطری."}, {"id": 77, "name": "پیک نت", "cat": "رسانه", "desc": "پایگاه خبری-تحلیلی برون‌مرزی با گرایش چپ (نزدیک به طیف حزب توده)."}, {"id": 78, "name": "کانال نقدآگین", "cat": "رسانه", "desc": "کانال تلگرامی با گرایش چپ و انتقادی در خارج از کشور."}, {"id": 79, "name": "دکتر مجید تفرشی", "cat": "چهره", "desc": "تاریخ‌نگار و تحلیلگر مسائل معاصر ایران مقیم خارج از کشور."}, {"id": 80, "name": "تریبون زمانه", "cat": "رسانه", "desc": "بخش انتشار نامه‌ها و یادداشت‌های مخاطبان و فعالان سیاسی در وب‌سایت رادیو زمانه."}, {"id": 81, "name": "عبدالله علی هاشم الذارحی", "cat": "چهره", "desc": "نویسنده و تحلیلگر سیاسی یمنی همسو با جبهه مقاومت."}, {"id": 82, "name": "نامه ۹ اردیبهشت ۱۳۶۸ امام خمینی(ره) خطاب به آیت‌الله علی مشکینی (رئیس شورای بازنگری قانون اساسی)", "cat": "مفهوم", "desc": "امام خمینی(ره) در این نامه تصریح کردند که از ابتدا معتقد بوده‌اند شرط «مرجعیت» برای رهبری لازم نیست و «مجتهد عادل مورد تایید خبرگان محترم سراسر کشور کفایت می‌کند»؛ همین نامه مبنای بازنگری اصل ۱۰۹ قانون اساسی قرار گرفت."}];
     let glossCat = 'all', glossQuery = '';
     function renderGlossary() {
       const grid = document.getElementById('glossGrid');
@@ -6796,7 +7800,7 @@
             'نیاز به پیشگامی علمی حوزه در مواجهه با ایدهٔ <strong>«مرجعیت شورایی»</strong> پیش از تبدیل‌شدن به مقدمهٔ <strong>«رهبری شورایی»</strong>.'
           ],
           question: 'چه چارچوب تبیینی می‌تواند سنت <span class="term-hint" data-gloss="تعیّن تدریجی">«تعیّن تدریجی»</span> را در برابر کارزارهای شتاب‌زده و ایدهٔ مرجعیت شورایی برای بدنهٔ حوزه و نخبگان روشن کند؟',
-          detail: 'با توجه به آرایش سِنّی مراجع بالای ۹۰ سال و غفلت برخی کنشگران از حیطه دوم پیام ۲۱ آذر (به‌صلاح‌نبودن استمرار فضاسازی مرجعیت)، تنظیم‌گری رسانه‌ای در برابر کارزارهای شتاب‌زده و پیشگامی علمی حوزه در مواجهه با مرجعیت شورایی دو ضرورت میان‌مدت و بلندمدت است.'
+          detail: 'با توجه به آرایش سِنّی مراجع بالای ۹۰ سال و غفلت برخی کنشگران از حیطه دوم پیام ۲۱ آذر (به‌صلاح‌نبودن استمرار فضاسازی مرجعیت)، سامان‌دهی رسانه‌ای در برابر کارزارهای شتاب‌زده و پیشگامی علمی حوزه در مواجهه با مرجعیت شورایی دو ضرورت میان‌مدت و بلندمدت است.'
         },
         {
           num: '۳',
